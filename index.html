@@ -334,7 +334,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 <div style="position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;display:flex;flex-direction:column;z-index:20">
-<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px 14px 14px;box-sizing:border-box">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:24px 20px 14px;box-sizing:border-box">
 <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
 <div style="width:52px;height:52px;border-radius:15px;background:{{popBg}};display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex-shrink:0">
 <svg width="38" height="43" viewBox="0 0 92 104" aria-hidden="true"><circle cx="46" cy="36" r="17" fill="#E9C9A8"/><path d="M10 104C10 68 28 56 46 56C64 56 82 68 82 104Z" fill="#14121F"/></svg>
@@ -621,13 +621,19 @@ const TBL = {
     ];
   })(),
   p3: [
-    { t: 'Currency scoreboard', sub: 'Read for ' + P1D + ' · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.6fr', a: 'right' }, { h: 'Strength', w: '0.95fr', a: 'right' }], rows: CUR.map((c) => [tx(String(c[3]), GREY), nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800 }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 700 }]), note: 'Change = composite versus the previous read. CAD fell from 6th to 8th. GBP and JPY are only 2.0 apart.' } }
+    { t: 'Currency scoreboard', sub: 'Read for ' + P1D + ' · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.6fr', a: 'right' }, { h: 'Strength', w: '0.95fr', a: 'right' }], rows: CUR.map((c) => { const lv = (v, hi, mid) => v >= hi ? { c: '#0B5A3B', bg: '#DDF3E8' } : v >= mid ? { c: '#8A5A00', bg: '#FFF1D6' } : { c: '#A12A2F', bg: '#FBE3E4' }; const rk = c[3] <= 3 ? { c: '#0B5A3B', bg: '#DDF3E8' } : c[3] >= CUR.length - 2 ? { c: '#A12A2F', bg: '#FBE3E4' } : { c: '#5C5870', bg: '#ECE8F8' }; return [{ v: String(c[3]), w: 800, ...rk }, nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800, ...lv(c[1], 50, 25) }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 700, ...lv(c[5], 50, 35) }]; }), note: 'Change = composite versus the previous read. CAD fell from 6th to 8th. GBP and JPY are only 2.0 apart.' } }
   ],
-  ef: [
-    { t: 'Indices and metals', sub: 'EdgeFinder · read for ' + P1D, tbl: { cols: EFCOLS, rows: ['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50', 'XAUUSD', 'XAGUSD'].map(efRow), note: 'EUSTX50 carries the DAX reading. Order follows the watch list.' } },
-    { t: 'FX', sub: 'EdgeFinder · read for ' + P1D, tbl: { cols: EFCOLS, rows: ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'].map(efRow), note: 'Tech, Sent and Eco are the three sub-scores behind the overall.' } },
-    { t: 'Extended pairs', sub: 'EdgeFinder · minor pairs at Very Bullish or Very Bearish', tbl: { cols: EFCOLS, rows: (D.P4X || []).map((r) => r[0]).filter((k) => EFB[k]).map(efRow), note: 'Outside the core 18, shown when the score is extreme.' } }
-  ]
+  ef: (() => {
+    const gh = (t) => [{ v: t, w: 800, c: '#1B9BE0', bg: '#EAF7FE' }];
+    const grp = (t, ks) => [gh(t)].concat(ks.map(efRow));
+    const ext = (D.P4X || []).map((r) => r[0]).filter((k) => EFB[k]);
+    const out = [
+      { t: 'Indices', sub: 'EdgeFinder · read for ' + P1D, tbl: { cols: EFCOLS, rows: [].concat(grp('US INDICES', ['US30', 'SP500', 'NAS100']), grp('EU INDICES', ['UK100', 'GER30', 'EUSTX50']), grp('ASIA INDICES', ['NIKKEI', 'HSI50'])), note: 'EUSTX50 carries the DAX reading. Order follows the watch list.' } },
+      { t: 'Metals and Forex', sub: 'EdgeFinder · read for ' + P1D, tbl: { cols: EFCOLS, rows: [].concat(grp('METALS', ['XAUUSD', 'XAGUSD']), grp('FOREX', ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'])), note: 'Tech, Sent and Eco are the three sub-scores behind the overall.' } }
+    ];
+    if (ext.length) out.push({ t: 'Extended pairs', sub: 'EdgeFinder · minor pairs at Very Bullish or Very Bearish', tbl: { cols: EFCOLS, rows: ext.map(efRow), note: 'Outside the core 18, shown when the score is extreme.' } });
+    return out;
+  })()
 };
 
 AG.find((a) => a.id === 'top').slides = [{ t: 'High conviction', sub: DAY + ' · ' + OPPS.filter((o) => o.ok && o.conv === 'High').length + ' setups', rows: topRows(OPPS.filter((o) => o.ok && o.conv === 'High')) }, { t: 'Moderate conviction', sub: DAY + ' · ' + OPPS.filter((o) => o.ok && o.conv === 'Moderate').length + ' setups', rows: topRows(OPPS.filter((o) => o.ok && o.conv === 'Moderate')) }];
@@ -639,7 +645,7 @@ const tblVals = (cs) => {
   if (!cs || !cs.tbl) return o;
   const T = cs.tbl, n = T.cols.length;
   o.tblCols = T.cols.map((c) => c.w).join(' ');
-  o.tblPad = T.rows.length > 9 ? '13px' : T.rows.length > 4 ? '15px' : '20px';
+  o.tblPad = T.rows.length > 10 ? '13px' : T.rows.length > 8 ? '15px' : T.rows.length > 4 ? '22px' : '24px';
   T.cols.forEach((c, i) => { o['hd_d' + (i + 1)] = 'block'; o['hd_a' + (i + 1)] = c.a; o['hd_t' + (i + 1)] = c.h; });
   o.tblRows = T.rows.map((r) => { const x = {}; for (let i = 1; i <= 8; i++) { const c = r[i - 1]; x['d' + i] = i <= n ? 'block' : 'none'; x['a' + i] = i <= n ? T.cols[i - 1].a : 'left'; x['t' + i] = c ? c.v : ''; x['k' + i] = c && c.c ? c.c : INK; x['b' + i] = c && c.bg ? c.bg : 'transparent'; x['p' + i] = c && c.bg ? '3px 8px' : '0'; x['w' + i] = c && c.w ? c.w : 500; } return x; });
   o.tblNote = T.note || ''; o.tblNoteDisp = T.note ? 'block' : 'none';
