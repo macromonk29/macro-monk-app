@@ -577,18 +577,20 @@ const P1ST = (s2) => s2 === 'BULLISH' ? CH('Bullish', '#DDF3E8', GREEN) : s2 ===
 const P1D = dparts(D.forDay).join(' ');
 const TECH = D.TECH;
 const NAMES = { NZDUSD: 'New Zealand dollar / US dollar', AUDUSD: 'Australian dollar / US dollar', EURUSD: 'Euro / US dollar', GBPUSD: 'Pound / US dollar', USDCAD: 'US dollar / Canadian dollar', USDCHF: 'US dollar / Swiss franc', USDJPY: 'US dollar / Japanese yen', GBPNZD: 'Pound / New Zealand dollar', GBPJPY: 'Pound / Japanese yen', EURGBP: 'Euro / Pound', NIKKEI: 'Nikkei 225', US30: 'Dow Jones', SP500: 'S&P 500', NAS100: 'Nasdaq 100', XAUUSD: 'Gold', XAGUSD: 'Silver', UK100: 'FTSE 100', GER30: 'DAX', EUSTX50: 'Euro Stoxx 50', HSI50: 'Hang Seng' };
-const OPD = P4.concat(D.P4X || []).filter((r) => r[1] !== 'NEUTRAL' && r[2] !== 'LOW').map((r) => [r[0], NAMES[r[0]] || r[0], r[1] === 'LONG' ? 'Long' : 'Short', r[2] === 'HIGH' ? 'High' : 'Moderate', r[3], r[4] || '']);
+const p5ok = (r) => { const e = EFB[r[0]]; if (!e || r[1] === 'NEUTRAL') return false; return r[1] === 'LONG' ? e[1] > 0 : e[1] < 0; };
+const OPD = P4.concat(D.P4X || []).filter((r) => r[1] !== 'NEUTRAL' && r[2] !== 'LOW' && p5ok(r)).map((r) => [r[0], NAMES[r[0]] || r[0], r[1] === 'LONG' ? 'Long' : 'Short', r[2] === 'HIGH' ? 'High' : 'Moderate', r[3], r[4] || '']);
 const OPPS = OPD.map((o) => { const t = TECH[o[0]] || ['UNCLEAR', 'UNCLEAR', 0]; const want = o[2] === 'Long' ? 'BULLISH' : 'BEARISH'; return { id: o[0].toLowerCase(), sym: o[0], grp: o[1], dir: o[2], score: EFB[o[0]] ? EFB[o[0]][1] : 0, conv: o[3], votes: o[4], read: o[5], ok: !!t[2] && t[0] === want && t[1] === want }; });
-const OPPS_ORDER = OPPS.slice().sort((a, b) => (b.ok - a.ok) || ((a.conv === 'High' ? 0 : 1) - (b.conv === 'High' ? 0 : 1))).map((o) => o.id);
+const HAVE_TECH = Object.keys(TECH).length > 0;
+const OPPS_ORDER = OPPS.filter((o) => o.ok || !HAVE_TECH).slice().sort((a, b) => (b.ok - a.ok) || ((a.conv === 'High' ? 0 : 1) - (b.conv === 'High' ? 0 : 1))).map((o) => o.id);
 const topRows = (list) => list.length ? rows(list.map((o) => [o.sym, o.dir + ' · EF ' + (o.score > 0 ? '+' : '') + o.score, o.dir === 'Long' ? GR : RD])) : rows([['None yet', 'Waiting for the technical read', GREY]]);
 const tkChip = (d) => TC(d === 'UNCLEAR' ? 'Unclear' : d);
 const tkRow = (k) => { const t = TECH[k] || ['UNCLEAR', 'UNCLEAR', 0]; const ali = t[2] ? (t[0] === 'BULLISH' ? DIRC('LONG') : DIRC('SHORT')) : tx('-'); return [nm(k), tkChip(t[0]), tkChip(t[1]), ali]; };
 const TKCOLS = [{ h: 'Instrument', w: '1.15fr', a: 'left' }, { h: 'Daily', w: '1fr', a: 'center' }, { h: '4H', w: '1fr', a: 'center' }, { h: 'Aligned', w: '1fr', a: 'center' }];
-const p5Row = (r) => { const e = EFB[r[0]] || ['Neutral', 0]; return [nm(r[0]), DIRC(r[1]), CONVC(r[2]), sn(e[1]), TC(e[0])]; };
-const P5COLS = [{ h: 'Instrument', w: '1fr', a: 'left' }, { h: 'Direction', w: '1fr', a: 'center' }, { h: 'Conv.', w: '1.1fr', a: 'center' }, { h: 'EF', w: '0.5fr', a: 'right' }, { h: 'EF bias', w: '1.45fr', a: 'center' }];
+const p5Row = (r) => { const e = EFB[r[0]] || ['Neutral', 0]; return [nm(r[0]), DIRC(r[1]), CONVC(r[2]), sn(e[1]), r[1] === 'NEUTRAL' ? tx('-') : p5ok(r) ? CH('Aligned', '#DDF3E8', GREEN) : CH('Conflict', '#FFF1D6', '#B26A00')]; };
+const P5COLS = [{ h: 'Instrument', w: '1fr', a: 'left' }, { h: 'Direction', w: '1fr', a: 'center' }, { h: 'Conv.', w: '1.1fr', a: 'center' }, { h: 'EF', w: '0.5fr', a: 'right' }, { h: 'Aligned', w: '1.2fr', a: 'center' }];
 const TBL = {
   p5: [
-    { t: 'Indices and metals', sub: 'Direction, conviction and EdgeFinder · ' + P1D, tbl: { cols: P5COLS, rows: P4.slice(0, 10).map(p5Row), note: 'Direction and conviction come from Phase 4. The EdgeFinder score is the overall, with its bias beside it.' } },
+    { t: 'Indices and metals', sub: 'Direction, conviction and EdgeFinder · ' + P1D, tbl: { cols: P5COLS, rows: P4.slice(0, 10).map(p5Row), note: 'Direction and conviction come from Phase 4. Aligned means the EdgeFinder score points the same way as the direction.' } },
     { t: 'FX', sub: 'Direction, conviction and EdgeFinder · ' + P1D, tbl: { cols: P5COLS, rows: P4.slice(10).map(p5Row), note: 'High means all three phases agree, Moderate two of three.' } },
     { t: 'Extended pairs', sub: 'Direction, conviction and EdgeFinder · ' + P1D, tbl: { cols: P5COLS, rows: (D.P4X || []).filter((r) => EFB[r[0]]).map(p5Row), note: 'Outside the core 18, shown when EdgeFinder flags an extreme score.' } }
   ],
