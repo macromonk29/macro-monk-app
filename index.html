@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Macro Monk</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#6B3FD4">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Macro Monk">
@@ -24,10 +24,10 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div style="width:100%;max-width:520px;margin:0 auto;height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;position:relative;background:#FFFFFF;font-family:Inter,system-ui,sans-serif;color:#14121F">
+<div style="width:100%;max-width:520px;margin:0 auto;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;position:relative;background:#FFFFFF;font-family:Inter,system-ui,sans-serif;color:#14121F">
 <sc-if value="{{needSignIn}}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;z-index:50;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:32px 28px;box-sizing:border-box">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#6B3FD4">MACRO MONK</div>
+<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
 <div style="font-size:34px;font-weight:800;letter-spacing:-0.02em;line-height:1.1">What should we call you?</div>
 <div style="font-size:15px;color:#5C5870;line-height:1.4">Enter your name to get started.</div>
 <input value="{{nameVal}}" onInput="{{setName}}" placeholder="Your first name" style="border:1.5px solid #DDD5F5;border-radius:16px;padding:15px 16px;font-size:16px;font-family:inherit;min-height:52px;box-sizing:border-box;outline:none">
@@ -35,26 +35,26 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 
-<div class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:14px 20px 24px;display:flex;flex-direction:column;gap:18px">
+<div class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:22px 20px 24px;display:flex;flex-direction:column;gap:18px">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#6B3FD4">MACRO MONK</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:700;color:#5C5870">{{todayStr}}</div></div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">{{greeting}}</div>
-<div style="display:flex;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800;letter-spacing:0.16em;color:#6B3FD4">MY ACCOUNT</div><div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#C9B8FF,rgba(201,184,255,0))"></div><div style="font-size:12px;font-weight:700;color:#8A869A"></div></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800;letter-spacing:0.16em;color:#1B9BE0">MY ACCOUNT</div><div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#9AD3F5,rgba(201,184,255,0))"></div><div style="font-size:12px;font-weight:700;color:#8A869A"></div></div>
 <sc-if value="{{noAccts}}" hint-placeholder-val="{{ true }}">
-<div style="background:#F6F3FF;border:2px solid #C9B8FF;border-bottom-width:5px;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px">
-<div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#6B3FD4">START HERE</div>
+<div style="background:#EAF7FE;border:2px solid #9AD3F5;border-bottom-width:5px;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#1B9BE0">START HERE</div>
 <div style="font-size:22px;font-weight:800;letter-spacing:-0.01em;line-height:1.2">Add your account</div>
 <div style="font-size:14px;line-height:1.4;color:#5C5870">Set it up in Trade log, under My accounts.</div>
-<button onClick="{{startAccount}}" style="border:0;border-radius:16px;padding:14px;min-height:50px;font-size:16px;font-weight:800;background:#6B3FD4;color:#fff;box-shadow:0 5px 0 #4B27A8;margin-bottom:5px">Go to Trade log</button>
+<button onClick="{{startAccount}}" style="border:0;border-radius:16px;padding:14px;min-height:50px;font-size:16px;font-weight:800;background:#1B9BE0;color:#fff;box-shadow:0 5px 0 #4B27A8;margin-bottom:5px">Go to Trade log</button>
 </div>
 </sc-if>
 <sc-if value="{{hasAccts}}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{acctCards}}" as="a" hint-placeholder-count="1">
-<button onClick="{{a.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;background:#F6F3FF;border:2px solid #C9B8FF;border-bottom-width:5px;border-radius:22px;padding:16px">
+<button onClick="{{a.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;background:#EAF7FE;border:2px solid #9AD3F5;border-bottom-width:5px;border-radius:22px;padding:16px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
 <div style="font-size:20px;font-weight:800;letter-spacing:-0.01em">{{a.name}}</div>
-<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#fff;background:#6B3FD4;padding:5px 12px;border-radius:12px;display:flex;align-items:center"><span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#fff;margin-right:7px"></span>{{a.type}}</div>
+<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#fff;background:#1B9BE0;padding:5px 12px;border-radius:12px;display:flex;align-items:center"><span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#fff;margin-right:7px"></span>{{a.type}}</div>
 </div>
 <div style="display:flex;gap:8px">
 <div style="flex:1;background:#fff;border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:#8A869A">SIZE</div><div style="font-size:17px;font-weight:800;margin-top:2px">{{a.sizeTxt}}</div></div>
@@ -63,11 +63,11 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </button>
 </sc-for>
-<button onClick="{{startAccount}}" style="border:0;background:none;color:#6B3FD4;font-size:14px;font-weight:700;padding:4px 0;text-align:left;align-self:flex-start">+ Add another account</button>
+<button onClick="{{startAccount}}" style="border:0;background:none;color:#1B9BE0;font-size:14px;font-weight:700;padding:4px 0;text-align:left;align-self:flex-start">+ Add another account</button>
 </sc-if>
-<div style="display:flex;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800;letter-spacing:0.16em;color:#6B3FD4">LIVE TRADES</div><div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#C9B8FF,rgba(201,184,255,0))"></div><div style="font-size:12px;font-weight:700;color:#8A869A">{{liveCount}}</div></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800;letter-spacing:0.16em;color:#1B9BE0">LIVE TRADES</div><div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#9AD3F5,rgba(201,184,255,0))"></div><div style="font-size:12px;font-weight:700;color:#8A869A">{{liveCount}}</div></div>
 <sc-if value="{{noLive}}" hint-placeholder-val="{{ true }}">
-<div style="border:1.5px dashed #DDD5F5;border-radius:20px;padding:26px 18px;text-align:center;font-size:15px;color:#5C5870">No live trades right now</div>
+<div style="border:1.5px dashed #BFE3F8;border-radius:20px;padding:26px 18px;text-align:center;font-size:15px;color:#5C5870">No live trades right now</div>
 </sc-if>
 <sc-for list="{{liveTrades}}" as="t" hint-placeholder-count="0">
 <div style="background:{{t.cardBg}};border:1.5px solid {{t.cardLine}};border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
@@ -79,7 +79,7 @@ button{font-family:inherit;cursor:pointer}
 
 <sc-if value="{{isOpps}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{noDetail}}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#6B3FD4">MACRO MONK</div>
+<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Top opportunities</div>
 <div style="font-size:13px;font-weight:600;color:#5C5870;margin-top:-6px">{{dayLabel}}</div>
 <sc-for list="{{rows}}" as="o" hint-placeholder-count="9">
@@ -101,21 +101,21 @@ button{font-family:inherit;cursor:pointer}
 </sc-for>
 </sc-if>
 <sc-if value="{{hasDetail}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{back}}" style="border:0;background:none;color:#6B3FD4;font-size:15px;font-weight:700;padding:8px 0;text-align:left;align-self:flex-start">‹ Opportunities</button>
+<button onClick="{{back}}" style="border:0;background:none;color:#1B9BE0;font-size:15px;font-weight:700;padding:8px 0;text-align:left;align-self:flex-start">‹ Opportunities</button>
 <div style="display:flex;justify-content:space-between;align-items:center">
 <div style="font-size:34px;font-weight:800;letter-spacing:-0.02em">{{d.sym}}</div>
 <div style="font-size:15px;font-weight:700;padding:6px 16px;border-radius:16px;color:{{d.dirText}};background:{{d.dirBg}}">{{d.dir}}</div>
 </div>
 <div style="font-size:14px;color:#5C5870">{{d.grp}}</div>
 <div style="display:flex;gap:10px">
-<div style="flex:1;background:#F6F3FF;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">EdgeFinder</div><div style="font-size:24px;font-weight:800">{{d.scoreText}}</div></div>
-<div style="flex:1;background:#F6F3FF;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">Conviction</div><div style="font-size:24px;font-weight:800">{{d.conv}}</div></div>
+<div style="flex:1;background:#EAF7FE;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">EdgeFinder</div><div style="font-size:24px;font-weight:800">{{d.scoreText}}</div></div>
+<div style="flex:1;background:#EAF7FE;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">Conviction</div><div style="font-size:24px;font-weight:800">{{d.conv}}</div></div>
 </div>
 <div style="font-size:18px;font-weight:800">Macro read</div>
-<div style="background:#F6F3FF;border-radius:16px;padding:16px;font-size:15px;line-height:1.45;color:#3A3550">{{d.read}}</div>
+<div style="background:#EAF7FE;border-radius:16px;padding:16px;font-size:15px;line-height:1.45;color:#3A3550">{{d.read}}</div>
 <div style="font-size:18px;font-weight:800">Phases</div>
 <sc-for list="{{checks}}" as="c" hint-placeholder-count="3">
-<div style="display:flex;align-items:center;gap:12px;border:1px solid #E5E0F5;border-radius:16px;padding:14px">
+<div style="display:flex;align-items:center;gap:12px;border:1px solid #D2EBFA;border-radius:16px;padding:14px">
 <div style="width:28px;height:28px;border-radius:14px;background:{{c.bg}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg></div>
 <div style="flex:1;font-size:15px;font-weight:600">{{c.label}}</div>
 <div style="font-size:13px;color:#5C5870">{{c.note}}</div>
@@ -125,7 +125,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isAgents}}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#6B3FD4">MACRO MONK</div>
+<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Agents</div>
 <div style="display:flex;align-items:center;gap:8px;margin-top:-6px">
 <div style="width:8px;height:8px;border-radius:4px;background:#0B7A50"></div>
@@ -148,7 +148,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#6B3FD4">MACRO MONK</div>
+<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Trade log</div>
 <div style="display:flex;background:#F0ECFB;border-radius:16px;padding:4px">
 <button onClick="{{secMM}}" style="flex:1;border:0;border-radius:13px;padding:10px 0;min-height:44px;font-size:14px;font-weight:700;background:{{mmBg}};color:{{mmFg}}">Macro Monk</button>
@@ -300,16 +300,16 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isLearn}}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#6B3FD4">MACRO MONK</div>
+<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Learn</div>
 <sc-for list="{{courses}}" as="c" hint-placeholder-count="3">
-<div style="background:#F6F3FF;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
-<div style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#6B3FD4">{{c.num}}</div>
+<div style="background:#EAF7FE;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;font-weight:700;letter-spacing:0.1em;color:#1B9BE0">{{c.num}}</div>
 <div style="font-size:22px;font-weight:800">{{c.name}}</div>
-<div style="height:6px;border-radius:3px;background:#DDD5F5"><div style="width:6%;height:6px;border-radius:3px;background:#6B3FD4"></div></div>
+<div style="height:6px;border-radius:3px;background:#BFE3F8"><div style="width:6%;height:6px;border-radius:3px;background:#1B9BE0"></div></div>
 </div>
 </sc-for>
-<div style="background:#6B3FD4;color:#fff;border-radius:20px;padding:18px;font-size:16px;font-weight:700;text-align:center">Open the Skool community</div>
+<div style="background:#1B9BE0;color:#fff;border-radius:20px;padding:18px;font-size:16px;font-weight:700;text-align:center">Open the Skool community</div>
 </sc-if>
 
 </div>
@@ -772,7 +772,7 @@ class Component extends DCLogic {
       { id: 'agents', label: 'Agents', d: 'M3 12h4l3-8 4 16 3-8h4' },
       { id: 'log', label: 'Trade log', d: 'M7 4v16M17 4v16M5 8h4v8H5zM15 6h4v10h-4z' },
       { id: 'learn', label: 'Learn', d: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5' }
-    ].map((t) => ({ ...t, color: s.tab === t.id ? P : GREY, pick: go(t.id) }));
+    ].map((t) => ({ ...t, color: s.tab === t.id ? (t.id === 'agents' || t.id === 'log' ? P : '#1B9BE0') : GREY, pick: go(t.id) }));
     const agents = AG.map((a) => ({ ...a, open: set({ agent: a.id, slide: 0 }) }));
     const cur = AG.find((a) => a.id === s.agent);
     const nSl = cur ? cur.slides.length : 0;
@@ -867,7 +867,7 @@ class Component extends DCLogic {
       slideHasImg: !!(cs && cs.img), slideNoImg: !(cs && (cs.img || cs.tbl)), slideIsTbl: !!(cs && cs.tbl), cardFlex: cs && cs.img ? '0 1 auto' : '1 1 auto', ...tblVals(cs), slideImg: cs && cs.img ? cs.img : '', slideTitle: cs ? cs.t : '', slideSub: cs ? cs.sub : '', slideNum: 'SLIDE ' + (sl + 1) + ' OF ' + nSl, slideRows, dots,
       prevSlide: () => this.setState({ slide: Math.max(sl - 1, 0) }), nextSlide: () => this.setState({ slide: Math.min(sl + 1, nSl - 1) }),
       noDetail: !det, hasDetail: !!det, d: det || {}, back: set({ detail: null }), checks,
-      opps, rows, agents, tabs,
+      todayStr: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), opps, rows, agents, tabs,
       secMM: set({ sec: 'mm', showAcctForm: false, editId: null }), secMe: set({ sec: 'me', openAcct: null }),
       mmBg: !me ? '#fff' : 'transparent', mmFg: !me ? INK : GREY, meBg: me ? '#fff' : 'transparent', meFg: me ? INK : GREY,
       isMM: onLog && !me, isMe: onLog && me,
