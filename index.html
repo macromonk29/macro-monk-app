@@ -468,19 +468,17 @@ window.mountDC = function (C, tplEl, rootEl) {
 
 </script>
 <script>
-const DAY = 'Monday 7 Dec';
+const DAY = 'Friday 11 Dec';
+const IMGDAY = 'Monday 7 Dec';
 const GREEN = '#0B5A3B', RED = '#A12A2F', INK = '#14121F', GREY = '#5C5870';
 const OPPS = [
-  { id: 'nzdusd', sym: 'NZDUSD', grp: 'New Zealand dollar / US dollar', dir: 'Short', score: -12, conv: 'High', votes: [-1, -1, -1], read: 'NZD ACID versus USD STEEL. NZD sits at a fresh 17-year low; a Reserve Bank hike looks likely but the 2027 path may disappoint. Weak payrolls only steadied the dollar. NZD is 8th of 8 against USD 1st, an 80.7 point gap.' },
-  { id: 'audusd', sym: 'AUDUSD', grp: 'Australian dollar / US dollar', dir: 'Short', score: -10, conv: 'High', votes: [-1, -1, -1], read: 'AUD FRICTION versus USD STEEL. Relief from weak US payrolls, but hopes of an RBA pause cap any gains. AUD is 7th against USD 1st, a 67.9 point gap.' },
-  { id: 'usdchf', sym: 'USDCHF', grp: 'US dollar / Swiss franc', dir: 'Long', score: 8, conv: 'High', votes: [1, 1, 1], read: 'USD STEEL versus CHF ACID. The franc was crushed about 2% on the week by policy divergence, with the SNB on hold. USD is 1st against CHF 4th, a 56.0 point gap.' },
-  { id: 'usdjpy', sym: 'USDJPY', grp: 'US dollar / Japanese yen', dir: 'Long', score: 12, conv: 'Moderate', votes: [1, 0, 1], read: 'USD STEEL versus JPY FRICTION. The yen gained on the jobs shock but dollar bulls still eye 162. USD is 1st against JPY 5th, a 57.4 point gap. Flow gave no vote.' },
-  { id: 'eurusd', sym: 'EURUSD', grp: 'Euro / US dollar', dir: 'Short', score: -8, conv: 'Moderate', votes: [-1, 0, -1], read: 'EUR FRICTION versus USD STEEL. The six-day losing run snapped on the jobs miss, but the trend stays heavy near 1.08. EUR is 3rd against USD 1st, a 55.6 point gap. Flow gave no vote.' },
-  { id: 'gbpnzd', sym: 'GBPNZD', grp: 'Pound / New Zealand dollar', dir: 'Long', score: 8, conv: 'Moderate', votes: [0, 1, 1], read: 'GBP ACID versus NZD ACID. Flow and the currency scoreboard both lean Long: GBP is 2nd against NZD 8th, a 36.1 point gap, and the pair closed +0.40% on Friday. The macro read gave no direction.' },
-  { id: 'xauusd', sym: 'XAUUSD', grp: 'Gold', dir: 'Long', score: -6, conv: 'Moderate', votes: [1, 1, 0], read: 'The day\'s theme leans Long and flow is Very Bullish, up 1.64% on Friday with a 7 day net of +5.60%. The currency scoreboard has no direct mapping for gold. EdgeFinder reads Bearish at -6.' },
-  { id: 'nas100', sym: 'NAS100', grp: 'US indices', dir: 'Short', score: 6, conv: 'Moderate', votes: [-1, -1, 1], read: 'The theme leans Short and flow is Bearish after a 2.65% drop on Friday. The SPX500 meter at 67% and a strong USD are supportive, so P3 votes the other way. EdgeFinder reads Bullish at +6.' },
-  { id: 'gbpusd', sym: 'GBPUSD', grp: 'Pound / US dollar', dir: 'Short', score: -5, conv: 'Moderate', votes: [-1, 0, -1], read: 'GBP ACID versus USD STEEL. The pound hit fresh 20 month lows on the dollar rally and the bounce looks limited. GBP is 2nd against USD 1st, a 44.6 point gap. Flow gave no vote.' },
-  { id: 'nikkei', sym: 'NIKKEI', grp: 'Asian indices', dir: 'Short', score: 0, conv: 'Moderate', votes: [0, -1, -1], read: 'Flow is Bearish after a 2.84% drop on Friday. The Nikkei meter at 43% and JPY at 5th of 8 both sit on the unsupportive side. The macro read gave no direction.' }
+  { id: 'eurusd', sym: 'EURUSD', grp: 'Euro / US dollar', dir: 'Short', score: -5, conv: 'High', votes: [-1, -1, -1], read: 'EURUSD -1.22% after +0.23% and -0.07%: flow Bearish, a 1%+ single-session drop. EUR #4 (36.8%) versus USD #1 (93.6%) leans Short by 56.8 points. All three phases confluent.' },
+  { id: 'gbpusd', sym: 'GBPUSD', grp: 'Pound / US dollar', dir: 'Short', score: -4, conv: 'High', votes: [-1, -1, -1], read: 'GBPUSD -1.12% after +0.25% and +0.14%: flow Bearish. GBP #2 (48.0%) versus USD #1 (93.6%) leans Short by 45.6 points. All three phases confluent.' },
+  { id: 'audusd', sym: 'AUDUSD', grp: 'Australian dollar / US dollar', dir: 'Short', score: -7, conv: 'High', votes: [-1, -1, -1], read: 'AUDUSD -1.50% after +0.32% and -0.06%: flow Bearish. AUD #6 (25.6%) versus USD #1 (93.6%) leans Short by 68.0 points. All three phases confluent.' },
+  { id: 'nzdusd', sym: 'NZDUSD', grp: 'New Zealand dollar / US dollar', dir: 'Short', score: -9, conv: 'High', votes: [-1, -1, -1], read: 'NZDUSD -1.49% after +0.38% and +0.23%: flow Bearish. NZD #7 (7.8%) versus USD #1 (93.6%) leans Short by 85.8 points. All three phases confluent.' },
+  { id: 'usdjpy', sym: 'USDJPY', grp: 'US dollar / Japanese yen', dir: 'Long', score: 7, conv: 'High', votes: [1, 1, 1], read: 'USDJPY +0.35% after +0.20% and +0.25%: flow Very Bullish. USD #1 (93.6%) versus JPY #3 (46.0%) leans Long by 47.6 points. All three phases confluent.' },
+  { id: 'usdcad', sym: 'USDCAD', grp: 'US dollar / Canadian dollar', dir: 'Long', score: 9, conv: 'High', votes: [1, 1, 1], read: 'USDCAD +0.76% after +0.31% and +0.01%: flow Very Bullish. USD #1 (93.6%) versus CAD #8 (2.7%) leans Long by 90.9 points. All three phases confluent.' },
+  { id: 'usdchf', sym: 'USDCHF', grp: 'US dollar / Swiss franc', dir: 'Long', score: 6, conv: 'High', votes: [1, 1, 1], read: 'USDCHF +1.46% after -0.28% and +0.36%: flow Bullish, a 1%+ single-session gain. USD #1 (93.6%) versus CHF #5 (27.1%) leans Long by 66.5 points. All three phases confluent.' }
 ];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const fdate = (s) => { const p = s.split('-'); const x = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); return DOW[x.getUTCDay()] + ' ' + x.getUTCDate() + ' ' + MON[x.getUTCMonth()]; };
@@ -531,8 +529,8 @@ const AG = [
     { t: 'Moderate pairs', sub: 'Storylines with a clear lean', rows: rows([['EURUSD', 'Short', RD, 'The six day losing run snapped on the jobs miss, but the trend stays heavy near 1.08.'], ['GBPUSD', 'Short', RD, 'The pound hit fresh 20 month lows on the dollar rally; the bounce looks limited.'], ['USDJPY', 'Long', GR, 'The yen gained on the jobs shock but dollar bulls still eye 162.']]) }
   ] },
   { id: 'top', name: 'Top OPPs', what: 'Final list', bg: G('#6B3FD4', '#241450'), blurb: 'The day\'s final list of opportunities, with the EdgeFinder score beside each conviction.', slides: [
-    { t: 'High conviction', sub: DAY + ' · 3 setups', rows: rows([['NZDUSD', 'Short · EF -12', RD], ['AUDUSD', 'Short · EF -10', RD], ['USDCHF', 'Long · EF +8', GR]]) },
-    { t: 'Moderate conviction', sub: DAY + ' · 7 setups', rows: rows([['USDJPY', 'Long · EF +12', GR], ['EURUSD', 'Short · EF -8', RD], ['GBPNZD', 'Long · EF +8', GR], ['XAUUSD', 'Long · EF -6', GR], ['NAS100', 'Short · EF +6', RD], ['GBPUSD', 'Short · EF -5', RD], ['NIKKEI', 'Short · EF 0', RD]]) }
+    { t: 'High conviction', sub: DAY + ' · 7 setups', rows: rows([['EURUSD', 'Short · EF -5', RD], ['GBPUSD', 'Short · EF -4', RD], ['AUDUSD', 'Short · EF -7', RD], ['NZDUSD', 'Short · EF -9', RD], ['USDJPY', 'Long · EF +7', GR], ['USDCAD', 'Long · EF +9', GR], ['USDCHF', 'Long · EF +6', GR]]) },
+    { t: 'Moderate conviction', sub: DAY + ' · 6 setups', rows: rows([['US30', 'Short · EF +3', RD], ['SP500', 'Short · EF +3', RD], ['NAS100', 'Short · EF +3', RD], ['NIKKEI', 'Short · EF -2', RD], ['XAUUSD', 'Short · EF -4', RD], ['XAGUSD', 'Short · EF -4', RD]]) }
   ] }
 ];
 // Live slides: the real cards the nightly agents post to Skool for Monday 7 Dec
@@ -543,30 +541,29 @@ const LIVE = {
   p3: ['Currency Scoreboard', ['d602a68465bb4e86ae91f3111c9eec9c88661ccf31454919957b11730206583e', 'de326c9f7f9c4560acd2a0b6a74f8d7e68e428f817bc468dacd7f4891ca60b44', '9898ad93dd9a4c22a7c46d1cc9abf10dd8844edd5fb241e2af6f41a26f494365', '1bae251dda9e4980806779ce29d505242f7b8f269e7d473e9caa7b32d4b476e2']],
   p4: ['Macro Read', ['5219f5656d634891b95436ca23db445cb823d6ab6e4a45fca2965da73633aec4', '3566fbb7405f4553a654959206131bde3ce56cc4b30f492185cb70fe2a4e0021', 'd7bf1c5effb6484ca01f826d6cdd304fcebe158c1cdc418da6bb2608f1e38e8b', 'b630c2b953fb4155a202f3cf4e4c1132f89bd1abe3774d56aff5df21ca0844f4', '206c74788241474496fedab093c8b23849edc47e6f73414b8c068f3a7b0d6b39']],
   p5: ['P5 Analysis', ['6dfc9dd44ae0497bbb8f6c42c6bc7aaefb6eb341b24d46f7996a02d1bb096926', '82f6a771c9da436c9914bc973165b314fc145ad941654a0a8ce5a74eb95d35c4', 'e9d18b32d58f4207bb188576d46373c781f7c4dd6a154a1391bb71cc1457224f']],
-  top: ['Top Opportunities', ['0f443358cecc4b849b52ce8629dd94d5699785323a4b4d4e96cde3b2b8c9a762']],
   tech: ['Technical Tracker', ['a64a011ca48e45e7bcacfdd1ae337a88e5a9db4e1d4247e4a22ab4883c8a4067', 'c70a7e9a0b89492cb182595d571a9cd2ed052961d9d248f0b0a2721cef2d0802']]
 };
 AG.splice(6, 0, { id: 'tech', name: 'Technical', what: 'Bias and 4H momentum', bg: G('#2E9C8F', '#0E4A44'), blurb: 'Daily bias and 4H momentum for each instrument, so the macro read meets the chart.', slides: [] });
 AG.forEach((a) => {
   if (!LIVE[a.id]) return;
   const L = LIVE[a.id];
-  a.slides = L[1].map((h, i) => ({ t: L[0] + (L[1].length > 1 ? ' · ' + (i + 1) + ' of ' + L[1].length : ''), sub: 'From Skool · ' + DAY, img: IMGS[h] || '' }));
+  a.slides = L[1].map((h, i) => ({ t: L[0] + (L[1].length > 1 ? ' · ' + (i + 1) + ' of ' + L[1].length : ''), sub: 'From Skool · ' + IMGDAY, img: IMGS[h] || '' }));
 });
 
-// ---- Live tables (Tue 8 Dec close, EdgeFinder read for Wed 9 Dec) ----
+// ---- Live tables (Thu 10 Dec close, reads for Fri 11 Dec) ----
 const BIAS_C = (b) => { const u = (b || '').toUpperCase(); return u.indexOf('BULL') >= 0 ? ['#DDF3E8', GREEN] : u.indexOf('BEAR') >= 0 ? ['#FDEEEF', RED] : ['#EFEDF5', GREY]; };
 const TC = (b) => { const m = BIAS_C(b); return { v: (b || '').replace(/\b(\w)(\w*)/g, (x, a2, b2) => a2.toUpperCase() + b2.toLowerCase()), bg: m[0], c: m[1], w: 700 }; };
 const pc = (n) => ({ v: (n > 0 ? '+' : n < 0 ? '-' : '') + Math.abs(n).toFixed(2) + '%', c: n > 0 ? GREEN : n < 0 ? RED : GREY, w: 700 });
 const sn = (n, d) => ({ v: (n > 0 ? '+' : n < 0 ? '-' : '') + Math.abs(n).toFixed(d == null ? 0 : d), c: n > 0 ? GREEN : n < 0 ? RED : GREY, w: 700 });
 const nm = (t) => ({ v: t, w: 800 });
 const tx = (t, c) => ({ v: t, c: c || GREY });
-const WL = [["US30",-0.25,[0.13,0.25,0.27,0.09,-0.8,-0.65,0.46],"BEARISH",""],["SP500",-0.64,[0.65,0.85,-0.14,0.15,-1.51,-0.95,0.31],"BEARISH",""],["NAS100",-0.22,[1.2,1.74,-0.65,1.1,-2.65,-1.63,0.67],"BEARISH",""],["UK100",2.49,[0.06,0.54,1.2,0.37,0.11,0.36,-0.15],"NEUTRAL",""],["GER30",1.62,[-0.21,0.59,0.99,0.1,-0.11,0.15,0.11],"NEUTRAL",""],["EUSTX50",1.77,[0.04,0.61,0.99,0.43,-0.72,0.57,-0.15],"NEUTRAL",""],["NIKKEI",0.12,[0.33,1.86,-0.04,1.93,-2.84,-2.42,1.3],"BULLISH",""],["HSI50",-1.42,[-0.54,0.02,-0.04,-1.32,-0.24,0.66,0.04],"BEARISH",""],["XAUUSD",2.77,[-0.69,-0.55,1.51,1.92,1.64,-0.41,-0.65],"BULLISH",""],["XAGUSD",3.21,[-1.58,0.46,3.18,3.11,0.94,-2.36,-0.54],"BEARISH",""],["EURUSD",-0.66,[-0.47,-0.24,-0.18,-0.19,0.08,0.41,-0.07],"NEUTRAL",""],["GBPUSD",-0.68,[-0.44,-0.2,-0.03,-0.34,0.12,0.07,0.14],"NEUTRAL","3 up"],["AUDUSD",-1.06,[-0.54,0.14,0.29,-0.25,-0.63,-0.01,-0.06],"BEARISH","4 down"],["NZDUSD",-1.04,[-0.72,-0.18,0.19,-0.66,-0.27,0.37,0.23],"NEUTRAL",""],["USDJPY",0.75,[0.04,0.77,-0.01,0.02,-0.09,-0.23,0.25],"BEARISH",""],["USDCAD",0,[0.2,-0.02,-0.29,0.23,-0.23,0.1,0.01],"NEUTRAL",""],["USDCHF",2.36,[0.63,0.7,0.25,0.36,0.04,0.02,0.36],"VERY BULLISH","7 up"],["EURGBP",0.05,[-0.03,-0.03,-0.15,0.16,-0.05,0.35,-0.2],"NEUTRAL",""]];
+const WL = [["US30", 0, [0.27, 0.09, -0.8, -0.65, 0.46, 0.26, -3.35], "BEARISH", ""], ["SP500", 0, [-0.14, 0.15, -1.51, -0.95, 0.31, 0.4, -3.22], "BEARISH", ""], ["NAS100", 0, [-0.65, 1.1, -2.65, -1.63, 0.67, 1.01, -3.69], "BEARISH", ""], ["UK100", 0, [1.2, 0.37, 0.11, 0.36, -0.15, 0.07, -1.64], "BEARISH", ""], ["GER30", 0, [0.99, 0.1, -0.11, 0.15, 0.11, 0.27, -2.35], "BEARISH", ""], ["EUSTX50", 0, [0.99, 0.43, -0.72, 0.57, -0.15, 0.36, -2.62], "BEARISH", ""], ["NIKKEI", 0, [-0.04, 1.93, -2.84, -2.42, 1.3, 2, -3.63], "BEARISH", ""], ["HSI50", 0, [-0.04, -1.32, -0.24, 0.66, 0.04, -0.18, -1.46], "BEARISH", ""], ["XAUUSD", 0, [1.51, 1.92, 1.64, -0.41, -0.65, 2.17, -3.88], "BEARISH", ""], ["XAGUSD", 0, [3.18, 3.11, 0.94, -2.36, -0.54, 4.55, -7.84], "BEARISH", ""], ["EURUSD", 0, [-0.18, -0.19, 0.08, 0.41, -0.07, 0.23, -1.22], "BEARISH", ""], ["GBPUSD", 0, [-0.03, -0.34, 0.12, 0.07, 0.14, 0.25, -1.12], "BEARISH", ""], ["AUDUSD", 0, [0.29, -0.25, -0.63, -0.01, -0.06, 0.32, -1.5], "BEARISH", ""], ["NZDUSD", 0, [0.19, -0.66, -0.27, 0.37, 0.23, 0.38, -1.49], "BEARISH", ""], ["USDJPY", 0, [-0.01, 0.02, -0.09, -0.23, 0.25, 0.2, 0.35], "VERY BULLISH", ""], ["USDCAD", 0, [-0.29, 0.23, -0.23, 0.1, 0.01, 0.31, 0.76], "VERY BULLISH", ""], ["USDCHF", 0, [0.25, 0.36, 0.04, 0.02, 0.36, -0.28, 1.46], "BULLISH", ""], ["EURGBP", 0, [-0.15, 0.16, -0.05, 0.35, -0.2, -0.01, -0.1], "NEUTRAL", ""]];
 const flowRow = (w) => [nm(w[0]), pc(w[2][4]), pc(w[2][5]), pc(w[2][6]), TC(w[3])];
-const FLOWCOLS = [{ h: 'Instrument', w: '1.05fr', a: 'left' }, { h: 'Fri', w: '0.75fr', a: 'right' }, { h: 'Mon', w: '0.75fr', a: 'right' }, { h: 'Tue', w: '0.75fr', a: 'right' }, { h: 'Flow', w: '1.4fr', a: 'center' }];
-const CCYF = [["NZD","ZXY",0.26,7,"BULLISH"],["GBP","BXY",0.14,6,"BULLISH"],["USD","DXY",0.06,5,"BULLISH"],["CAD","CXY",-0.01,4,"NEUTRAL"],["EUR","EXY",-0.07,2,"BEARISH"],["AUD","AXY",-0.09,3,"BEARISH"],["JPY","JXY",-0.24,1,"BEARISH"],["CHF","SXY",-0.41,0,"BEARISH"]];
-const CUR = [["USD",88.1,88.1,1,12,69,1,3,2,8,1,75],["GBP",43.9,45.3,2,1,47,-1,-1,0,3,-1,80],["JPY",42,37.2,3,1,50,-1,-1,0,3,-1,71.43],["EUR",32.3,34.3,4,2,26,-1,0,1,3,-1,66.67],["CHF",27.5,28.4,5,0,47,-1,-1,-1,0,0,57.14],["CAD",24.8,24.4,6,1,31,3,-3,-2,1,-1,28.57],["AUD",22.8,22.3,7,-2,38,-1,-3,-2,2,-1,60],["NZD",9.9,9.9,8,-3,30,-1,-3,-2,1,-1,42.86]];
+const FLOWCOLS = [{ h: 'Instrument', w: '1.05fr', a: 'left' }, { h: 'Tue', w: '0.75fr', a: 'right' }, { h: 'Wed', w: '0.75fr', a: 'right' }, { h: 'Thu', w: '0.75fr', a: 'right' }, { h: 'Flow', w: '1.4fr', a: 'center' }];
+const CCYF = [["USD", "DXY", 1.07, 7, "BULLISH"], ["JPY", "JXY", -0.38, 6, "NEUTRAL"], ["CAD", "CXY", -0.73, 5, "NEUTRAL"], ["GBP", "BXY", -1.04, 4, "NEUTRAL"], ["EUR", "EXY", -1.2, 3, "BEARISH"], ["CHF", "SXY", -1.41, 2, "BEARISH"], ["AUD", "AXY", -1.42, 1, "BEARISH"], ["NZD", "ZXY", -1.47, 0, "BEARISH"]];
+const CUR = [["USD", 93.6, 88.1, 1, 9, 71, 1, 3, 2, 5, 1, 63.64], ["GBP", 48, 43.7, 2, 1, 47, -1, -1, 0, 3, -1, 80], ["JPY", 46, 41.7, 3, 1, 50, -1, -1, 0, 3, -1, 71.43], ["EUR", 36.8, 32.3, 4, 2, 26, -1, 0, 1, 3, -1, 66.67], ["CHF", 27.1, 27.3, 5, 0, 47, -1, -1, -1, 0, 0, 57.14], ["AUD", 25.6, 22.7, 6, -2, 38, -1, -3, -2, 2, -1, 60], ["NZD", 7.8, 7.8, 7, -4, 31, -1, -3, -2, 0, -1, 42.86], ["CAD", 2.7, 22.7, 8, -4, 32, -1, -3, -2, 0, -1, 28.57]];
 const GAPS = [["NZDUSD",-78.2,0.23],["AUDUSD",-65.3,-0.06],["USDCAD",63.3,0.02],["USDCHF",60.6,0.36],["EURUSD",-55.8,-0.07],["USDJPY",46.1,0.25],["GBPUSD",-44.2,0.14],["GBPNZD",34,-0.08]];
-const EFB = {"US30":["Bullish",6,2,0,4],"SP500":["Bullish",6,2,0,4],"NAS100":["Neutral",3,-1,0,4],"UK100":["Very Bullish",8,3,0,5],"GER30":["Neutral",1,3,-1,-1],"EUSTX50":["Neutral",1,3,-1,-1],"NIKKEI":["Neutral",-2,3,0,-5],"HSI50":["Neutral",0,-3,1,2],"XAUUSD":["Very Bearish",-7,2,-1,-8],"XAGUSD":["Very Bearish",-7,2,-1,-8],"EURUSD":["Very Bearish",-8,-1,-1,-6],"GBPUSD":["Bearish",-5,-1,-1,-3],"AUDUSD":["Very Bearish",-10,-1,-3,-6],"NZDUSD":["Very Bearish",-12,-1,-3,-8],"USDJPY":["Very Bullish",10,1,3,6],"USDCAD":["Very Bullish",8,-3,3,8],"USDCHF":["Very Bullish",9,1,2,6],"EURGBP":["Neutral",-3,0,-1,-2],"GBPNZD":["Very Bullish",8,1,3,4],"GBPJPY":["Very Bullish",7,2,1,4]};
+const EFB = {"US30": ["Neutral", 3, 0, 0, 3], "SP500": ["Neutral", 3, -1, 1, 3], "NAS100": ["Neutral", 3, -1, 1, 3], "UK100": ["Very Bullish", 8, 3, 0, 5], "GER30": ["Neutral", 0, 3, -1, -2], "EUSTX50": ["Neutral", 0, 3, -1, -2], "NIKKEI": ["Neutral", -2, 3, 0, -5], "HSI50": ["Neutral", -1, -3, 1, 1], "XAUUSD": ["Bearish", -4, 2, -1, -5], "XAGUSD": ["Bearish", -4, 2, -1, -5], "EURUSD": ["Bearish", -5, -1, -1, -3], "GBPUSD": ["Bearish", -4, -1, -1, -2], "AUDUSD": ["Very Bearish", -7, -1, -3, -3], "NZDUSD": ["Very Bearish", -9, -1, -3, -5], "USDJPY": ["Very Bullish", 7, 1, 3, 3], "USDCAD": ["Very Bullish", 9, 1, 3, 5], "USDCHF": ["Bullish", 6, 1, 2, 3], "EURGBP": ["Bearish", -4, -1, -1, -2], "USDZAR": ["Very Bullish", 8, 1, 3, 4], "GBPNZD": ["Very Bullish", 8, 1, 3, 4], "GBPJPY": ["Very Bullish", 7, 2, 1, 4]};
 const efRow = (k) => { const e = EFB[k]; return [nm(k), sn(e[1]), sn(e[2]), sn(e[3]), sn(e[4]), TC(e[0])]; };
 const EFCOLS = [{ h: 'Instrument', w: '1.15fr', a: 'left' }, { h: 'Overall', w: '0.8fr', a: 'right' }, { h: 'Tech', w: '0.5fr', a: 'right' }, { h: 'Sent', w: '0.5fr', a: 'right' }, { h: 'Eco', w: '0.45fr', a: 'right' }, { h: 'Bias', w: '1.65fr', a: 'right' }];
 const CH = (t, bg, c) => ({ v: t, bg: bg, c: c, w: 700 });
@@ -592,17 +589,17 @@ const TBL = {
     { t: 'FX', sub: 'Direction and conviction · '+P1D, tbl: { cols: P4COLS, rows: P4.slice(10).map(p4Row), note: 'High means all three phases agree, Moderate two of three. Up is Long, down is Short.' } }
   ],
   p2: [
-    { t: 'Indices and metals', sub: 'Tue 8 Dec close · flow per instrument', tbl: { cols: FLOWCOLS, rows: WL.slice(0, 10).map(flowRow), note: 'The last three sessions, Tue 8 Dec the latest. Flow is the current bias.' } },
-    { t: 'FX', sub: 'Tue 8 Dec close · flow per pair', tbl: { cols: FLOWCOLS, rows: WL.slice(10).map(flowRow), note: 'The last three sessions, Tue 8 Dec the latest. Flow is the current bias.' } },
-    { t: 'Currency flow', sub: 'Tue 8 Dec close · currency index and crosses', tbl: { cols: [{ h: 'Ccy', w: '0.7fr', a: 'left' }, { h: 'Index', w: '0.8fr', a: 'left' }, { h: 'Tue', w: '0.9fr', a: 'right' }, { h: 'Up', w: '1fr', a: 'right' }, { h: 'Bias', w: '1.2fr', a: 'center' }], rows: CCYF.map((c) => [nm(c[0]), tx(c[1]), pc(c[2]), { v: c[3] + ' of 7', w: 700 }, TC(c[4])]), note: 'Bias comes from the index close and how many of its 7 crosses finished up.' } }
+    { t: 'Indices and metals', sub: 'Thu 10 Dec close · flow per instrument', tbl: { cols: FLOWCOLS, rows: WL.slice(0, 10).map(flowRow), note: 'The last three sessions, Thu 10 Dec the latest. Flow is the current bias.' } },
+    { t: 'FX', sub: 'Thu 10 Dec close · flow per pair', tbl: { cols: FLOWCOLS, rows: WL.slice(10).map(flowRow), note: 'The last three sessions, Thu 10 Dec the latest. Flow is the current bias.' } },
+    { t: 'Currency flow', sub: 'Thu 10 Dec close · currency index and crosses', tbl: { cols: [{ h: 'Ccy', w: '0.7fr', a: 'left' }, { h: 'Index', w: '0.8fr', a: 'left' }, { h: 'Thu', w: '0.9fr', a: 'right' }, { h: 'Up', w: '1fr', a: 'right' }, { h: 'Bias', w: '1.2fr', a: 'center' }], rows: CCYF.map((c) => [nm(c[0]), tx(c[1]), pc(c[2]), { v: c[3] + ' of 7', w: 700 }, TC(c[4])]), note: 'Bias comes from the index close and how many of its 7 crosses finished up.' } }
   ],
   p3: [
-    { t: 'Currency scoreboard', sub: 'Read for Wed 9 Dec · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.6fr', a: 'right' }, { h: 'Strength', w: '0.95fr', a: 'right' }], rows: CUR.map((c) => [tx(String(c[3]), GREY), nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800 }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 700 }]), note: 'Change = composite versus the previous read. No rank changed. GBP and JPY are only 1.9 apart.' } }
+    { t: 'Currency scoreboard', sub: 'Read for Fri 11 Dec · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.6fr', a: 'right' }, { h: 'Strength', w: '0.95fr', a: 'right' }], rows: CUR.map((c) => [tx(String(c[3]), GREY), nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800 }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 700 }]), note: 'Change = composite versus the previous read. CAD fell from 6th to 8th. GBP and JPY are only 2.0 apart.' } }
   ],
   ef: [
-    { t: 'Indices and metals', sub: 'EdgeFinder · read for Wed 9 Dec · NAS100 moved Bullish to Neutral', tbl: { cols: EFCOLS, rows: ['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50', 'XAUUSD', 'XAGUSD'].map(efRow), note: 'EUSTX50 carries the DAX reading. Order follows the watch list.' } },
-    { t: 'FX', sub: 'EdgeFinder · read for Wed 9 Dec · watch list order', tbl: { cols: EFCOLS, rows: ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'].map(efRow), note: 'Tech, Sent and Eco are the three sub-scores behind the overall.' } },
-    { t: 'Extended pairs', sub: 'EdgeFinder · minor pairs at Very Bullish or Very Bearish', tbl: { cols: EFCOLS, rows: ['GBPNZD', 'GBPJPY'].map(efRow), note: 'Outside the core 18, shown when the score is extreme.' } }
+    { t: 'Indices and metals', sub: 'EdgeFinder · read for Fri 11 Dec · US30 and SP500 moved to Neutral', tbl: { cols: EFCOLS, rows: ['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50', 'XAUUSD', 'XAGUSD'].map(efRow), note: 'EUSTX50 carries the DAX reading. Order follows the watch list.' } },
+    { t: 'FX', sub: 'EdgeFinder · read for Fri 11 Dec · EUR and GBP USD pairs eased', tbl: { cols: EFCOLS, rows: ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'].map(efRow), note: 'Tech, Sent and Eco are the three sub-scores behind the overall.' } },
+    { t: 'Extended pairs', sub: 'EdgeFinder · minor pairs at Very Bullish or Very Bearish', tbl: { cols: EFCOLS, rows: ['USDZAR', 'GBPNZD', 'GBPJPY'].map(efRow), note: 'Outside the core 18, shown when the score is extreme.' } }
   ]
 };
 
@@ -727,12 +724,12 @@ class Component extends DCLogic {
     const set = (o) => () => this.setState(o);
     const money = (n) => '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
     const sgn = (n) => (n > 0 ? '+' : n < 0 ? '-' : '');
-    const ORDER = ['usdchf','nzdusd','audusd','usdjpy','eurusd','gbpusd'];
+    const ORDER = ['nzdusd','audusd','eurusd','gbpusd','usdchf','usdjpy','usdcad'];
     const opps = ORDER.map((id) => OPPS.find((x) => x.id === id)).map((o, i) => {
       const long = o.dir === 'Long';
-      return { ...o, ready: i < 3, statusText: i < 3 ? 'Daily and 4H aligned' : 'Waiting for 4H to realign', statusBg: i < 3 ? '#fff' : '#FFF1D6', statusFg: i < 3 ? GREEN : '#B26A00', scoreText: sg(o.score), dirText: long ? GREEN : RED, dirBg: long ? '#DDF3E8' : '#FBE3E4', cardBg: long ? '#EDF8F2' : '#FDEEEF', cardLine: long ? '#BFE5CF' : '#F3C6C9', pick: set({ tab: 'opps', detail: o.id }) };
+      return { ...o, ready: true, statusText: 'Confirm Daily and 4H on the chart', statusBg: '#fff', statusFg: '#5C5870', scoreText: sg(o.score), dirText: long ? GREEN : RED, dirBg: long ? '#DDF3E8' : '#FBE3E4', cardBg: long ? '#EDF8F2' : '#FDEEEF', cardLine: long ? '#BFE5CF' : '#F3C6C9', pick: set({ tab: 'opps', detail: o.id }) };
     });
-    const G3 = [['LONGS', (o) => o.i < 3 && o.dir === 'Long', '#EDF8F2', '#0B5A3B', '#7CC9A0'], ['SHORTS', (o) => o.i < 3 && o.dir === 'Short', '#FDEEEF', '#A12A2F', '#E58E94'], ['WAITING FOR 4H', (o) => o.i >= 3, '#FFF6E3', '#B26A00', '#E8B24F']];
+    const G3 = [['LONGS', (o) => o.dir === 'Long', '#EDF8F2', '#0B5A3B', '#7CC9A0'], ['SHORTS', (o) => o.dir === 'Short', '#FDEEEF', '#A12A2F', '#E58E94'], ['WAITING FOR 4H', (o) => false, '#FFF6E3', '#B26A00', '#E8B24F']];
     const rows = [];
     G3.forEach((g, gi) => {
       const items = opps.map((o, i) => ({ ...o, i })).filter(g[1]);
