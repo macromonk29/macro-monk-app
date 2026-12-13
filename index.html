@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Macro Monk</title>
+<title>MM</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Macro Monk">
+<meta name="apple-mobile-web-app-title" content="MM">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png?v=moon">
@@ -38,31 +38,39 @@ button{font-family:inherit;cursor:pointer}
 <div class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:46px 20px 24px;display:flex;flex-direction:column;gap:18px">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{homeMain}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:700;color:#5C5870">{{todayStr}}</div></div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">{{greeting}}</div>
-<div style="display:flex;align-items:center;gap:10px"><div style="font-size:13px;font-weight:800;letter-spacing:0.16em;color:#1B9BE0">MY ACCOUNTS</div><div style="flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#9AD3F5,rgba(201,184,255,0))"></div><div style="font-size:12px;font-weight:700;color:#8A869A"></div></div>
-<sc-if value="{{noAccts}}" hint-placeholder-val="{{ true }}">
-<div style="background:#EAF7FE;border:2px solid #9AD3F5;border-bottom-width:5px;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px">
-<div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#1B9BE0">START HERE</div>
-<div style="font-size:22px;font-weight:800;letter-spacing:-0.01em;line-height:1.2">Add your account</div>
-<div style="font-size:14px;line-height:1.4;color:#5C5870">Set it up in Trade log, under My accounts.</div>
-<button onClick="{{startAccount}}" style="border:0;border-radius:16px;padding:14px;min-height:50px;font-size:16px;font-weight:800;background:#1B9BE0;color:#fff;box-shadow:0 5px 0 #4B27A8;margin-bottom:5px">Go to Trade log</button>
-</div>
-</sc-if>
-<sc-if value="{{hasAccts}}" hint-placeholder-val="{{ false }}">
-<sc-for list="{{acctCards}}" as="a" hint-placeholder-count="1">
-<button onClick="{{a.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;background:#EAF7FE;border:2px solid #9AD3F5;border-bottom-width:5px;border-radius:22px;padding:16px">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-<div style="font-size:20px;font-weight:800;letter-spacing:-0.01em">{{a.name}}</div>
-<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#fff;background:#1B9BE0;padding:5px 12px;border-radius:12px;display:flex;align-items:center"><span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#fff;margin-right:7px"></span>{{a.type}}</div>
-</div>
-<div style="display:flex;gap:8px">
-<div style="flex:1;background:#fff;border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:#8A869A">SIZE</div><div style="font-size:17px;font-weight:800;margin-top:2px">{{a.sizeTxt}}</div></div>
-<div style="flex:1;background:#fff;border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:#8A869A">BALANCE</div><div style="font-size:17px;font-weight:800;margin-top:2px">{{a.balTxt}}</div></div>
-<div style="flex:1;background:{{a.pBg}};border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:{{a.pFg}}">PROFIT</div><div style="font-size:17px;font-weight:800;margin-top:2px;color:{{a.pFg}}">{{a.pTxt}}</div><div style="font-size:11px;font-weight:700;color:{{a.pFg}}">{{a.pPct}}</div></div>
-</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<sc-for list="{{homeTiles}}" as="h" hint-placeholder-count="4">
+<button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid #E5E0F5;border-radius:20px;overflow:hidden;background:#fff">
+<div style="height:112px;background:{{h.bg}};display:flex;align-items:center;justify-content:center"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"></path></svg></div>
+<div style="padding:12px;display:flex;flex-direction:column;gap:2px"><div style="font-size:16px;font-weight:800">{{h.name}}</div><div style="font-size:12px;color:#5C5870">{{h.what}}</div></div>
 </button>
 </sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:-6px"><div style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Calendar</div><div style="font-size:24px;font-weight:800;color:{{calNetColor}}">{{calNet}}</div></div>
+<div style="display:flex;gap:8px;overflow-x:auto;flex:none;padding-bottom:2px">
+<sc-for list="{{calMonths}}" as="m" hint-placeholder-count="4"><button onClick="{{m.pick}}" style="all:unset;cursor:pointer;flex:none;padding:8px 14px;border-radius:14px;font-size:13px;font-weight:700;background:{{m.bg}};color:{{m.fg}}">{{m.label}}</button></sc-for>
+</div>
+<div style="font-size:12px;color:#5C5870;margin-top:-4px">{{calSub}}</div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:10px;font-weight:700;letter-spacing:0.06em;color:#8A869A"><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div><div>SUN</div></div>
+<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:-8px">
+<sc-for list="{{calCells}}" as="c" hint-placeholder-count="31"><button onClick="{{c.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;height:54px;border-radius:10px;border:1.5px solid {{c.line}};background:{{c.bg}};box-shadow:{{c.sh}};padding:5px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-size:11px;font-weight:700;color:#8A869A">{{c.n}}</span><span style="font-size:11px;font-weight:800;color:{{c.fg}}">{{c.r}}</span></button></sc-for>
+</div>
+<sc-if value="{{calNoSel}}" hint-placeholder-val="{{ true }}"><div style="font-size:13px;color:#8A869A;text-align:center">Tap a day to see the trades taken</div></sc-if>
+<sc-if value="{{calHasSel}}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;font-weight:800;letter-spacing:0.12em;color:#1B9BE0">{{calSelLabel}}</div>
+<sc-for list="{{calTrades}}" as="t" hint-placeholder-count="2">
+<div style="background:{{t.cardBg}};border:1.5px solid {{t.cardLine}};border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:flex;align-items:center;gap:10px"><div style="font-size:20px;font-weight:800">{{t.sym}}</div><div style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;color:{{t.dirText}};background:#fff">{{t.dir}}</div></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end"><div style="font-size:28px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:{{t.resColor}}">{{t.res}}</div><div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:{{t.resColor}};margin-top:4px">{{t.word}}</div></div>
+</div>
+</sc-for>
+</sc-if>
 </sc-if>
 </sc-if>
 
@@ -736,7 +744,7 @@ class Component extends DCLogic {
     }
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mm_app_v1') || 'null'); } catch (e) { saved = null; }
-    this.state = { signedIn: true, uName: 'Jack', tab: 'home', agent: null, slide: 0, detail: null, big: null, sec: 'mm', accounts: [], sel: null, openAcct: null, editId: null, delArm: false, trades: [], showAcctForm: false, aMode: 'new', aCur: '', aName: '', aType: 'Challenge', aPhase: 1, aSize: 50000, aRisk: 1, showForm: false, fSym: 'NZDUSD', fDir: 'Short', fOut: 'Win', fR: '1' };
+    this.state = { signedIn: true, uName: 'Jack', tab: 'home', agent: null, slide: 0, detail: null, big: null, hv: null, calM: null, calSel: null, sec: 'mm', accounts: [], sel: null, openAcct: null, editId: null, delArm: false, trades: [], showAcctForm: false, aMode: 'new', aCur: '', aName: '', aType: 'Challenge', aPhase: 1, aSize: 50000, aRisk: 1, showForm: false, fSym: 'NZDUSD', fDir: 'Short', fOut: 'Win', fR: '1' };
     if (saved && Array.isArray(saved.accounts)) { this.state.accounts = saved.accounts; this.state.trades = Array.isArray(saved.trades) ? saved.trades : []; this.state.sel = saved.sel || null; }
     if (!(saved && Array.isArray(saved.accounts))) {
       this.state.accounts = [
@@ -779,7 +787,7 @@ class Component extends DCLogic {
       if (v === 0) return { label: x[0], bg: '#9A96AB', d: 'M6 12h12', note: 'no vote' };
       return { label: x[0], bg: RED, d: 'M7 7l10 10M17 7L7 17', note: 'against' };
     }) : [];
-    const go = (t) => set({ tab: t, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
+    const go = (t) => set({ tab: t, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
     const tabs = [
       { id: 'home', label: 'Home', d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { id: 'opps', label: 'Opps', d: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
@@ -851,11 +859,45 @@ class Component extends DCLogic {
       const long = t.dir === 'L';
       return { sym: t.i, dir: DIRN[t.dir], dirText: t.dir === 'L' ? GREEN : t.dir === 'S' ? RED : GREY, dirBg: t.dir === 'L' ? '#DDF3E8' : t.dir === 'S' ? '#FBE3E4' : '#ECE8F8', resColor: t.r > 0 ? GREEN : t.r < 0 ? RED : GREY, res: t.r === 0 ? '0R' : sgn(t.r) + Math.abs(t.r) + 'R', word: t.r > 0 ? 'WIN' : t.r < 0 ? 'LOSS' : 'BREAKEVEN', cardBg: t.r > 0 ? '#EDF8F2' : t.r < 0 ? '#FDEEEF' : '#F1F0F5', cardLine: t.r > 0 ? '#BFE5CF' : t.r < 0 ? '#F3C6C9' : '#DAD7E3', meta: fdate(t.d) + ' · ' + CVN[t.cv] + ' conviction · EF ' + sg(t.ef) };
     });
+    const mmWinPct = Math.round(100 * mmW / (mmW + mmL));
+    const calAll = Array.from(new Set(TR.map((t) => t.d.slice(0, 7)))).sort();
+    const calM = calAll.includes(s.calM) ? s.calM : calAll[calAll.length - 1];
+    const calYrs = new Set(calAll.map((m) => m.slice(0, 4))).size > 1;
+    const calLbl = (m) => MON[+m.slice(5) - 1] + (calYrs ? ' ' + m.slice(0, 4) : '');
+    const netOf = (arr) => arr.reduce((a, t) => a + t.r, 0);
+    const rTxt = (v) => (v > 0 ? '+' : v < 0 ? '-' : '') + Math.abs(R2(v)) + 'R';
+    const byDay = {}; TR.forEach((t) => { (byDay[t.d] = byDay[t.d] || []).push(t); });
+    const cy = +calM.slice(0, 4), cmo = +calM.slice(5);
+    const dim = new Date(Date.UTC(cy, cmo, 0)).getUTCDate(), off = (new Date(Date.UTC(cy, cmo - 1, 1)).getUTCDay() + 6) % 7;
+    let greenD = 0, redD = 0;
+    const calCells = [];
+    for (let i = 0; i < off; i++) calCells.push({ n: '', r: '', bg: 'transparent', line: 'transparent', fg: GREY, sh: 'none', pick: () => {} });
+    for (let d = 1; d <= dim; d++) {
+      const key = calM + '-' + (d < 10 ? '0' : '') + d, tr = byDay[key], sel = s.calSel === key;
+      if (!tr) { calCells.push({ n: d, r: '', bg: '#fff', line: '#EEEAF7', fg: GREY, sh: 'none', pick: set({ calSel: null }) }); continue; }
+      const n = netOf(tr);
+      if (n > 0) greenD++; else if (n < 0) redD++;
+      calCells.push({ n: d, r: rTxt(n), bg: n > 0 ? '#DDF3E8' : n < 0 ? '#FBE3E4' : '#ECEAF2', line: n > 0 ? '#9ED8B8' : n < 0 ? '#F0A9AC' : '#CFCADD', fg: n > 0 ? GREEN : n < 0 ? RED : GREY, sh: sel ? '0 0 0 2px #1B9BE0' : 'none', pick: set({ calSel: key }) });
+    }
+    const calMonthNet = netOf(TR.filter((t) => t.d.slice(0, 7) === calM));
+    const selTr = s.calSel && byDay[s.calSel] && s.calSel.slice(0, 7) === calM ? byDay[s.calSel] : null;
+    const calTrades = (selTr || []).map((t) => ({ sym: t.i, dir: DIRN[t.dir], dirText: t.dir === 'L' ? GREEN : t.dir === 'S' ? RED : GREY, resColor: t.r > 0 ? GREEN : t.r < 0 ? RED : GREY, res: t.r === 0 ? '0R' : sgn(t.r) + Math.abs(t.r) + 'R', word: t.r > 0 ? 'WIN' : t.r < 0 ? 'LOSS' : 'BREAKEVEN', cardBg: t.r > 0 ? '#EDF8F2' : t.r < 0 ? '#FDEEEF' : '#F1F0F5', cardLine: t.r > 0 ? '#BFE5CF' : t.r < 0 ? '#F5C4C6' : '#DAD7E4' }));
+    const homeTiles = [
+      { name: 'Calendar', what: MON[+calAll[calAll.length - 1].slice(5) - 1] + ' ' + calAll[calAll.length - 1].slice(0, 4) + ' · ' + rTxt(netOf(TR.filter((t) => t.d.slice(0, 7) === calAll[calAll.length - 1]))), icon: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', bg: G('#2E7D5B', '#0E3B2A'), open: set({ hv: 'cal', calM: null, calSel: null }) },
+      { name: 'Top OPPs', what: OPPS_ORDER.length + ' setups · ' + DAY, icon: 'M3 17l6-6 4 4 8-8M15 7h6v6', bg: G('#6B3FD4', '#241450'), open: go('opps') },
+      { name: 'Agents', what: 'The phases behind the day', icon: 'M3 12h4l3-8 4 16 3-8h4', bg: G('#3B6FD4', '#14245A'), open: go('agents') },
+      { name: 'Trade log', what: TR.length + ' trades · ' + mmWinPct + '% win rate', icon: 'M7 4v16M17 4v16M5 8h4v8H5zM15 6h4v10h-4z', bg: G('#1B9BE0', '#0E4A7A'), open: go('log') }
+    ];
     const onLog = s.tab === 'log';
     const me = s.sec === 'me';
     const hasA = s.accounts.length > 0;
     return {
       dayLabel: DAY,
+      homeMain: s.hv !== 'cal', isCal: s.hv === 'cal', homeTiles, calBack: set({ hv: null, calSel: null }),
+      calMonths: calAll.map((m) => ({ label: calLbl(m), bg: m === calM ? '#1B9BE0' : '#E3F4FD', fg: m === calM ? '#fff' : INK, pick: set({ calM: m, calSel: null }) })),
+      calCells, calNet: rTxt(calMonthNet), calNetColor: calMonthNet > 0 ? GREEN : calMonthNet < 0 ? RED : GREY,
+      calSub: greenD + ' green ' + (greenD === 1 ? 'day' : 'days') + ' · ' + redD + ' red ' + (redD === 1 ? 'day' : 'days'),
+      calNoSel: !selTr, calHasSel: !!selTr, calSelLabel: selTr ? fdate(s.calSel).toUpperCase() : '', calTrades,
       isHome: s.tab === 'home', isOpps: s.tab === 'opps', isAgents: s.tab === 'agents', isLog: onLog, isLearn: s.tab === 'learn',
       noAccts: !hasA, hasAccts: hasA, acctCards,
       liveTrades: [], noLive: true, liveCount: 'None open',
