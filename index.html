@@ -62,7 +62,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <sc-if value="{{entHas}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:15px;font-weight:800;margin-top:2px">{{entDayTitle}}</div>
-<div style="display:flex;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-8px"><div style="flex:1">GROUP</div><div style="width:78px">IRISH</div><div style="width:78px">BANGKOK</div></div>
+<div style="display:flex;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-8px"><div style="flex:1">GROUP</div><div style="width:78px">DUBLIN</div><div style="width:78px">BANGKOK</div></div>
 <div style="border:1px solid #E5E0F5;border-radius:18px;overflow:hidden;background:#fff;flex:none">
 <sc-for list="{{entRows}}" as="r" hint-placeholder-count="6">
 <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #F0ECFB;background:{{r.bg}};color:{{r.fg}};opacity:{{r.op}}">
@@ -941,11 +941,11 @@ class Component extends DCLogic {
     const entRows = closes.map((c) => { const isN = c === nextC, past = c.ts <= nowMs; return { it: hm(c.im), nm: c.nm, bt: hm(bkM(c)), st: isN ? 'NEXT' : past ? 'CLOSED' : '', bg: isN ? '#1B9BE0' : '#fff', fg: isN ? '#fff' : INK, op: past ? 0.45 : 1 }; });
     const entCount = nextC ? cdFmt(nextC.ts - nowMs) : '0:00:00';
     const entWhat = nextC ? nextC.nm : closes.length ? 'All closed' : 'No setups';
-    const entWhen = nextC ? hm(nextC.im) + ' Irish · ' + hm(bkM(nextC)) + ' Bangkok' : closes.length ? 'Done for ' + fdateD.forDay : '';
-    const entClock = 'Irish ' + clk(dubOff) + '  ·  Bangkok ' + clk(420);
+    const entWhen = nextC ? hm(nextC.im) + ' Dublin · ' + hm(bkM(nextC)) + ' Bangkok' : closes.length ? 'Done for ' + fdateD.forDay : '';
+    const entClock = 'Dublin ' + clk(dubOff) + '  ·  Bangkok ' + clk(420);
     const homeTiles = [
       { name: 'Calendar', what: MON[+calAll[calAll.length - 1].slice(5) - 1] + ' ' + calAll[calAll.length - 1].slice(0, 4) + ' · ' + rTxt(netOf(TR.filter((t) => t.d.slice(0, 7) === calAll[calAll.length - 1]))), icon: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', bg: G('#2E7D5B', '#0E3B2A'), open: set({ hv: 'cal', calM: null, calSel: null }) },
-      { name: 'Entry times', what: nextC ? 'Next: ' + nextC.nm + ' ' + hm(nextC.im) + ' Irish' : closes.length ? 'All closed today' : 'No setups yet', icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', bg: G('#C9892B', '#5A3A0E'), open: set({ hv: 'ent', calSel: null }) }
+      { name: 'Entry times', what: nextC ? 'Next: ' + nextC.nm + ' ' + hm(nextC.im) + ' Dublin' : closes.length ? 'All closed today' : 'No setups yet', icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', bg: G('#C9892B', '#5A3A0E'), open: set({ hv: 'ent', calSel: null }) }
     ];
     const onLog = s.tab === 'log';
     const me = s.sec === 'me';
