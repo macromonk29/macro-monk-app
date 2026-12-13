@@ -62,13 +62,12 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <sc-if value="{{entHas}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:15px;font-weight:800;margin-top:2px">{{entDayTitle}}</div>
-<div style="display:flex;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-8px"><div style="width:84px">IRISH</div><div style="flex:1"></div><div style="width:84px;text-align:right">BANGKOK</div></div>
-<div style="border:1px solid #E5E0F5;border-radius:18px;overflow:hidden;background:#fff;flex:none">
+<div style="display:flex;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-8px"><div style="width:92px">IRISH</div><div style="width:92px">BANGKOK</div><div style="flex:1;text-align:right">GROUP</div></div><div style="border:1px solid #E5E0F5;border-radius:18px;overflow:hidden;background:#fff;flex:none">
 <sc-for list="{{entRows}}" as="r" hint-placeholder-count="6">
 <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #F0ECFB;background:{{r.bg}};color:{{r.fg}};opacity:{{r.op}}">
-<div style="width:84px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.it}}</div>
-<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700">{{r.nm}}</div><div style="font-size:11px;font-weight:700;letter-spacing:0.08em;opacity:0.8">{{r.st}}</div></div>
-<div style="width:84px;text-align:right;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums">{{r.bt}}</div>
+<div style="width:92px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.it}}</div>
+<div style="width:92px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.bt}}</div>
+<div style="flex:1;min-width:0;text-align:right"><div style="font-size:15px;font-weight:700">{{r.nm}}</div><div style="font-size:11px;font-weight:700;letter-spacing:0.08em;opacity:0.8">{{r.st}}</div></div>
 </div>
 </sc-for>
 </div>
