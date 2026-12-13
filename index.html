@@ -52,20 +52,28 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 <sc-if value="{{isEnt}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
-<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Entry times</div>
-<div style="font-size:13px;color:#5C5870;margin-top:-8px;line-height:1.4">The potential entry for each 4H candle, once it closes. Irish time and Bangkok time.</div>
-<sc-for list="{{entGroups}}" as="g" hint-placeholder-count="4">
-<div style="border:1px solid #E5E0F5;border-radius:20px;overflow:hidden;background:#fff;flex:none">
-<div style="padding:12px 14px;background:{{g.bg}};color:#fff"><div style="font-size:17px;font-weight:800">{{g.name}}</div><div style="font-size:11px;opacity:0.85;margin-top:2px;line-height:1.35">{{g.ins}}</div></div>
-<div style="display:flex;padding:8px 14px 0;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A"><div style="flex:1">IRISH</div><div style="flex:1">BANGKOK</div></div>
-<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
-<div style="display:flex;padding:8px 14px;border-top:1px solid #F0ECFB;margin-top:6px">
-<div style="flex:1"><div style="font-size:20px;font-weight:800;color:#1B9BE0">{{r.ie}}</div><div style="font-size:11px;color:#8A869A">{{r.ic}} candle</div></div>
-<div style="flex:1"><div style="font-size:20px;font-weight:800">{{r.be}}</div><div style="font-size:11px;color:#8A869A">{{r.bc}} candle</div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:-6px"><div style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Entry times</div></div>
+<div style="font-size:12px;color:#5C5870;margin-top:-8px;font-variant-numeric:tabular-nums">{{entClock}}</div>
+<div style="background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:22px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:4px;flex:none">
+<div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">NEXT 4H CLOSE</div>
+<div style="font-size:50px;font-weight:700;line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{entCount}}</div>
+<div style="font-size:18px;font-weight:700">{{entWhat}}</div>
+<div style="font-size:13px;opacity:0.85">{{entWhen}}</div>
+</div>
+<sc-if value="{{entHas}}" hint-placeholder-val="{{ true }}">
+<div style="font-size:15px;font-weight:800;margin-top:2px">{{entDayTitle}}</div>
+<div style="display:flex;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-8px"><div style="width:84px">IRISH</div><div style="flex:1"></div><div style="width:84px;text-align:right">BANGKOK</div></div>
+<div style="border:1px solid #E5E0F5;border-radius:18px;overflow:hidden;background:#fff;flex:none">
+<sc-for list="{{entRows}}" as="r" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #F0ECFB;background:{{r.bg}};color:{{r.fg}};opacity:{{r.op}}">
+<div style="width:84px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.it}}</div>
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:700">{{r.nm}}</div><div style="font-size:11px;font-weight:700;letter-spacing:0.08em;opacity:0.8">{{r.st}}</div></div>
+<div style="width:84px;text-align:right;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums">{{r.bt}}</div>
 </div>
 </sc-for>
 </div>
-</sc-for>
+</sc-if>
+<sc-if value="{{entNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:10px">No setups for this day yet.</div></sc-if>
 </sc-if>
 <sc-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
@@ -762,6 +770,7 @@ class Component extends DCLogic {
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mm_app_v1') || 'null'); } catch (e) { saved = null; }
     this.state = { signedIn: true, uName: 'Jack', tab: 'home', agent: null, slide: 0, detail: null, big: null, hv: null, calM: null, calSel: null, sec: 'mm', accounts: [], sel: null, openAcct: null, editId: null, delArm: false, trades: [], showAcctForm: false, aMode: 'new', aCur: '', aName: '', aType: 'Challenge', aPhase: 1, aSize: 50000, aRisk: 1, showForm: false, fSym: 'NZDUSD', fDir: 'Short', fOut: 'Win', fR: '1' };
+    setInterval(() => { if (this.state.hv === 'ent') this.setState({ tick: Date.now() }); }, 1000);
     if (saved && Array.isArray(saved.accounts)) { this.state.accounts = saved.accounts; this.state.trades = Array.isArray(saved.trades) ? saved.trades : []; this.state.sel = saved.sel || null; }
     if (!(saved && Array.isArray(saved.accounts))) {
       this.state.accounts = [
@@ -910,17 +919,40 @@ class Component extends DCLogic {
     const hm = (m) => { m = ((m % 1440) + 1440) % 1440; const h = Math.floor(m / 60), mi = m % 60, ap = h >= 12 ? 'pm' : 'am', h12 = h % 12 === 0 ? 12 : h % 12; return h12 + (mi ? ':' + (mi < 10 ? '0' : '') + mi : '') + ap; };
     const hmShort = (m) => hm(m).replace(/(am|pm)$/, '');
     const span = (a, b) => { const A = hm(a), B = hm(b); return A.slice(-2) === B.slice(-2) ? hmShort(a) + '-' + B : A + '-' + B; };
-    const entGroups = ENT.map((g) => ({ name: g.name, ins: g.ins, bg: g.bg, rows: g.c.map((c) => ({ ie: hm(c[1]), ic: span(c[0], c[1]), be: hm(c[1] + bkOff), bc: span(c[0] + bkOff, c[1] + bkOff) })) }));
+    const fxRe = /^[A-Z]{6}$/;
+    const dayTk = OPPS.filter((o) => OPPS_ORDER.includes(o.id)).map((o) => o.sym);
+    const grpOf = (t) => (t === 'UK100' || (fxRe.test(t) && t !== 'XAUUSD' && t !== 'XAGUSD')) ? 0 : (['US30', 'SP500', 'NAS100', 'EUSTX50'].includes(t) ? 1 : t === 'GER30' ? 2 : (t === 'NIKKEI' || t === 'JPN225') ? 3 : -1);
+    const dubOff = tzOffMin('Europe/Dublin');
+    const fy = +D.forDay.slice(0, 4), fmo = +D.forDay.slice(5, 7), fdd = +D.forDay.slice(8, 10);
+    const dayStart = Date.UTC(fy, fmo - 1, fdd);
+    const closes = [];
+    ENT.forEach((g, gi) => {
+      const here = dayTk.filter((t) => grpOf(t) === gi);
+      if (!here.length) return;
+      const nm = gi === 0 ? 'FX' : gi === 1 ? here.join(' + ') : g.name;
+      g.c.forEach((c) => closes.push({ nm, ts: dayStart + (c[1] - dubOff) * 60000, im: c[1] }));
+    });
+    closes.sort((x, y) => x.ts - y.ts);
+    const nowMs = Date.now();
+    const nextC = closes.find((c) => c.ts > nowMs);
+    const cdFmt = (ms) => { const t = Math.max(0, Math.floor(ms / 1000)); const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), sc = t % 60; return h + ':' + (m < 10 ? '0' : '') + m + ':' + (sc < 10 ? '0' : '') + sc; };
+    const bkM = (c) => Math.round(c.ts / 60000) + 420;
+    const clk = (off) => { const m = Math.floor(((nowMs / 60000) + off) % 1440 + 1440) % 1440; const sec = Math.floor(nowMs / 1000) % 60; return (m < 600 ? '0' : '') + Math.floor(m / 60) + ':' + (m % 60 < 10 ? '0' : '') + (m % 60) + ':' + (sec < 10 ? '0' : '') + sec; };
+    const entRows = closes.map((c) => { const isN = c === nextC, past = c.ts <= nowMs; return { it: hm(c.im), nm: c.nm, bt: hm(bkM(c)), st: isN ? 'NEXT' : past ? 'CLOSED' : '', bg: isN ? '#1B9BE0' : '#fff', fg: isN ? '#fff' : INK, op: past ? 0.45 : 1 }; });
+    const entCount = nextC ? cdFmt(nextC.ts - nowMs) : '0:00:00';
+    const entWhat = nextC ? nextC.nm : closes.length ? 'All closed' : 'No setups';
+    const entWhen = nextC ? hm(nextC.im) + ' Irish · ' + hm(bkM(nextC)) + ' Bangkok' : closes.length ? 'Done for ' + fdateD.forDay : '';
+    const entClock = 'Irish ' + clk(dubOff) + '  ·  Bangkok ' + clk(420);
     const homeTiles = [
       { name: 'Calendar', what: MON[+calAll[calAll.length - 1].slice(5) - 1] + ' ' + calAll[calAll.length - 1].slice(0, 4) + ' · ' + rTxt(netOf(TR.filter((t) => t.d.slice(0, 7) === calAll[calAll.length - 1]))), icon: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', bg: G('#2E7D5B', '#0E3B2A'), open: set({ hv: 'cal', calM: null, calSel: null }) },
-      { name: 'Entry times', what: entGroups[0].rows.map((r) => r.ie).join(' · ') + ' · Irish', icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', bg: G('#C9892B', '#5A3A0E'), open: set({ hv: 'ent', calSel: null }) }
+      { name: 'Entry times', what: nextC ? 'Next: ' + nextC.nm + ' ' + hm(nextC.im) + ' Irish' : closes.length ? 'All closed today' : 'No setups yet', icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', bg: G('#C9892B', '#5A3A0E'), open: set({ hv: 'ent', calSel: null }) }
     ];
     const onLog = s.tab === 'log';
     const me = s.sec === 'me';
     const hasA = s.accounts.length > 0;
     return {
       dayLabel: DAY,
-      homeMain: s.hv !== 'cal' && s.hv !== 'ent', isCal: s.hv === 'cal', isEnt: s.hv === 'ent', entGroups, homeTiles, calBack: set({ hv: null, calSel: null }),
+      homeMain: s.hv !== 'cal' && s.hv !== 'ent', isCal: s.hv === 'cal', isEnt: s.hv === 'ent', entRows, entCount, entWhat, entWhen, entClock, entHas: closes.length > 0, entNone: closes.length === 0, entDayTitle: 'Closes for ' + fdate(D.forDay), homeTiles, calBack: set({ hv: null, calSel: null }),
       calMonths: calAll.map((m) => ({ label: calLbl(m), bg: m === calM ? '#1B9BE0' : '#E3F4FD', fg: m === calM ? '#fff' : INK, pick: set({ calM: m, calSel: null }) })),
       calCells, calNet: rTxt(calMonthNet), calNetColor: calMonthNet > 0 ? GREEN : calMonthNet < 0 ? RED : GREY,
       calSub: greenD + ' green ' + (greenD === 1 ? 'day' : 'days') + ' · ' + redD + ' red ' + (redD === 1 ? 'day' : 'days'),
