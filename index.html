@@ -62,12 +62,13 @@ button{font-family:inherit;cursor:pointer}
 </div>
 <sc-if value="{{entHas}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:15px;font-weight:800;margin-top:2px">{{entDayTitle}}</div>
-<div style="display:flex;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-8px"><div style="width:92px">IRISH</div><div style="width:92px">BANGKOK</div><div style="flex:1;text-align:right">GROUP</div></div><div style="border:1px solid #E5E0F5;border-radius:18px;overflow:hidden;background:#fff;flex:none">
+<div style="display:flex;padding:0 14px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-8px"><div style="flex:1">GROUP</div><div style="width:78px">IRISH</div><div style="width:78px">BANGKOK</div></div>
+<div style="border:1px solid #E5E0F5;border-radius:18px;overflow:hidden;background:#fff;flex:none">
 <sc-for list="{{entRows}}" as="r" hint-placeholder-count="6">
 <div style="display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid #F0ECFB;background:{{r.bg}};color:{{r.fg}};opacity:{{r.op}}">
-<div style="width:92px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.it}}</div>
-<div style="width:92px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.bt}}</div>
-<div style="flex:1;min-width:0;text-align:right"><div style="font-size:15px;font-weight:700">{{r.nm}}</div><div style="font-size:11px;font-weight:700;letter-spacing:0.08em;opacity:0.8">{{r.st}}</div></div>
+<div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:800">{{r.nm}}</div><div style="font-size:11px;font-weight:700;letter-spacing:0.08em;opacity:0.8">{{r.st}}</div></div>
+<div style="width:78px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.it}}</div>
+<div style="width:78px;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums">{{r.bt}}</div>
 </div>
 </sc-for>
 </div>
@@ -902,7 +903,7 @@ class Component extends DCLogic {
       if (!tr) { calCells.push({ n: d, r: '', bg: '#fff', line: '#EEEAF7', fg: GREY, sh: 'none', pick: set({ calSel: null }) }); continue; }
       const n = netOf(tr);
       if (n > 0) greenD++; else if (n < 0) redD++;
-      calCells.push({ n: d, r: rTxt(n), bg: n > 0 ? '#DDF3E8' : n < 0 ? '#FBE3E4' : '#ECEAF2', line: n > 0 ? '#9ED8B8' : n < 0 ? '#F0A9AC' : '#CFCADD', fg: n > 0 ? GREEN : n < 0 ? RED : GREY, sh: sel ? '0 0 0 2px #1B9BE0' : 'none', pick: set({ calSel: key }) });
+      calCells.push({ n: d, r: rTxt(n), bg: n > 0 ? '#DDF3E8' : n < 0 ? '#FBE3E4' : '#ECEAF2', line: n > 0 ? '#7FD3A6' : n < 0 ? '#F0A9AC' : '#CFCADD', fg: n > 0 ? '#16A05A' : n < 0 ? RED : GREY, sh: sel ? '0 0 0 2px #1B9BE0' : 'none', pick: set({ calSel: key }) });
     }
     const calMonthNet = netOf(TR.filter((t) => t.d.slice(0, 7) === calM));
     const selTr = s.calSel && byDay[s.calSel] && s.calSel.slice(0, 7) === calM ? byDay[s.calSel] : null;
@@ -953,7 +954,7 @@ class Component extends DCLogic {
       dayLabel: DAY,
       homeMain: s.hv !== 'cal' && s.hv !== 'ent', isCal: s.hv === 'cal', isEnt: s.hv === 'ent', entRows, entCount, entWhat, entWhen, entClock, entHas: closes.length > 0, entNone: closes.length === 0, entDayTitle: 'Closes for ' + fdate(D.forDay), homeTiles, calBack: set({ hv: null, calSel: null }),
       calMonths: calAll.map((m) => ({ label: calLbl(m), bg: m === calM ? '#1B9BE0' : '#E3F4FD', fg: m === calM ? '#fff' : INK, pick: set({ calM: m, calSel: null }) })),
-      calCells, calNet: rTxt(calMonthNet), calNetColor: calMonthNet > 0 ? GREEN : calMonthNet < 0 ? RED : GREY,
+      calCells, calNet: rTxt(calMonthNet), calNetColor: calMonthNet > 0 ? '#16A05A' : calMonthNet < 0 ? RED : GREY,
       calSub: greenD + ' green ' + (greenD === 1 ? 'day' : 'days') + ' · ' + redD + ' red ' + (redD === 1 ? 'day' : 'days'),
       calNoSel: !selTr, calHasSel: !!selTr, calSelLabel: selTr ? fdate(s.calSel).toUpperCase() : '', calTrades,
       isHome: s.tab === 'home', isOpps: s.tab === 'opps', isAgents: s.tab === 'agents', isLog: onLog, isLearn: s.tab === 'learn',
