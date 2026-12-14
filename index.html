@@ -50,19 +50,31 @@ button{font-family:inherit;cursor:pointer}
 <sc-for list="{{newsRows}}" as="e" hint-placeholder-count="3"><div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid #F0ECFB"><div style="width:92px;flex:none"><div style="font-size:15px;font-weight:800;font-variant-numeric:tabular-nums">{{e.dt}}</div><div style="font-size:11px;font-weight:700;color:#8A869A;font-variant-numeric:tabular-nums">{{e.bt}}</div></div><div style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:#E3F4FD;color:#0E4A7A;flex:none">{{e.ccy}}</div><div style="font-size:14px;font-weight:700;line-height:1.25">{{e.ev}}</div></div></sc-for>
 <sc-if value="{{newsNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;padding:6px 0">{{newsNoneTxt}}</div></sc-if>
 </div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:none">
-<div style="background:linear-gradient(160deg,#5B6BD6,#1F2A6B);border-radius:22px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;gap:3px;min-width:0">
-<div style="font-size:10px;font-weight:800;letter-spacing:0.14em;opacity:0.85">{{sesLabel}}</div>
-<div style="font-size:18px;font-weight:800;line-height:1.15">{{sesNow}}</div>
-<div style="font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:4px">{{sesCount}}</div>
-<div style="font-size:11px;font-weight:700;opacity:0.85;line-height:1.3">{{sesNext}}</div>
+<div style="background:linear-gradient(160deg,#5B6BD6,#1F2A6B);border-radius:22px;padding:16px 18px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">CURRENT SESSION</div><div style="font-size:24px;font-weight:800;line-height:1.1">{{sesNow}}</div></div>
+<div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end;flex:none"><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;opacity:0.85">{{sesOpenLbl}}</div><div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{sesOpenCount}}</div></div>
 </div>
-<div style="background:linear-gradient(160deg,#C9892B,#5A3A0E);border-radius:22px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;gap:3px;min-width:0">
-<div style="font-size:10px;font-weight:800;letter-spacing:0.14em;opacity:0.85">NEXT CANDLE CLOSE</div>
-<div style="font-size:18px;font-weight:800;line-height:1.15">{{entWhat}}</div>
-<div style="font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:4px">{{entCount}}</div>
-<div style="font-size:11px;font-weight:700;opacity:0.85;line-height:1.3">{{entWhen}}</div>
+<div style="border:1px solid #E5E0F5;border-radius:22px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:none">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#C9892B">ENTRY TIMES</div><div style="font-size:11px;font-weight:700;color:#8A869A">Candle closes</div></div>
+<div style="background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:18px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;gap:2px">
+<div style="font-size:10px;font-weight:800;letter-spacing:0.14em;opacity:0.85">NEXT 4H CLOSE</div>
+<div style="font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{entCount}}</div>
+<div style="font-size:15px;font-weight:700">{{entWhat}}</div>
+<div style="font-size:12px;opacity:0.85">{{entWhen}}</div>
 </div>
+<sc-if value="{{entHas}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;padding:0 12px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-6px"><div style="flex:1">GROUP</div><div style="width:70px">DUBLIN</div><div style="width:70px">BANGKOK</div></div>
+<div style="border:1px solid #E5E0F5;border-radius:16px;overflow:hidden;background:#fff">
+<sc-for list="{{entRows}}" as="r" hint-placeholder-count="6">
+<div style="display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid #F0ECFB;background:{{r.bg}};color:{{r.fg}};opacity:{{r.op}}">
+<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">{{r.nm}}</div><div style="font-size:10px;font-weight:700;letter-spacing:0.08em;opacity:0.8">{{r.st}}</div></div>
+<div style="width:70px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums">{{r.it}}</div>
+<div style="width:70px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums">{{r.bt}}</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{entNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:6px">No setups for this day yet.</div></sc-if>
 </div>
 <button onClick="{{wStrength}}" style="all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #E5E0F5;border-radius:22px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:none">
 <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#1B9BE0">CURRENCY STRENGTH</div><div style="font-size:12px;font-weight:700;color:#1B9BE0">Phase 3 ›</div></div>
@@ -1054,6 +1066,8 @@ class Component extends DCLogic {
     const sesOpen = SES.filter((x) => x.open);
     const sesNext = SES.slice().sort((a, b) => a.until - b.until)[0];
     const sesNow = sesOpen.length ? sesOpen.map((x) => x.nm).join(' + ') : 'Between sessions';
+    const nxO = SES.filter((x) => !x.open).map((x) => ({ nm: x.nm, u: ((x.o - nowD + 1440) % 1440) || 1440 })).sort((x, y) => x.u - y.u)[0] || { nm: sesNext.nm, u: sesNext.until };
+    const sesOpenRem = nxO.u * 60000 - (nowMs % 60000);
     const sesRem = sesNext.until * 60000 - (nowMs % 60000);
     const sesRows = SES.map((x) => ({ nm: x.nm, st: x.open ? 'OPEN' : 'CLOSED', dt: hm(x.o) + ' - ' + hm(x.c), bt: hm(x.o - dubOff + 420) + ' - ' + hm(x.c - dubOff + 420), bg: x.open ? '#5B6BD6' : '#fff', fg: x.open ? '#fff' : INK }));
     const curTop = CUR.find((c) => c[3] === 1), curBot = CUR.find((c) => c[3] === CUR.length);
@@ -1079,6 +1093,7 @@ class Component extends DCLogic {
       homeMain: !s.hv, isCal: onLog && s.sec === 'cal', isEnt: s.hv === 'ent', isStory: s.hv === 'story', isNews: s.hv === 'news', isSes: s.hv === 'ses',
       storyDay: fdate(D.forDay), storyHas: !!STORY, storyNone: !STORY, storyTitle: STORY ? STORY.title : '', storySyn: STORY ? STORY.synthesis : '', storyItems, storyHeads,
       newsSub: fdate(D.forDay) + ' · Dublin and Bangkok time', newsHas: newsRows.length > 0, newsRows, newsNone: newsRows.length === 0, newsNoneTxt: NW ? (NW.failed ? 'The news feed was unavailable today.' : 'No major events today.') : 'Today\'s events appear once Phase 1 is in.', newsHol: nHol > 0, newsHolTxt: NW ? (NW.holidays || []).map((h) => typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || '')).join(' · ') : '',
+      sesOpenLbl: nxO.nm.toUpperCase() + ' OPENS IN', sesOpenCount: cdFmt(sesOpenRem),
       sesLabel: sesOpen.length ? 'NOW OPEN' : 'MARKETS', sesNow, sesCount: cdFmt(sesRem), sesNext: sesNext.nm + (sesNext.open ? ' closes' : ' opens') + ' · ' + hm(sesNext.open ? sesNext.c : sesNext.o) + ' Dublin', sesRows,
       wStory: set({ hv: 'story' }), wStoryText: STORY ? STORY.synthesis : 'The outlook appears once today\'s Phase 1 is in.',
       wStrength: set({ tab: 'agents', agent: 'p3', slide: 0, hv: null, zoom: false }), wSetups: go('opps'), wSetupN: String(nSet),
