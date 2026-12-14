@@ -59,11 +59,11 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 <sc-if value="{{homeS2}}" hint-placeholder-val="{{ false }}">
-<div style="background:linear-gradient(160deg,#5B6BD6,#1F2A6B);border-radius:22px;padding:16px 18px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none">
-<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">CURRENT SESSION</div><div style="font-size:24px;font-weight:800;line-height:1.1">{{sesNow}}</div></div>
-<div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end;flex:none"><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;opacity:0.85">{{sesOpenLbl}}</div><div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{sesOpenCount}}</div></div>
+<div style="background:{{sesBg}};border-radius:22px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:3px;flex:none">
+<div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">CURRENT SESSION</div>
+<div style="font-size:30px;font-weight:800;line-height:1.1">{{sesName}}</div>
 </div>
-<button onClick="{{wEnt}}" style="all:unset;box-sizing:border-box;cursor:pointer;background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:22px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:4px;flex:none">
+<button onClick="{{wEnt}}" style="all:unset;box-sizing:border-box;cursor:pointer;background:linear-gradient(160deg,#3A4A5E,#161E2B);border-radius:22px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:4px;flex:none">
 <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">NEXT 4H CLOSE</div><div style="font-size:12px;font-weight:700;opacity:0.85">All entry times ›</div></div>
 <div style="font-size:50px;font-weight:700;line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{entCount}}</div>
 <div style="font-size:18px;font-weight:700">{{entWhat}}</div>
@@ -1089,6 +1089,8 @@ class Component extends DCLogic {
       homeMain: !s.hv, isCal: onLog && s.sec === 'cal', isEnt: s.hv === 'ent', isStory: s.hv === 'story', isNews: s.hv === 'news', isSes: s.hv === 'ses',
       storyDay: fdate(D.forDay), storyHas: !!STORY, storyNone: !STORY, storyTitle: STORY ? STORY.title : '', storySyn: STORY ? STORY.synthesis : '', storyItems, storyHeads,
       newsSub: fdate(D.forDay) + ' · Dublin and Bangkok time', newsHas: newsRows.length > 0, newsRows, newsNone: newsRows.length === 0, newsNoneTxt: NW ? (NW.failed ? 'The news feed was unavailable today.' : 'No major events today.') : 'Today\'s events appear once Phase 1 is in.', newsHol: nHol > 0, newsHolTxt: NW ? (NW.holidays || []).map((h) => typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || '')).join(' · ') : '',
+      sesName: sesOpen.some((x) => x.nm === 'New York') ? 'New York' : sesOpen.some((x) => x.nm === 'London') ? 'London' : sesOpen.length ? 'Asia' : 'Asia',
+      sesBg: sesOpen.some((x) => x.nm === 'New York') ? 'linear-gradient(160deg,#F2A03D,#B35A0E)' : sesOpen.some((x) => x.nm === 'London') ? 'linear-gradient(160deg,#1B9BE0,#0E4A7A)' : 'linear-gradient(160deg,#8B5CD6,#3F1F7A)',
       sesOpenLbl: nxO.nm.toUpperCase() + ' OPENS IN', sesOpenCount: cdFmt(sesOpenRem),
       sesLabel: sesOpen.length ? 'NOW OPEN' : 'MARKETS', sesNow, sesCount: cdFmt(sesRem), sesNext: sesNext.nm + (sesNext.open ? ' closes' : ' opens') + ' · ' + hm(sesNext.open ? sesNext.c : sesNext.o) + ' Dublin', sesRows,
       homeS1: s.hs !== 2 && s.hs !== 3, homeS2: s.hs === 2, homeS3: s.hs === 3, hs1: set({ hs: 1 }), hs2: set({ hs: 2 }), hs3: set({ hs: 3 }), wEnt: set({ hv: 'ent', calSel: null }),
