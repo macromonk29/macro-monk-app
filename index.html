@@ -659,7 +659,7 @@ const TBL = {
     ];
   })(),
   p3: [
-    { t: 'Currency scoreboard', sub: 'Read for ' + P1D + ' · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.7fr', a: 'right' }, { h: 'Strength', w: '1.1fr', a: 'right' }], rows: CUR.map((c) => [{ v: String(c[3]), w: 700, c: GREY }, nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800 }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 700 }]), note: 'Change = composite versus the previous read. CAD fell from 6th to 8th. GBP and JPY are only 2.0 apart.' } }
+    { t: 'Currency scoreboard', sub: 'Read for ' + P1D + ' · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.7fr', a: 'right' }, { h: 'Strength', w: '1.1fr', a: 'right' }], rows: CUR.map((c) => { const t = c[1] >= 50 ? { c: '#0B5A3B', bg: '#E4F5EC' } : c[1] >= 25 ? { c: '#8A5A00', bg: '#FCF1DC' } : { c: '#A12A2F', bg: '#FBE8E9' }; return [{ v: String(c[3]), w: 800, c: '#5C5870', bg: '#F1EFF7' }, nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800, ...t }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 800 }]; }), note: 'Change = composite versus the previous read. CAD fell from 6th to 8th. GBP and JPY are only 2.0 apart.' } }
   ],
   ef: (() => {
     const gh = (t) => [{ v: t, w: 800, c: '#1B9BE0', bg: '#EAF7FE' }];
