@@ -362,7 +362,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{zoomOn}}" hint-placeholder-val="{{ false }}">
 <div id="zoom-stage" style="position:absolute;left:0;right:0;top:0;bottom:0;background:#0E0B1A;z-index:40;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;user-select:none">
 <img id="zoom-img" src="{{zoomImg}}" alt="Slide" draggable="false" style="width:100%;height:auto;max-height:100%;object-fit:contain;display:block;pointer-events:none;will-change:transform">
-<div style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#CFC6F5;pointer-events:none">PINCH OR DOUBLE-TAP TO ZOOM · TAP TO CLOSE</div>
+<div style="position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;font-weight:700;letter-spacing:0.08em;color:#CFC6F5;pointer-events:none">{{slideNum}} · SWIPE FOR NEXT · DOUBLE-TAP TO ZOOM · TAP TO CLOSE</div>
 <button onClick="{{closeZoom}}" aria-label="Close" style="position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:22px;border:0;background:#fff;color:#14121F;font-size:22px;font-weight:700;z-index:2">×</button>
 </div>
 </sc-if>
@@ -393,7 +393,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="display:grid;grid-template-columns:{{tblCols}};gap:4px;padding:10px 14px 8px;font-size:10.5px;font-weight:800;letter-spacing:0.06em;color:#8A859B;text-transform:uppercase;border-bottom:1px solid #E5E0F5;flex-shrink:0"><div style="display:{{hd_d1}};text-align:{{hd_a1}}">{{hd_t1}}</div><div style="display:{{hd_d2}};text-align:{{hd_a2}}">{{hd_t2}}</div><div style="display:{{hd_d3}};text-align:{{hd_a3}}">{{hd_t3}}</div><div style="display:{{hd_d4}};text-align:{{hd_a4}}">{{hd_t4}}</div><div style="display:{{hd_d5}};text-align:{{hd_a5}}">{{hd_t5}}</div><div style="display:{{hd_d6}};text-align:{{hd_a6}}">{{hd_t6}}</div><div style="display:{{hd_d7}};text-align:{{hd_a7}}">{{hd_t7}}</div><div style="display:{{hd_d8}};text-align:{{hd_a8}}">{{hd_t8}}</div></div>
 <div class="scroll" style="flex:1;min-height:0;overflow-y:{{tblOv}};padding:0 14px 6px">
 <sc-for list="{{tblRows}}" as="r" hint-placeholder-count="8">
-<div style="display:grid;grid-template-columns:{{tblCols}};gap:4px;align-items:center;padding:{{tblPad}} 0;border-bottom:1px solid #F0ECFB;font-size:13px;font-variant-numeric:tabular-nums"><div style="display:{{r.d1}};text-align:{{r.a1}};min-width:0"><span style="background:{{r.b1}};color:{{r.k1}};border-radius:8px;padding:{{r.p1}};font-weight:{{r.w1}};white-space:nowrap">{{r.t1}}</span></div><div style="display:{{r.d2}};text-align:{{r.a2}};min-width:0"><span style="background:{{r.b2}};color:{{r.k2}};border-radius:8px;padding:{{r.p2}};font-weight:{{r.w2}};white-space:nowrap">{{r.t2}}</span></div><div style="display:{{r.d3}};text-align:{{r.a3}};min-width:0"><span style="background:{{r.b3}};color:{{r.k3}};border-radius:8px;padding:{{r.p3}};font-weight:{{r.w3}};white-space:nowrap">{{r.t3}}</span></div><div style="display:{{r.d4}};text-align:{{r.a4}};min-width:0"><span style="background:{{r.b4}};color:{{r.k4}};border-radius:8px;padding:{{r.p4}};font-weight:{{r.w4}};white-space:nowrap">{{r.t4}}</span></div><div style="display:{{r.d5}};text-align:{{r.a5}};min-width:0"><span style="background:{{r.b5}};color:{{r.k5}};border-radius:8px;padding:{{r.p5}};font-weight:{{r.w5}};white-space:nowrap">{{r.t5}}</span></div><div style="display:{{r.d6}};text-align:{{r.a6}};min-width:0"><span style="background:{{r.b6}};color:{{r.k6}};border-radius:8px;padding:{{r.p6}};font-weight:{{r.w6}};white-space:nowrap">{{r.t6}}</span></div><div style="display:{{r.d7}};text-align:{{r.a7}};min-width:0"><span style="background:{{r.b7}};color:{{r.k7}};border-radius:8px;padding:{{r.p7}};font-weight:{{r.w7}};white-space:nowrap">{{r.t7}}</span></div><div style="display:{{r.d8}};text-align:{{r.a8}};min-width:0"><span style="background:{{r.b8}};color:{{r.k8}};border-radius:8px;padding:{{r.p8}};font-weight:{{r.w8}};white-space:nowrap">{{r.t8}}</span></div></div>
+<div style="display:grid;grid-template-columns:{{tblCols}};gap:4px;align-items:center;padding:{{tblPad}} 0;border-bottom:1px solid #F0ECFB;font-size:13px;font-variant-numeric:tabular-nums"><div style="display:{{r.d1}};text-align:{{r.a1}};min-width:0"><span style="background:{{r.b1}};color:{{r.k1}};border-radius:8px;padding:{{r.p1}};font-weight:{{r.w1}};font-size:{{r.f1}};white-space:nowrap">{{r.t1}}</span></div><div style="display:{{r.d2}};text-align:{{r.a2}};min-width:0"><span style="background:{{r.b2}};color:{{r.k2}};border-radius:8px;padding:{{r.p2}};font-weight:{{r.w2}};font-size:{{r.f2}};white-space:nowrap">{{r.t2}}</span></div><div style="display:{{r.d3}};text-align:{{r.a3}};min-width:0"><span style="background:{{r.b3}};color:{{r.k3}};border-radius:8px;padding:{{r.p3}};font-weight:{{r.w3}};font-size:{{r.f3}};white-space:nowrap">{{r.t3}}</span></div><div style="display:{{r.d4}};text-align:{{r.a4}};min-width:0"><span style="background:{{r.b4}};color:{{r.k4}};border-radius:8px;padding:{{r.p4}};font-weight:{{r.w4}};font-size:{{r.f4}};white-space:nowrap">{{r.t4}}</span></div><div style="display:{{r.d5}};text-align:{{r.a5}};min-width:0"><span style="background:{{r.b5}};color:{{r.k5}};border-radius:8px;padding:{{r.p5}};font-weight:{{r.w5}};font-size:{{r.f5}};white-space:nowrap">{{r.t5}}</span></div><div style="display:{{r.d6}};text-align:{{r.a6}};min-width:0"><span style="background:{{r.b6}};color:{{r.k6}};border-radius:8px;padding:{{r.p6}};font-weight:{{r.w6}};font-size:{{r.f6}};white-space:nowrap">{{r.t6}}</span></div><div style="display:{{r.d7}};text-align:{{r.a7}};min-width:0"><span style="background:{{r.b7}};color:{{r.k7}};border-radius:8px;padding:{{r.p7}};font-weight:{{r.w7}};font-size:{{r.f7}};white-space:nowrap">{{r.t7}}</span></div><div style="display:{{r.d8}};text-align:{{r.a8}};min-width:0"><span style="background:{{r.b8}};color:{{r.k8}};border-radius:8px;padding:{{r.p8}};font-weight:{{r.w8}};font-size:{{r.f8}};white-space:nowrap">{{r.t8}}</span></div></div>
 </sc-for>
 <div style="font-size:11px;line-height:1.4;color:#8A859B;padding:10px 0 4px;display:{{tblNoteDisp}}">{{tblNote}}</div>
 </div>
@@ -559,7 +559,7 @@ const AG = [
     { t: 'Moderate conviction', sub: 'Two of three phases voted together', rows: rows([['USDJPY', 'Long', GR, 'P1 + P3 · EF +12'], ['EURUSD', 'Short', RD, 'P1 + P3 · EF -8'], ['GBPNZD', 'Long', GR, 'P2 + P3 · EF +8'], ['XAUUSD', 'Long', GR, 'P1 + P2 · EF -6'], ['NAS100', 'Short', RD, 'P1 + P2 · EF +6'], ['GBPUSD', 'Short', RD, 'P1 + P3 · EF -5'], ['NIKKEI', 'Short', RD, 'P2 + P3 · EF 0']]) },
     { t: 'Neutral', sub: 'No agreed direction', rows: rows([['US30', 'Neutral', INK, 'P2 Short against P3 Long'], ['SP500', 'Neutral', INK, 'P2 Short against P3 Long'], ['UK100', 'Neutral', INK, 'Only P2 directional'], ['GER30', 'Neutral', INK, 'No directional phase'], ['EUSTX50', 'Neutral', INK, 'Only P2 directional'], ['HSI50', 'Neutral', INK, 'Only P2 directional'], ['XAGUSD', 'Neutral', INK, 'Only P2 directional'], ['EURGBP', 'Neutral', INK, 'P1 Long against P3 Short'], ['USDCAD', 'Neutral', INK, 'Only P3 directional']]) }
   ] },
-  { id: 'p5', name: 'Phase 5', what: 'Direction and conviction', bg: G('#2BA0C9', '#0E4A5A'), blurb: 'Overall direction, conviction and the EdgeFinder score for each instrument.', slides: [
+  { id: 'p5', name: 'Phase 5', what: 'Aligned instruments', bg: G('#2BA0C9', '#0E4A5A'), blurb: 'Overall direction, conviction and the EdgeFinder score for each instrument.', slides: [
     { t: 'Aligned pairs', sub: 'High conviction storylines', rows: rows([['NZDUSD', 'Short', RD, 'Fresh 17 year low for NZD; a hike looks likely but the 2027 path may disappoint. Weak payrolls only steadied the dollar.'], ['AUDUSD', 'Short', RD, 'Relief from weak US payrolls, but RBA pause hopes cap the gains.'], ['USDCHF', 'Long', GR, 'The franc was crushed about 2% on the week by policy divergence; the SNB is on hold.']]) },
     { t: 'Moderate pairs', sub: 'Storylines with a clear lean', rows: rows([['EURUSD', 'Short', RD, 'The six day losing run snapped on the jobs miss, but the trend stays heavy near 1.08.'], ['GBPUSD', 'Short', RD, 'The pound hit fresh 20 month lows on the dollar rally; the bounce looks limited.'], ['USDJPY', 'Long', GR, 'The yen gained on the jobs shock but dollar bulls still eye 162.']]) }
   ] },
@@ -598,8 +598,9 @@ const CCYF = D.CCYF;
 const CUR = D.CUR;
 const GAPS = [["NZDUSD",-78.2,0.23],["AUDUSD",-65.3,-0.06],["USDCAD",63.3,0.02],["USDCHF",60.6,0.36],["EURUSD",-55.8,-0.07],["USDJPY",46.1,0.25],["GBPUSD",-44.2,0.14],["GBPNZD",34,-0.08]];
 const EFB = D.EFB;
-const efRow = (k) => { const e = EFB[k]; return [nm(k), sn(e[1]), sn(e[2]), sn(e[3]), sn(e[4]), TC(e[0])]; };
-const EFCOLS = [{ h: 'Instrument', w: '1.15fr', a: 'left' }, { h: 'Overall', w: '0.8fr', a: 'right' }, { h: 'Tech', w: '0.5fr', a: 'right' }, { h: 'Sent', w: '0.5fr', a: 'right' }, { h: 'Eco', w: '0.45fr', a: 'right' }, { h: 'Bias', w: '1.65fr', a: 'right' }];
+const efOv = (n) => ({ v: (n > 0 ? '+' : n < 0 ? '-' : '') + Math.abs(n), c: n > 0 ? GREEN : n < 0 ? RED : GREY, bg: n > 0 ? '#DDF3E8' : n < 0 ? '#FBE3E4' : '#ECEAF2', w: 800, fs: '17px' });
+const efRow = (k) => { const e = EFB[k]; return [nm(k), sn(e[2]), sn(e[3]), sn(e[4]), efOv(e[1])]; };
+const EFCOLS = [{ h: 'Instrument', w: '1.3fr', a: 'left' }, { h: 'Tech', w: '0.6fr', a: 'right' }, { h: 'Sent', w: '0.6fr', a: 'right' }, { h: 'Eco', w: '0.6fr', a: 'right' }, { h: 'EF overall', w: '1fr', a: 'right' }];
 const CH = (t, bg, c) => ({ v: t, bg: bg, c: c, w: 700 });
 const DIRC = (d) => d === 'LONG' ? CH('Long', '#DDF3E8', GREEN) : d === 'SHORT' ? CH('Short', '#FDEEEF', RED) : CH('Neutral', '#EFEDF5', GREY);
 const CONVC = (v) => v === 'HIGH' ? CH('High', '#E6DDF8', '#5B2FB0') : v === 'MODERATE' ? CH('Moderate', '#F1ECFA', '#7A5AC4') : CH('Low', '#F4F3F8', GREY);
@@ -678,7 +679,7 @@ AG.find((a) => a.id === 'top').slides = [{ t: 'High conviction', sub: DAY + ' ·
 AG.forEach((a) => { if (TBL[a.id]) a.slides = TBL[a.id].map((x) => ({ t: x.t, sub: x.sub, tbl: x.tbl })); });
 // Skool slides for the day (data.json SL): replace the tables when they are for today's forDay
 const SLD = D.SL && D.slDay === D.forDay ? D.SL : null;
-const SLT = { p5: ['Aligned pairs', 'Shifts', 'Tracker'], tech: ['Alignment', 'Tracker'], top: ['Top opportunities'] };
+const SLT = { p5: ['Aligned pairs', 'Tracker'], tech: ['Alignment', 'Tracker'], top: ['Top opportunities'] };
 if (SLD) AG.forEach((a) => { const u = SLD[a.id]; if (!u || !u.length) return; a.slides = u.map((h, i) => ({ t: (SLT[a.id] && SLT[a.id][i]) || ('Slide ' + (i + 1)), sub: 'From Skool · ' + P1D, img: h })); });
 AG.forEach((a) => a.slides.forEach((sl) => { if (sl.img) { const im = new Image(); im.onload = () => { sl.land = im.naturalWidth > im.naturalHeight * 1.1; }; im.src = sl.img; } }));
 const tblVals = (cs) => {
@@ -689,7 +690,7 @@ const tblVals = (cs) => {
   o.tblCols = T.cols.map((c) => c.w).join(' ');
   o.tblPad = T.rows.length > 10 ? '13px' : T.rows.length > 8 ? '15px' : T.rows.length > 4 ? '22px' : '24px';
   T.cols.forEach((c, i) => { o['hd_d' + (i + 1)] = 'block'; o['hd_a' + (i + 1)] = c.a; o['hd_t' + (i + 1)] = c.h; });
-  o.tblRows = T.rows.map((r) => { const x = {}; for (let i = 1; i <= 8; i++) { const c = r[i - 1]; x['d' + i] = i <= n ? 'block' : 'none'; x['a' + i] = i <= n ? T.cols[i - 1].a : 'left'; x['t' + i] = c ? c.v : ''; x['k' + i] = c && c.c ? c.c : INK; x['b' + i] = c && c.bg ? c.bg : 'transparent'; x['p' + i] = c && c.bg ? '3px 8px' : '0'; x['w' + i] = c && c.w ? c.w : 500; } return x; });
+  o.tblRows = T.rows.map((r) => { const x = {}; for (let i = 1; i <= 8; i++) { const c = r[i - 1]; x['d' + i] = i <= n ? 'block' : 'none'; x['a' + i] = i <= n ? T.cols[i - 1].a : 'left'; x['t' + i] = c ? c.v : ''; x['k' + i] = c && c.c ? c.c : INK; x['b' + i] = c && c.bg ? c.bg : 'transparent'; x['p' + i] = c && c.bg ? '3px 8px' : '0'; x['w' + i] = c && c.w ? c.w : 500; x['f' + i] = c && c.fs ? c.fs : '13px'; } return x; });
   if (T.fit) { o.tblOv = 'hidden'; o.tblPad = T.rows.length >= 12 ? '9px' : T.rows.length >= 9 ? '11px' : '15px'; }
   o.tblNote = T.note || ''; o.tblNoteDisp = T.note ? 'block' : 'none';
   return o;
@@ -754,6 +755,9 @@ class Component extends DCLogic {
               const t0 = lastTap;
               setTimeout(() => { if (lastTap === t0 && window.__mmZ.s <= 1.05 && el()) { lastTap = 0; window.__mmClose(); } }, 330);
             }
+          } else if (wasOne && z.s <= 1.05 && g && Math.abs(e.clientX - g.x) > 45 && Math.abs(e.clientX - g.x) > Math.abs(e.clientY - g.y) * 1.3) {
+            const cur = AG.find((a) => a.id === this.state.agent);
+            if (cur) { const n = cur.slides.length, k = Math.min(this.state.slide || 0, n - 1); window.__mmSwiped = Date.now(); window.__mmZ = { s: 1, tx: 0, ty: 0 }; this.setState({ slide: e.clientX < g.x ? Math.min(k + 1, n - 1) : Math.max(k - 1, 0) }); }
           } else if (z.s < 1.02) { z.s = 1; z.tx = 0; z.ty = 0; apply(); }
           g = null;
         } else if (ptrs.size === 1) {
@@ -954,8 +958,8 @@ class Component extends DCLogic {
     const entWhen = nextC ? hm(nextC.im) + ' Dublin · ' + hm(bkM(nextC)) + ' Bangkok' : closes.length ? 'Done for ' + fdateD.forDay : '';
     const entClock = 'Dublin ' + clk(dubOff) + '  ·  Bangkok ' + clk(420);
     const homeTiles = [
-      { name: 'Calendar', what: MON[+calAll[calAll.length - 1].slice(5) - 1] + ' ' + calAll[calAll.length - 1].slice(0, 4) + ' · ' + rTxt(netOf(TR.filter((t) => t.d.slice(0, 7) === calAll[calAll.length - 1]))), icon: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', bg: G('#2E7D5B', '#0E3B2A'), open: set({ hv: 'cal', calM: null, calSel: null }) },
-      { name: 'Entry times', what: nextC ? 'Next: ' + nextC.nm + ' ' + hm(nextC.im) + ' Dublin' : closes.length ? 'All closed today' : 'No setups yet', icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', bg: G('#C9892B', '#5A3A0E'), open: set({ hv: 'ent', calSel: null }) }
+      { name: 'Calendar', what: MON[+calAll[calAll.length - 1].slice(5) - 1] + ' ' + calAll[calAll.length - 1].slice(0, 4), icon: 'M4 6h16v14H4zM4 10h16M9 3v4M15 3v4', bg: G('#2E7D5B', '#0E3B2A'), open: set({ hv: 'cal', calM: null, calSel: null }) },
+      { name: 'Entry times', what: 'Candle closes', icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', bg: G('#C9892B', '#5A3A0E'), open: set({ hv: 'ent', calSel: null }) }
     ];
     const onLog = s.tab === 'log';
     const me = s.sec === 'me';

@@ -23,6 +23,10 @@ elif a and a[0] == 'commit':
     sl = {}
     for k in ('p5', 'tech', 'top'):
         fs = sorted(glob.glob('slides/%s/%s-*.png' % (day, k)), key=lambda p: int(re.findall(r'-(\d+)\.png', p)[0]))
+        if k == 'p5':  # Jack 14 Dec: no P5 Shifts slide (slide 2)
+            for f in fs:
+                if f.endswith('-2.png'): os.remove(f)
+            fs = [f for f in fs if not f.endswith('-2.png')]
         if fs: sl[k] = fs
     if not (sl.get('p5') and sl.get('top')):
         print('slides incomplete, SL not set:', {k: len(v) for k, v in sl.items()}); sys.exit(3)
