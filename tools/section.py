@@ -42,6 +42,11 @@ elif kind == 'p1':
     lean = doc.get('leans', {})
     d['P1L'] = [[k, 'NEUTRAL' if lean.get(k, 'NONE') in ('NONE', '') else lean[k]] for k in order]
     d['P1H'] = [[h['title'], h['impact']] for h in doc['headlines']]
+    d['STORY'] = {k: (doc.get(k) or '') for k in ('synthesis', 'overnight', 'equities', 'metals', 'oil', 'politics')}
+    d['STORY']['title'] = (doc.get('catalyst') or {}).get('title', '')
+    nw = doc.get('news') or {}
+    d['NEWS'] = {'day': nw.get('day', ''), 'failed': bool(nw.get('failed')), 'holidays': nw.get('holidays') or [],
+                 'events': [[e.get('bkk', ''), e.get('ccy', ''), e.get('event', ''), e.get('forecast', ''), e.get('previous', '')] for e in (nw.get('events') or [])]}
 elif kind == 'p4':
     def rd(r):
         t = r.get('txt', {})
