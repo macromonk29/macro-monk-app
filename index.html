@@ -671,6 +671,10 @@ const TBL = {
 
 AG.find((a) => a.id === 'top').slides = [{ t: 'High conviction', sub: DAY + ' · ' + OPPS.filter((o) => o.ok && o.conv === 'High').length + ' setups', rows: topRows(OPPS.filter((o) => o.ok && o.conv === 'High')) }, { t: 'Moderate conviction', sub: DAY + ' · ' + OPPS.filter((o) => o.ok && o.conv === 'Moderate').length + ' setups', rows: topRows(OPPS.filter((o) => o.ok && o.conv === 'Moderate')) }];
 AG.forEach((a) => { if (TBL[a.id]) a.slides = TBL[a.id].map((x) => ({ t: x.t, sub: x.sub, tbl: x.tbl })); });
+// Skool slides for the day (data.json SL): replace the tables when they are for today's forDay
+const SLD = D.SL && D.slDay === D.forDay ? D.SL : null;
+const SLT = { p5: ['Aligned pairs', 'Shifts', 'Tracker'], tech: ['Alignment', 'Tracker'], top: ['Top opportunities'] };
+if (SLD) AG.forEach((a) => { const u = SLD[a.id]; if (!u || !u.length) return; a.slides = u.map((h, i) => ({ t: (SLT[a.id] && SLT[a.id][i]) || ('Slide ' + (i + 1)), sub: 'From Skool · ' + P1D, img: h })); });
 AG.forEach((a) => a.slides.forEach((sl) => { if (sl.img) { const im = new Image(); im.onload = () => { sl.land = im.naturalWidth > im.naturalHeight * 1.1; }; im.src = sl.img; } }));
 const tblVals = (cs) => {
   const o = { tblCols: '1fr', tblPad: '11px', tblRows: [], tblNote: '', tblNoteDisp: 'none' };
