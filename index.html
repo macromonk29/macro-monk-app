@@ -391,7 +391,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{slideIsTbl}}" hint-placeholder-val="{{ false }}">
 <div style="flex:1;min-height:0;display:flex;flex-direction:column">
 <div style="display:grid;grid-template-columns:{{tblCols}};gap:4px;padding:10px 14px 8px;font-size:10.5px;font-weight:800;letter-spacing:0.06em;color:#8A859B;text-transform:uppercase;border-bottom:1px solid #E5E0F5;flex-shrink:0"><div style="display:{{hd_d1}};text-align:{{hd_a1}}">{{hd_t1}}</div><div style="display:{{hd_d2}};text-align:{{hd_a2}}">{{hd_t2}}</div><div style="display:{{hd_d3}};text-align:{{hd_a3}}">{{hd_t3}}</div><div style="display:{{hd_d4}};text-align:{{hd_a4}}">{{hd_t4}}</div><div style="display:{{hd_d5}};text-align:{{hd_a5}}">{{hd_t5}}</div><div style="display:{{hd_d6}};text-align:{{hd_a6}}">{{hd_t6}}</div><div style="display:{{hd_d7}};text-align:{{hd_a7}}">{{hd_t7}}</div><div style="display:{{hd_d8}};text-align:{{hd_a8}}">{{hd_t8}}</div></div>
-<div class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:0 14px 6px">
+<div class="scroll" style="flex:1;min-height:0;overflow-y:{{tblOv}};padding:0 14px 6px">
 <sc-for list="{{tblRows}}" as="r" hint-placeholder-count="8">
 <div style="display:grid;grid-template-columns:{{tblCols}};gap:4px;align-items:center;padding:{{tblPad}} 0;border-bottom:1px solid #F0ECFB;font-size:13px;font-variant-numeric:tabular-nums"><div style="display:{{r.d1}};text-align:{{r.a1}};min-width:0"><span style="background:{{r.b1}};color:{{r.k1}};border-radius:8px;padding:{{r.p1}};font-weight:{{r.w1}};white-space:nowrap">{{r.t1}}</span></div><div style="display:{{r.d2}};text-align:{{r.a2}};min-width:0"><span style="background:{{r.b2}};color:{{r.k2}};border-radius:8px;padding:{{r.p2}};font-weight:{{r.w2}};white-space:nowrap">{{r.t2}}</span></div><div style="display:{{r.d3}};text-align:{{r.a3}};min-width:0"><span style="background:{{r.b3}};color:{{r.k3}};border-radius:8px;padding:{{r.p3}};font-weight:{{r.w3}};white-space:nowrap">{{r.t3}}</span></div><div style="display:{{r.d4}};text-align:{{r.a4}};min-width:0"><span style="background:{{r.b4}};color:{{r.k4}};border-radius:8px;padding:{{r.p4}};font-weight:{{r.w4}};white-space:nowrap">{{r.t4}}</span></div><div style="display:{{r.d5}};text-align:{{r.a5}};min-width:0"><span style="background:{{r.b5}};color:{{r.k5}};border-radius:8px;padding:{{r.p5}};font-weight:{{r.w5}};white-space:nowrap">{{r.t5}}</span></div><div style="display:{{r.d6}};text-align:{{r.a6}};min-width:0"><span style="background:{{r.b6}};color:{{r.k6}};border-radius:8px;padding:{{r.p6}};font-weight:{{r.w6}};white-space:nowrap">{{r.t6}}</span></div><div style="display:{{r.d7}};text-align:{{r.a7}};min-width:0"><span style="background:{{r.b7}};color:{{r.k7}};border-radius:8px;padding:{{r.p7}};font-weight:{{r.w7}};white-space:nowrap">{{r.t7}}</span></div><div style="display:{{r.d8}};text-align:{{r.a8}};min-width:0"><span style="background:{{r.b8}};color:{{r.k8}};border-radius:8px;padding:{{r.p8}};font-weight:{{r.w8}};white-space:nowrap">{{r.t8}}</span></div></div>
 </sc-for>
@@ -606,7 +606,7 @@ const CONVC = (v) => v === 'HIGH' ? CH('High', '#E6DDF8', '#5B2FB0') : v === 'MO
 const VOTE = (n) => n > 0 ? { v: '▲', c: GREEN, w: 700 } : n < 0 ? { v: '▼', c: RED, w: 700 } : { v: '–', c: GREY, w: 500 };
 const P4 = D.P4;
 const p4Row = (r) => [nm(r[0]), DIRC(r[1]), CONVC(r[2]), VOTE(r[3][0]), VOTE(r[3][1]), VOTE(r[3][2])];
-const P4COLS = [{ h: 'Instrument', w: '1.15fr', a: 'left' }, { h: 'Direction', w: '1fr', a: 'center' }, { h: 'Conv.', w: '1.1fr', a: 'center' }, { h: 'P1', w: '0.5fr', a: 'center' }, { h: 'P2', w: '0.5fr', a: 'center' }, { h: 'P3', w: '0.5fr', a: 'center' }];
+const P4COLS = [{ h: 'Instrument', w: '1.35fr', a: 'left' }, { h: 'Direction', w: '1fr', a: 'center' }, { h: 'Conv.', w: '1.1fr', a: 'center' }, { h: 'P1', w: '0.5fr', a: 'center' }, { h: 'P2', w: '0.5fr', a: 'center' }, { h: 'P3', w: '0.5fr', a: 'center' }];
 const P1C = D.P1C;
 const P1L = D.P1L;
 const P1H = D.P1H;
@@ -640,10 +640,14 @@ const TBL = {
     { t: 'Indices and metals', sub: 'Macro narrative · read for '+P1D+' · lean', tbl: { cols: [{ h: 'Instrument', w: '1.3fr', a: 'left' }, { h: 'Lean', w: '1fr', a: 'center' }], rows: P1L.map((l) => [nm(l[0]), DIRC(l[1])]), note: 'Neutral means the narrative gives no clear lean.' } },
     { t: 'Headlines', sub: 'Macro narrative · read for '+P1D+' · what moved the story', tbl: { cols: [{ h: 'Headline', w: '2.2fr', a: 'left' }, { h: 'Impact', w: '1fr', a: 'center' }], rows: P1H.map((h) => [nm(h[0]), P1ST(h[1])]), note: 'Impact is the effect on the currencies named in the headline.' } }
   ],
-  p4: [
-    { t: 'Indices and metals', sub: 'Direction and conviction · '+P1D, tbl: { cols: P4COLS, rows: P4.slice(0, 10).map(p4Row), note: 'P1 P2 P3 are each phase vote: up is Long, down is Short, dash is no vote. Two of three agreeing sets the direction.' } },
-    { t: 'FX', sub: 'Direction and conviction · '+P1D, tbl: { cols: P4COLS, rows: P4.slice(10).map(p4Row), note: 'High means all three phases agree, Moderate two of three. Up is Long, down is Short.' } }
-  ],
+  p4: (() => {
+    const gh = (t) => [{ v: t, w: 800, c: '#1B9BE0', bg: '#EAF7FE' }];
+    const grp = (t, ks) => [gh(t)].concat(ks.map((k) => P4.find((r) => r[0] === k)).filter(Boolean).map(p4Row));
+    return [
+      { t: 'Indices', sub: 'Direction and conviction · ' + P1D, tbl: { cols: P4COLS, rows: [].concat(grp('US INDICES', ['US30', 'SP500', 'NAS100']), grp('EU INDICES', ['UK100', 'GER30', 'EUSTX50']), grp('ASIA INDICES', ['NIKKEI', 'HSI50'])) } },
+      { t: 'Metals and Forex', sub: 'Direction and conviction · ' + P1D, tbl: { cols: P4COLS, rows: [].concat(grp('METALS', ['XAUUSD', 'XAGUSD']), grp('FOREX', ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'])) } }
+    ];
+  })(),
   p2: (() => {
     const gh = (t) => [{ v: t, w: 800, c: '#1B9BE0', bg: '#EAF7FE' }];
     const grp = (t, ks) => [gh(t)].concat(ks.map((k) => WL.find((w) => w[0] === k)).filter(Boolean).map(flowRow));
@@ -670,6 +674,7 @@ const TBL = {
 };
 
 AG.find((a) => a.id === 'top').slides = [{ t: 'High conviction', sub: DAY + ' · ' + OPPS.filter((o) => o.ok && o.conv === 'High').length + ' setups', rows: topRows(OPPS.filter((o) => o.ok && o.conv === 'High')) }, { t: 'Moderate conviction', sub: DAY + ' · ' + OPPS.filter((o) => o.ok && o.conv === 'Moderate').length + ' setups', rows: topRows(OPPS.filter((o) => o.ok && o.conv === 'Moderate')) }];
+['p2', 'p3', 'ef', 'p4'].forEach((k) => TBL[k].forEach((x) => { x.tbl.note = ''; x.tbl.fit = true; }));
 AG.forEach((a) => { if (TBL[a.id]) a.slides = TBL[a.id].map((x) => ({ t: x.t, sub: x.sub, tbl: x.tbl })); });
 // Skool slides for the day (data.json SL): replace the tables when they are for today's forDay
 const SLD = D.SL && D.slDay === D.forDay ? D.SL : null;
@@ -677,7 +682,7 @@ const SLT = { p5: ['Aligned pairs', 'Shifts', 'Tracker'], tech: ['Alignment', 'T
 if (SLD) AG.forEach((a) => { const u = SLD[a.id]; if (!u || !u.length) return; a.slides = u.map((h, i) => ({ t: (SLT[a.id] && SLT[a.id][i]) || ('Slide ' + (i + 1)), sub: 'From Skool · ' + P1D, img: h })); });
 AG.forEach((a) => a.slides.forEach((sl) => { if (sl.img) { const im = new Image(); im.onload = () => { sl.land = im.naturalWidth > im.naturalHeight * 1.1; }; im.src = sl.img; } }));
 const tblVals = (cs) => {
-  const o = { tblCols: '1fr', tblPad: '11px', tblRows: [], tblNote: '', tblNoteDisp: 'none' };
+  const o = { tblOv: 'auto', tblCols: '1fr', tblPad: '11px', tblRows: [], tblNote: '', tblNoteDisp: 'none' };
   for (let i = 1; i <= 8; i++) { o['hd_d' + i] = 'none'; o['hd_a' + i] = 'left'; o['hd_t' + i] = ''; }
   if (!cs || !cs.tbl) return o;
   const T = cs.tbl, n = T.cols.length;
@@ -685,6 +690,7 @@ const tblVals = (cs) => {
   o.tblPad = T.rows.length > 10 ? '13px' : T.rows.length > 8 ? '15px' : T.rows.length > 4 ? '22px' : '24px';
   T.cols.forEach((c, i) => { o['hd_d' + (i + 1)] = 'block'; o['hd_a' + (i + 1)] = c.a; o['hd_t' + (i + 1)] = c.h; });
   o.tblRows = T.rows.map((r) => { const x = {}; for (let i = 1; i <= 8; i++) { const c = r[i - 1]; x['d' + i] = i <= n ? 'block' : 'none'; x['a' + i] = i <= n ? T.cols[i - 1].a : 'left'; x['t' + i] = c ? c.v : ''; x['k' + i] = c && c.c ? c.c : INK; x['b' + i] = c && c.bg ? c.bg : 'transparent'; x['p' + i] = c && c.bg ? '3px 8px' : '0'; x['w' + i] = c && c.w ? c.w : 500; } return x; });
+  if (T.fit) { o.tblOv = 'hidden'; o.tblPad = T.rows.length >= 12 ? '9px' : T.rows.length >= 9 ? '11px' : '15px'; }
   o.tblNote = T.note || ''; o.tblNoteDisp = T.note ? 'block' : 'none';
   return o;
 };
