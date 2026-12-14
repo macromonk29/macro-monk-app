@@ -367,7 +367,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 <div style="position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;display:flex;flex-direction:column;z-index:20">
-<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:24px 20px 14px;box-sizing:border-box">
+<div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:30px 20px 14px;box-sizing:border-box">
 <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
 <div style="width:52px;height:52px;border-radius:15px;background:{{popBg}};display:flex;align-items:flex-end;justify-content:center;overflow:hidden;flex-shrink:0">
 <svg width="38" height="43" viewBox="0 0 92 104" aria-hidden="true"><circle cx="46" cy="36" r="17" fill="#E9C9A8"/><path d="M10 104C10 68 28 56 46 56C64 56 82 68 82 104Z" fill="#14121F"/></svg>
@@ -603,11 +603,11 @@ const efRow = (k) => { const e = EFB[k]; return [nm(k), sn(e[2]), sn(e[3]), sn(e
 const EFCOLS = [{ h: 'Instrument', w: '1.3fr', a: 'left' }, { h: 'Tech', w: '0.6fr', a: 'right' }, { h: 'Sent', w: '0.6fr', a: 'right' }, { h: 'Eco', w: '0.6fr', a: 'right' }, { h: 'EF overall', w: '1fr', a: 'right' }];
 const CH = (t, bg, c) => ({ v: t, bg: bg, c: c, w: 700 });
 const DIRC = (d) => d === 'LONG' ? CH('Long', '#DDF3E8', GREEN) : d === 'SHORT' ? CH('Short', '#FDEEEF', RED) : CH('Neutral', '#EFEDF5', GREY);
-const CONVC = (v) => v === 'HIGH' ? CH('High', '#E6DDF8', '#5B2FB0') : v === 'MODERATE' ? CH('Moderate', '#F1ECFA', '#7A5AC4') : CH('Low', '#F4F3F8', GREY);
+const CONVC = (v) => v === 'HIGH' ? { v: 'High', w: 700 } : v === 'MODERATE' ? { v: 'Moderate', w: 600 } : { v: 'Low', w: 500, c: GREY };
 const VOTE = (n) => n > 0 ? { v: '▲', c: GREEN, w: 700 } : n < 0 ? { v: '▼', c: RED, w: 700 } : { v: '–', c: GREY, w: 500 };
 const P4 = D.P4;
 const p4Row = (r) => [nm(r[0]), DIRC(r[1]), CONVC(r[2]), VOTE(r[3][0]), VOTE(r[3][1]), VOTE(r[3][2])];
-const P4COLS = [{ h: 'Instrument', w: '1.35fr', a: 'left' }, { h: 'Direction', w: '1fr', a: 'center' }, { h: 'Conv.', w: '1.1fr', a: 'center' }, { h: 'P1', w: '0.5fr', a: 'center' }, { h: 'P2', w: '0.5fr', a: 'center' }, { h: 'P3', w: '0.5fr', a: 'center' }];
+const P4COLS = [{ h: 'Instrument', w: '1.25fr', a: 'left' }, { h: 'Direction', w: '1.1fr', a: 'center' }, { h: 'Conv.', w: '1.15fr', a: 'center' }, { h: 'P1', w: '0.62fr', a: 'center' }, { h: 'P2', w: '0.5fr', a: 'center' }, { h: 'P3', w: '0.5fr', a: 'center' }];
 const P1C = D.P1C;
 const P1L = D.P1L;
 const P1H = D.P1H;
@@ -659,7 +659,7 @@ const TBL = {
     ];
   })(),
   p3: [
-    { t: 'Currency scoreboard', sub: 'Read for ' + P1D + ' · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.6fr', a: 'right' }, { h: 'Strength', w: '0.95fr', a: 'right' }], rows: CUR.map((c) => { const lv = (v, hi, mid) => v >= hi ? { c: '#0B5A3B', bg: '#DDF3E8' } : v >= mid ? { c: '#8A5A00', bg: '#FFF1D6' } : { c: '#A12A2F', bg: '#FBE3E4' }; const rk = c[3] <= 3 ? { c: '#0B5A3B', bg: '#DDF3E8' } : c[3] >= CUR.length - 2 ? { c: '#A12A2F', bg: '#FBE3E4' } : { c: '#5C5870', bg: '#ECE8F8' }; return [{ v: String(c[3]), w: 800, ...rk }, nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800, ...lv(c[1], 50, 25) }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 700, ...lv(c[5], 50, 35) }]; }), note: 'Change = composite versus the previous read. CAD fell from 6th to 8th. GBP and JPY are only 2.0 apart.' } }
+    { t: 'Currency scoreboard', sub: 'Read for ' + P1D + ' · composite strength', tbl: { cols: [{ h: '#', w: '0.35fr', a: 'left' }, { h: 'Ccy', w: '0.8fr', a: 'left' }, { h: 'Score', w: '0.95fr', a: 'right' }, { h: 'Change', w: '0.95fr', a: 'right' }, { h: 'EF', w: '0.7fr', a: 'right' }, { h: 'Strength', w: '1.1fr', a: 'right' }], rows: CUR.map((c) => [{ v: String(c[3]), w: 700, c: GREY }, nm(c[0]), { v: c[1].toFixed(1) + '%', w: 800 }, sn(Math.round((c[1] - c[2]) * 10) / 10, 1), sn(c[4]), { v: String(c[5]), w: 700 }]), note: 'Change = composite versus the previous read. CAD fell from 6th to 8th. GBP and JPY are only 2.0 apart.' } }
   ],
   ef: (() => {
     const gh = (t) => [{ v: t, w: 800, c: '#1B9BE0', bg: '#EAF7FE' }];
