@@ -43,7 +43,8 @@ button{font-family:inherit;cursor:pointer}
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">{{greeting}}</div>
 <div style="display:flex;background:#E3F4FD;border-radius:16px;padding:4px;flex:none">
 <button onClick="{{hs1}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs1Bg}};color:{{hs1Fg}}">Today</button>
-<button onClick="{{hs2}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs2Bg}};color:{{hs2Fg}}">Markets</button>
+<button onClick="{{hs2}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs2Bg}};color:{{hs2Fg}}">Entry</button>
+<button onClick="{{hs3}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs3Bg}};color:{{hs3Fg}}">Markets</button>
 </div>
 <sc-if value="{{homeS1}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{wStory}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:22px;padding:16px 18px 18px;color:#fff;flex:none">
@@ -56,34 +57,20 @@ button{font-family:inherit;cursor:pointer}
 <sc-for list="{{newsRows}}" as="e" hint-placeholder-count="3"><div style="display:flex;align-items:center;padding:9px 0;border-top:1px solid #F0ECFB"><div style="flex:1;min-width:0;display:flex;align-items:center;gap:8px"><div style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:8px;background:#E3F4FD;color:#0E4A7A;flex:none">{{e.ccy}}</div><div style="font-size:14px;font-weight:700;line-height:1.25">{{e.ev}}</div></div><div style="width:68px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums">{{e.dt}}</div><div style="width:68px;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums">{{e.bt}}</div></div></sc-for>
 <sc-if value="{{newsNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;padding:6px 0">{{newsNoneTxt}}</div></sc-if>
 </div>
+</sc-if>
+<sc-if value="{{homeS2}}" hint-placeholder-val="{{ false }}">
 <div style="background:linear-gradient(160deg,#5B6BD6,#1F2A6B);border-radius:22px;padding:16px 18px;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none">
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">CURRENT SESSION</div><div style="font-size:24px;font-weight:800;line-height:1.1">{{sesNow}}</div></div>
 <div style="display:flex;flex-direction:column;gap:3px;align-items:flex-end;flex:none"><div style="font-size:11px;font-weight:800;letter-spacing:0.08em;opacity:0.85">{{sesOpenLbl}}</div><div style="font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{sesOpenCount}}</div></div>
 </div>
+<button onClick="{{wEnt}}" style="all:unset;box-sizing:border-box;cursor:pointer;background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:22px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:4px;flex:none">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">NEXT 4H CLOSE</div><div style="font-size:12px;font-weight:700;opacity:0.85">All entry times ›</div></div>
+<div style="font-size:50px;font-weight:700;line-height:1.05;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{entCount}}</div>
+<div style="font-size:18px;font-weight:700">{{entWhat}}</div>
+<div style="font-size:13px;opacity:0.85">{{entWhen}}</div>
+</button>
 </sc-if>
-<sc-if value="{{homeS2}}" hint-placeholder-val="{{ false }}">
-<div style="border:1px solid #E5E0F5;border-radius:22px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:none">
-<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#C9892B">ENTRY TIMES</div><div style="font-size:11px;font-weight:700;color:#8A869A">Candle closes</div></div>
-<div style="background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:18px;padding:14px 16px;color:#fff;display:flex;flex-direction:column;gap:2px">
-<div style="font-size:10px;font-weight:800;letter-spacing:0.14em;opacity:0.85">NEXT 4H CLOSE</div>
-<div style="font-size:34px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">{{entCount}}</div>
-<div style="font-size:15px;font-weight:700">{{entWhat}}</div>
-<div style="font-size:12px;opacity:0.85">{{entWhen}}</div>
-</div>
-<sc-if value="{{entHas}}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;padding:0 12px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-bottom:-6px"><div style="flex:1">GROUP</div><div style="width:70px">DUBLIN</div><div style="width:70px">BANGKOK</div></div>
-<div style="border:1px solid #E5E0F5;border-radius:16px;overflow:hidden;background:#fff">
-<sc-for list="{{entRows}}" as="r" hint-placeholder-count="6">
-<div style="display:flex;align-items:center;padding:10px 12px;border-bottom:1px solid #F0ECFB;background:{{r.bg}};color:{{r.fg}};opacity:{{r.op}}">
-<div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:800">{{r.nm}}</div><div style="font-size:10px;font-weight:700;letter-spacing:0.08em;opacity:0.8">{{r.st}}</div></div>
-<div style="width:70px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums">{{r.it}}</div>
-<div style="width:70px;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums">{{r.bt}}</div>
-</div>
-</sc-for>
-</div>
-</sc-if>
-<sc-if value="{{entNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:6px">No setups for this day yet.</div></sc-if>
-</div>
+<sc-if value="{{homeS3}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{wStrength}}" style="all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #E5E0F5;border-radius:22px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:10px;flex:none">
 <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#1B9BE0">CURRENCY STRENGTH</div><div style="font-size:12px;font-weight:700;color:#1B9BE0">Phase 3 ›</div></div>
 <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px">
@@ -1104,7 +1091,8 @@ class Component extends DCLogic {
       newsSub: fdate(D.forDay) + ' · Dublin and Bangkok time', newsHas: newsRows.length > 0, newsRows, newsNone: newsRows.length === 0, newsNoneTxt: NW ? (NW.failed ? 'The news feed was unavailable today.' : 'No major events today.') : 'Today\'s events appear once Phase 1 is in.', newsHol: nHol > 0, newsHolTxt: NW ? (NW.holidays || []).map((h) => typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || '')).join(' · ') : '',
       sesOpenLbl: nxO.nm.toUpperCase() + ' OPENS IN', sesOpenCount: cdFmt(sesOpenRem),
       sesLabel: sesOpen.length ? 'NOW OPEN' : 'MARKETS', sesNow, sesCount: cdFmt(sesRem), sesNext: sesNext.nm + (sesNext.open ? ' closes' : ' opens') + ' · ' + hm(sesNext.open ? sesNext.c : sesNext.o) + ' Dublin', sesRows,
-      homeS1: s.hs !== 2, homeS2: s.hs === 2, hs1: set({ hs: 1 }), hs2: set({ hs: 2 }), hs1Bg: s.hs !== 2 ? '#fff' : 'transparent', hs1Fg: s.hs !== 2 ? INK : GREY, hs2Bg: s.hs === 2 ? '#fff' : 'transparent', hs2Fg: s.hs === 2 ? INK : GREY,
+      homeS1: s.hs !== 2 && s.hs !== 3, homeS2: s.hs === 2, homeS3: s.hs === 3, hs1: set({ hs: 1 }), hs2: set({ hs: 2 }), hs3: set({ hs: 3 }), wEnt: set({ hv: 'ent', calSel: null }),
+      hs1Bg: s.hs !== 2 && s.hs !== 3 ? '#fff' : 'transparent', hs1Fg: s.hs !== 2 && s.hs !== 3 ? INK : GREY, hs2Bg: s.hs === 2 ? '#fff' : 'transparent', hs2Fg: s.hs === 2 ? INK : GREY, hs3Bg: s.hs === 3 ? '#fff' : 'transparent', hs3Fg: s.hs === 3 ? INK : GREY,
       wStory: set({ hv: 'story' }), wStoryText: STORY ? STORY.synthesis : 'The outlook appears once today\'s Phase 1 is in.',
       wStrength: set({ tab: 'agents', agent: 'p3', slide: 0, hv: null, zoom: false }), wSetups: go('opps'), wSetupN: String(nSet),
       wCur: CUR.slice().sort((x, y) => x[3] - y[3]).map((c) => { const v = c[1]; return { ccy: c[0], sc: Math.round(v) + '%', bg: v >= 50 ? '#DDF3E8' : v >= 25 ? '#FDF0D5' : '#FBE3E4', fg: v >= 50 ? '#0B5A3B' : v >= 25 ? '#8A5A0B' : '#A12A2F' }; }),
