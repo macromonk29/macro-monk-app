@@ -186,8 +186,8 @@ button{font-family:inherit;cursor:pointer}
 <div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Trade log</div>
 <div style="display:flex;background:{{togBg}};border-radius:16px;padding:4px">
-<button onClick="{{secMM}}" style="flex:1;border:0;border-radius:13px;padding:10px 0;min-height:44px;font-size:14px;font-weight:700;background:{{mmBg}};color:{{mmFg}}">Macro Monk</button>
 <button onClick="{{secMe}}" style="flex:1;border:0;border-radius:13px;padding:10px 0;min-height:44px;font-size:14px;font-weight:700;background:{{meBg}};color:{{meFg}}">My accounts</button>
+<button onClick="{{secMM}}" style="flex:1;border:0;border-radius:13px;padding:10px 0;min-height:44px;font-size:14px;font-weight:700;background:{{mmBg}};color:{{mmFg}}">Macro Monk</button>
 </div>
 
 <sc-if value="{{isMM}}" hint-placeholder-val="{{ true }}">
@@ -215,7 +215,7 @@ button{font-family:inherit;cursor:pointer}
 
 <sc-if value="{{isMe}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{noAcctsView}}" hint-placeholder-val="{{ false }}">
-<div style="border:1px dashed #9AD3F5;border-radius:20px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
+<div style="border:1px dashed #C9E5F7;border-radius:20px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
 <div style="font-size:17px;font-weight:800">No accounts yet</div>
 <div style="font-size:14px;line-height:1.4;color:#5C5870">Add your account and your risk per trade. Then log your trades here and the app tracks your results.</div>
 </div>
@@ -223,10 +223,10 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{hasAcctsView}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{listView}}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{acctCards}}" as="a" hint-placeholder-count="2">
-<button onClick="{{a.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;background:#EAF7FE;border:2px solid #9AD3F5;border-bottom-width:5px;border-radius:22px;padding:16px">
+<button onClick="{{a.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;background:#F5FBFE;border:1px solid #D2EBFA;border-radius:22px;padding:16px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
 <div style="font-size:20px;font-weight:800;letter-spacing:-0.01em">{{a.name}}</div>
-<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#fff;background:#1B9BE0;padding:5px 12px;border-radius:12px;display:flex;align-items:center"><span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#fff;margin-right:7px"></span>{{a.type}}</div>
+<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#fff;background:#5DB6E8;padding:5px 12px;border-radius:12px;display:flex;align-items:center"><span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#fff;margin-right:7px"></span>{{a.type}}</div>
 </div>
 <div style="display:flex;gap:8px">
 <div style="flex:1;background:#fff;border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:#8A869A">SIZE</div><div style="font-size:17px;font-weight:800;margin-top:2px">{{a.sizeTxt}}</div></div>
@@ -238,10 +238,10 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{backToList}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ All accounts</button>
-<div style="background:#EAF7FE;border:2px solid #9AD3F5;border-bottom-width:5px;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="background:#F5FBFE;border:1px solid #D2EBFA;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
 <div style="font-size:20px;font-weight:800;letter-spacing:-0.01em">{{sc.name}}</div>
-<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#fff;background:#1B9BE0;padding:5px 12px;border-radius:12px;display:flex;align-items:center"><span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#fff;margin-right:7px"></span>{{sc.type}}</div>
+<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#fff;background:#5DB6E8;padding:5px 12px;border-radius:12px;display:flex;align-items:center"><span style="display:inline-block;width:7px;height:7px;border-radius:4px;background:#fff;margin-right:7px"></span>{{sc.type}}</div>
 </div>
 <div style="display:flex;gap:8px">
 <div style="flex:1;background:#fff;border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:#8A869A">SIZE</div><div style="font-size:17px;font-weight:800;margin-top:2px">{{sc.sizeTxt}}</div></div>
@@ -252,7 +252,7 @@ button{font-family:inherit;cursor:pointer}
 <button onClick="{{editAcct}}" style="border:0;border-radius:16px;padding:12px;min-height:46px;font-size:15px;font-weight:700;background:#E3F4FD;color:#1B9BE0">Edit account</button>
 <button onClick="{{toggleForm}}" style="border:0;border-radius:16px;padding:14px;min-height:48px;font-size:16px;font-weight:700;background:{{formBtnBg}};color:{{formBtnFg}}">{{formBtnText}}</button>
 <sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}">
-<div style="background:#EAF7FE;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="background:#F5FBFE;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
 <div style="font-size:13px;font-weight:700;color:#5C5870">Instrument</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <sc-for list="{{symChips}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="border:0;border-radius:16px;padding:10px 16px;min-height:44px;font-size:14px;font-weight:700;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for>
@@ -273,7 +273,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 <sc-if value="{{noTrades}}" hint-placeholder-val="{{ false }}">
-<div style="border:1px dashed #9AD3F5;border-radius:20px;padding:24px 18px;text-align:center;font-size:14px;color:#5C5870">No trades logged on this account yet.</div>
+<div style="border:1px dashed #C9E5F7;border-radius:20px;padding:24px 18px;text-align:center;font-size:14px;color:#5C5870">No trades logged on this account yet.</div>
 </sc-if>
 <sc-for list="{{journal}}" as="t" hint-placeholder-count="3">
 <div style="background:{{t.cardBg}};border:1.5px solid {{t.cardLine}};border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
@@ -291,7 +291,7 @@ button{font-family:inherit;cursor:pointer}
 <button onClick="{{startAccountHere}}" style="border:0;border-radius:16px;padding:14px;min-height:48px;font-size:16px;font-weight:700;background:#1B9BE0;color:#fff">+ Add account</button>
 </sc-if>
 <sc-if value="{{showAcctForm}}" hint-placeholder-val="{{ false }}">
-<div style="background:#EAF7FE;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="background:#F5FBFE;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
 <div style="font-size:18px;font-weight:800">{{formTitle}}</div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <sc-for list="{{modeChips}}" as="c" hint-placeholder-count="2"><button onClick="{{c.pick}}" style="border:0;border-radius:16px;padding:10px 18px;min-height:44px;font-size:14px;font-weight:700;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for>
@@ -773,7 +773,7 @@ class Component extends DCLogic {
     }
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mm_app_v1') || 'null'); } catch (e) { saved = null; }
-    this.state = { signedIn: true, uName: 'Jack', tab: 'home', agent: null, slide: 0, detail: null, big: null, hv: null, calM: null, calSel: null, sec: 'mm', accounts: [], sel: null, openAcct: null, editId: null, delArm: false, trades: [], showAcctForm: false, aMode: 'new', aCur: '', aName: '', aType: 'Challenge', aPhase: 1, aSize: 50000, aRisk: 1, showForm: false, fSym: 'NZDUSD', fDir: 'Short', fOut: 'Win', fR: '1' };
+    this.state = { signedIn: true, uName: 'Jack', tab: 'home', agent: null, slide: 0, detail: null, big: null, hv: null, calM: null, calSel: null, sec: 'me', accounts: [], sel: null, openAcct: null, editId: null, delArm: false, trades: [], showAcctForm: false, aMode: 'new', aCur: '', aName: '', aType: 'Challenge', aPhase: 1, aSize: 50000, aRisk: 1, showForm: false, fSym: 'NZDUSD', fDir: 'Short', fOut: 'Win', fR: '1' };
     setInterval(() => { if (this.state.hv === 'ent') this.setState({ tick: Date.now() }); }, 1000);
     if (saved && Array.isArray(saved.accounts)) { this.state.accounts = saved.accounts; this.state.trades = Array.isArray(saved.trades) ? saved.trades : []; this.state.sel = saved.sel || null; }
     if (!(saved && Array.isArray(saved.accounts))) {
