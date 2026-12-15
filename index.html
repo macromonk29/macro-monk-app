@@ -300,24 +300,26 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isMM}}" hint-placeholder-val="{{ true }}">
+<div style="background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:22px;padding:18px 20px;color:#fff;display:flex;flex-direction:column;gap:14px;flex:none">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">TOTAL R</div><div style="font-size:44px;font-weight:800;letter-spacing:-0.02em;line-height:1.05">{{mmNet}}</div></div>
 <div style="display:flex;gap:10px">
-<div style="flex:1;background:#F6F3FF;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">Total R</div><div style="font-size:22px;font-weight:800">{{mmNet}}</div></div>
-<div style="flex:1;background:#F6F3FF;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">Win rate</div><div style="font-size:22px;font-weight:800">{{mmWin}}</div></div>
-<div style="flex:1;background:#F6F3FF;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">Trades</div><div style="font-size:22px;font-weight:800">{{mmCount}}</div></div>
+<div style="flex:1;background:rgba(255,255,255,0.16);border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;opacity:0.85">Win rate</div><div style="font-size:20px;font-weight:800">{{mmWin}}</div></div>
+<div style="flex:1;background:rgba(255,255,255,0.16);border-radius:14px;padding:10px 12px"><div style="font-size:11px;font-weight:700;opacity:0.85">Trades</div><div style="font-size:20px;font-weight:800">{{mmCount}}</div></div>
 </div>
-<div style="display:flex;gap:10px">
-<div style="flex:1;background:#DDF3E8;border-radius:16px;padding:14px"><div style="font-size:12px;font-weight:700;color:#0F6B3E">Wins</div><div style="font-size:22px;font-weight:800;color:#0F6B3E">{{mmWins}}</div></div>
-<div style="flex:1;background:#ECEAF2;border-radius:16px;padding:14px"><div style="font-size:12px;font-weight:700;color:#5C5870">Breakevens</div><div style="font-size:22px;font-weight:800;color:#5C5870">{{mmBE}}</div></div>
-<div style="flex:1;background:#FBE3E4;border-radius:16px;padding:14px"><div style="font-size:12px;font-weight:700;color:#B3242B">Losses</div><div style="font-size:22px;font-weight:800;color:#B3242B">{{mmLoss}}</div></div>
 </div>
-<div style="font-size:12px;color:#5C5870;margin-top:-4px">Win rate leaves out breakevens.</div>
+<div style="display:flex;border:1px solid #E3EAF3;border-radius:18px;background:#fff;overflow:hidden;flex:none">
+<div style="flex:1;padding:12px 14px;border-right:1px solid #EEF3F9"><div style="font-size:11px;font-weight:700;color:#8A869A">Wins</div><div style="font-size:22px;font-weight:800;color:#2E9E6B">{{mmWins}}</div></div>
+<div style="flex:1;padding:12px 14px;border-right:1px solid #EEF3F9"><div style="font-size:11px;font-weight:700;color:#8A869A">Breakevens</div><div style="font-size:22px;font-weight:800;color:#8A869A">{{mmBE}}</div></div>
+<div style="flex:1;padding:12px 14px"><div style="font-size:11px;font-weight:700;color:#8A869A">Losses</div><div style="font-size:22px;font-weight:800;color:#D4575D">{{mmLoss}}</div></div>
+</div>
+<div style="font-size:11px;color:#8A869A;margin-top:-8px">Win rate leaves out breakevens.</div>
 <sc-for list="{{mmTrades}}" as="t" hint-placeholder-count="6">
-<div style="background:{{t.cardBg}};border:1.5px solid {{t.cardLine}};border-radius:20px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px">
-<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
-<div style="display:flex;align-items:center;gap:10px"><div style="font-size:20px;font-weight:800">{{t.sym}}</div><div style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:12px;color:{{t.dirText}};background:#fff">{{t.dir}}</div></div>
-<div style="font-size:12px;color:#5C5870">{{t.meta}}</div>
+<div style="background:#fff;border:1px solid #E3EAF3;border-left:4px solid {{t.accent}};border-radius:18px;padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none">
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+<div style="display:flex;align-items:center;gap:8px"><div style="font-size:18px;font-weight:800">{{t.sym}}</div><div style="font-size:11px;font-weight:700;padding:3px 9px;border-radius:10px;color:#0E4A7A;background:#E3F4FD">{{t.dir}}</div></div>
+<div style="font-size:12px;color:#8A869A">{{t.meta}}</div>
 </div>
-<div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0"><div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1;color:{{t.resColor}}">{{t.res}}</div><div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:{{t.resColor}};margin-top:4px">{{t.word}}</div></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0"><div style="font-size:24px;font-weight:800;letter-spacing:-0.02em;line-height:1;color:{{t.resColor}}">{{t.res}}</div><div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:{{t.resColor}};margin-top:4px;opacity:0.85">{{t.word}}</div></div>
 </div>
 </sc-for>
 </sc-if>
@@ -1007,7 +1009,7 @@ class Component extends DCLogic {
     const mmNetV = TR.reduce((a, t) => a + t.r, 0);
     const mmTrades = mmList.map((t) => {
       const long = t.dir === 'L';
-      return { sym: t.i, dir: DIRN[t.dir], dirText: t.dir === 'L' ? GREEN : t.dir === 'S' ? RED : GREY, dirBg: t.dir === 'L' ? '#DDF3E8' : t.dir === 'S' ? '#FBE3E4' : '#ECE8F8', resColor: t.r > 0 ? GREEN : t.r < 0 ? RED : GREY, res: t.r === 0 ? '0R' : sgn(t.r) + Math.abs(t.r) + 'R', word: t.r > 0 ? 'WIN' : t.r < 0 ? 'LOSS' : 'BREAKEVEN', cardBg: t.r > 0 ? '#EDF8F2' : t.r < 0 ? '#FDEEEF' : '#F1F0F5', cardLine: t.r > 0 ? '#BFE5CF' : t.r < 0 ? '#F3C6C9' : '#DAD7E3', meta: fdate(t.d) + ' · ' + CVN[t.cv] + ' conviction · EF ' + sg(t.ef) };
+      return { sym: t.i, dir: DIRN[t.dir], dirText: t.dir === 'L' ? GREEN : t.dir === 'S' ? RED : GREY, dirBg: t.dir === 'L' ? '#DDF3E8' : t.dir === 'S' ? '#FBE3E4' : '#ECE8F8', resColor: t.r > 0 ? '#2E9E6B' : t.r < 0 ? '#D4575D' : '#8A869A', accent: t.r > 0 ? '#8FD3B0' : t.r < 0 ? '#F0A3A7' : '#D5D9E3', res: t.r === 0 ? '0R' : sgn(t.r) + Math.abs(t.r) + 'R', word: t.r > 0 ? 'WIN' : t.r < 0 ? 'LOSS' : 'BREAKEVEN', cardBg: t.r > 0 ? '#EDF8F2' : t.r < 0 ? '#FDEEEF' : '#F1F0F5', cardLine: t.r > 0 ? '#BFE5CF' : t.r < 0 ? '#F3C6C9' : '#DAD7E3', meta: fdate(t.d) + ' · ' + CVN[t.cv] + ' conviction · EF ' + sg(t.ef) };
     });
     const mmWinPct = Math.round(100 * mmW / (mmW + mmL));
     const calAll = Array.from(new Set(TR.map((t) => t.d.slice(0, 7)))).sort();
