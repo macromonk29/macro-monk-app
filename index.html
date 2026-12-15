@@ -42,8 +42,8 @@ button{font-family:inherit;cursor:pointer}
 <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:700;color:#5C5870">{{todayStr}}</div></div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">{{greeting}}</div>
 <div style="display:flex;background:#E3F4FD;border-radius:16px;padding:4px;flex:none">
-<button onClick="{{hs1}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs1Bg}};color:{{hs1Fg}}">Daily outlook</button>
-<button onClick="{{hs3}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs3Bg}};color:{{hs3Fg}}">Entry times</button>
+<button onClick="{{hs1}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs1Bg}};color:{{hs1Fg}}">Daily Outlook</button>
+<button onClick="{{hs3}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs3Bg}};color:{{hs3Fg}}">Entry Times</button>
 </div>
 <sc-if value="{{homeS1}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:2px;flex:none"><div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#8A869A">TODAY</div><div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;color:#14121F;line-height:1.1">{{todayBig}}</div></div>
@@ -88,7 +88,7 @@ button{font-family:inherit;cursor:pointer}
 
 </sc-if>
 <sc-if value="{{isEnt}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Outlook</button>
+<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:-6px"><div style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Entry times</div></div>
 <div style="font-size:12px;color:#5C5870;margin-top:-8px;font-variant-numeric:tabular-nums">{{entClock}}</div>
 <div style="background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:22px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:4px;flex:none">
@@ -113,7 +113,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{entNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:10px">No setups for this day yet.</div></sc-if>
 </sc-if>
 <sc-if value="{{isStory}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Outlook</button>
+<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Today's outlook</div>
 <div style="font-size:12px;color:#5C5870;margin-top:-8px">{{storyDay}}</div>
 <sc-if value="{{storyHas}}" hint-placeholder-val="{{ true }}">
@@ -133,7 +133,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{storyNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:30px 0">The outlook appears once today's Phase 1 is in.</div></sc-if>
 </sc-if>
 <sc-if value="{{isNews}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Outlook</button>
+<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">News and events</div>
 <div style="font-size:12px;color:#5C5870;margin-top:-8px">{{newsSub}}</div>
 <sc-if value="{{newsHas}}" hint-placeholder-val="{{ true }}">
@@ -146,7 +146,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{newsHol}}" hint-placeholder-val="{{ false }}"><div style="border:1px solid #E5E0F5;border-radius:18px;padding:14px 16px;background:#fff;font-size:14px;line-height:1.45"><div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#1B9BE0;margin-bottom:6px">HOLIDAYS</div>{{newsHolTxt}}</div></sc-if>
 </sc-if>
 <sc-if value="{{isSes}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Outlook</button>
+<button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Session clock</div>
 <div style="font-size:12px;color:#5C5870;margin-top:-8px;font-variant-numeric:tabular-nums">{{entClock}}</div>
 <div style="background:linear-gradient(160deg,#5B6BD6,#1F2A6B);border-radius:22px;padding:20px;color:#fff;display:flex;flex-direction:column;gap:4px;flex:none">
@@ -998,7 +998,7 @@ class Component extends DCLogic {
     }) : [];
     const go = (t) => set({ tab: t, mg: null, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
     const tabs = [
-      { id: 'home', label: 'Outlook', d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'home', label: 'Home', d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { id: 'markets', label: 'Markets', d: 'M3 3v18h18M7 15l4-4 3 3 5-6' },
       { id: 'opps', label: 'Opps', d: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
       { id: 'agents', label: 'Agents', d: 'M3 12h4l3-8 4 16 3-8h4' },
