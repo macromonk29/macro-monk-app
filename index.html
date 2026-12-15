@@ -109,11 +109,14 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 <sc-if value="{{mgIsIns}}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{mgIns}}" as="r" hint-placeholder-count="6">
+<sc-if value="{{r.isHead}}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:16px;background:linear-gradient(160deg,#1B9BE0,#0E4A7A);margin-top:{{r.hTop}};flex:none"><div style="font-size:15px;font-weight:800;letter-spacing:0.1em;color:#fff">{{r.hText}}</div><div style="font-size:12px;font-weight:700;color:#fff;opacity:0.9">{{r.hCount}}</div></div></sc-if>
+<sc-if value="{{r.isCard}}" hint-placeholder-val="{{ true }}">
 <div style="background:#fff;border:1px solid #E5E0F5;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:none">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div style="display:flex;flex-direction:column;min-width:0"><div style="font-size:18px;font-weight:800">{{r.sym}}</div><div style="font-size:12px;color:#8A869A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:1px"><span style="font-size:20px;font-weight:800;padding:2px 12px;border-radius:11px;background:{{r.efBg}};color:{{r.efFg}}">{{r.ef}}</span><span style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#8A869A">EDGEFINDER</span></div></div>
 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px;background:{{r.dBg}};color:{{r.dFg}}">P4 {{r.dir}}</span><span style="font-size:12px;font-weight:700;color:#5C5870">{{r.conv}}</span><span style="font-size:12px;font-weight:800;letter-spacing:0.12em;color:#5C5870">{{r.votes}}</span><span style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px;background:{{r.alBg}};color:{{r.alFg}}">{{r.al}}</span></div>
 <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#5C5870"><div>{{r.parts}}</div><div style="color:{{r.tkFg}};font-weight:700">{{r.tk}}</div></div>
 </div>
+</sc-if>
 </sc-for>
 </sc-if>
 <button onClick="{{wSetups}}" style="all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #E5E0F5;border-radius:22px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:none">
@@ -1098,6 +1101,18 @@ class Component extends DCLogic {
         parts: e ? 'Tech ' + sgx(e[2]) + ' · Sent ' + sgx(e[3]) + ' · Eco ' + sgx(e[4]) : 'No EdgeFinder score',
         tk: tk ? (tk[2] ? 'Daily + 4H ' + (tk[0] === 'BULLISH' ? 'bullish' : 'bearish') : 'Daily/4H not aligned') : 'No technical read', tkFg: tk && tk[2] ? (tk[0] === 'BULLISH' ? '#0B5A3B' : '#A12A2F') : '#8A869A' };
     });
+    const mgInsOut = mgSel === 2 ? (() => {
+      const REG = [['US', ['US30', 'SP500', 'NAS100']], ['EUROPE', ['UK100', 'GER30', 'EUSTX50']], ['ASIA', ['NIKKEI', 'HSI50']]];
+      const out = [];
+      REG.forEach((g, gi) => {
+        const rs = mgIns.filter((r) => g[1].includes(r.sym));
+        if (!rs.length) return;
+        const c = (w) => rs.filter((r) => r.dir === w).length;
+        out.push({ isHead: true, isCard: false, hText: g[0], hCount: c('Long') + ' long · ' + c('Short') + ' short · ' + c('Neutral') + ' neutral', hTop: gi ? '8px' : '0' });
+        rs.forEach((r) => out.push({ ...r, isHead: false, isCard: true }));
+      });
+      return out;
+    })() : mgIns.map((r) => ({ ...r, isHead: false, isCard: true }));
     const P1CM = {}; (D.P1C || []).forEach((c) => { P1CM[c[0]] = c; });
     const CCYN = { USD: 'US dollar', EUR: 'Euro', GBP: 'Pound', JPY: 'Yen', CHF: 'Swiss franc', AUD: 'Aussie dollar', NZD: 'Kiwi dollar', CAD: 'Canadian dollar' };
     const mgCur = D.CUR.slice().sort((x, y) => x[3] - y[3]).map((c) => {
@@ -1198,7 +1213,7 @@ class Component extends DCLogic {
       todayBig: DAY, homeOv: (s.tab === 'home' && !s.hv && s.hs !== 2) ? 'hidden' : 'auto',
       entPad: entRows.length <= 4 ? '12px' : entRows.length <= 6 ? '8px' : '5px', entFs: entRows.length <= 6 ? '16px' : '14px',
       mgTabs: MG.map((g) => ({ name: g[1], bg: mgSel === g[0] ? '#1B9BE0' : '#E3F4FD', fg: mgSel === g[0] ? '#fff' : '#0E4A7A', pick: set({ mg: g[0] }) })),
-      mgTitle: ('THE READ · ' + MG[mgSel - 1][1]).toUpperCase(), mgCount: mgCountTxt, mgText: mgTextV, mgIsCur: mgSel === 1, mgIsIns: mgSel !== 1, mgCur, mgIns,
+      mgTitle: ('THE READ · ' + MG[mgSel - 1][1]).toUpperCase(), mgCount: mgCountTxt, mgText: mgTextV, mgIsCur: mgSel === 1, mgIsIns: mgSel !== 1, mgCur, mgIns: mgInsOut,
       wNoOpps: nSet === 0, wOpps: OPPS.filter((o) => OPPS_ORDER.includes(o.id)).map((o) => ({ sym: o.sym, dir: o.dir.toUpperCase(), conv: o.conv, bg: o.dir === 'Long' ? '#DDF3E8' : '#FBE3E4', fg: o.dir === 'Long' ? '#0B5A3B' : '#A12A2F' })),
       wStory: set({ hv: 'story' }), wStoryText: STORY ? STORY.synthesis : 'The outlook appears once today\'s Phase 1 is in.',
       wStrength: set({ tab: 'agents', agent: 'p3', slide: 0, hv: null, zoom: false }), wSetups: go('opps'), wSetupN: String(nSet),
