@@ -169,7 +169,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <sc-for list="{{mgTiles}}" as="h" hint-placeholder-count="6">
 <button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid #E5E0F5;border-radius:20px;overflow:hidden;background:#fff">
-<div style="height:96px;background:{{h.bg}};display:flex;align-items:center;justify-content:center"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div>
+<div style="height:96px;background:{{h.bg}};display:flex;align-items:center;justify-content:center"><div style="font-size:40px;font-weight:800;letter-spacing:0.02em;color:#fff;line-height:1">{{h.mark}}</div></div>
 <div style="padding:11px 12px;display:flex;flex-direction:column;gap:2px"><div style="font-size:15px;font-weight:800">{{h.name}}</div><div style="font-size:12px;color:#5C5870">{{h.what}}</div></div>
 </button>
 </sc-for>
@@ -996,7 +996,7 @@ class Component extends DCLogic {
       if (v === 0) return { label: x[0], bg: '#9A96AB', d: 'M6 12h12', note: 'no vote' };
       return { label: x[0], bg: RED, d: 'M7 7l10 10M17 7L7 17', note: 'against' };
     }) : [];
-    const go = (t) => set({ tab: t, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
+    const go = (t) => set({ tab: t, mg: null, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
     const tabs = [
       { id: 'home', label: 'Outlook', d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { id: 'markets', label: 'Markets', d: 'M3 3v18h18M7 15l4-4 3 3 5-6' },
@@ -1127,7 +1127,7 @@ class Component extends DCLogic {
     const mgCnt = (k) => { const rs = (MGL[k] || []).map((x) => (P4ALL.find((r) => r[0] === x) || [x, 'NEUTRAL'])[1]); const l = rs.filter((d) => d === 'LONG').length, sh = rs.filter((d) => d === 'SHORT').length; return rs.length + ' instruments · ' + (l || sh ? (l ? l + ' long' : '') + (l && sh ? ' ' : '') + (sh ? sh + ' short' : '') : 'no lean'); };
     const curS = D.CUR.slice().sort((x, y) => x[3] - y[3]);
     const MGV = { 1: ['M12 3v18M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6', G('#1A9E8F', '#0B4A44'), curS[0][0] + ' strongest · ' + curS[curS.length - 1][0] + ' weakest'], 2: ['M4 18l5-6 4 3 7-9M15 6h5v5', G('#1B9BE0', '#0E4A7A'), mgCnt(2)], 3: ['M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6', G('#6B3FD4', '#241450'), mgCnt(3)], 4: ['M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', G('#E07B2E', '#7A3A0E'), mgCnt(4)], 5: ['M6 18l3-8h6l3 8zM9 10l1-3h4l1 3', G('#C9892B', '#5A3A0E'), mgCnt(5)], 6: ['M7 7h13l-3-3M17 17H4l3 3', G('#2E7D5B', '#0E3B2A'), mgCnt(6)] };
-    const mgTiles = MG.map((g) => ({ name: g[1], what: MGV[g[0]][2], icon: MGV[g[0]][0], bg: MGV[g[0]][1], open: set({ mg: g[0] }) }));
+    const mgTiles = MG.map((g) => ({ name: g[1], what: MGV[g[0]][2], mark: ['$', 'US', 'EU', 'AS', 'Au', 'FX'][g[0] - 1], bg: MGV[g[0]][1], open: set({ mg: g[0] }) }));
     const ENT = [
       { name: 'FX and UK100', ins: 'EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCAD, USDCHF, EURGBP, GBPNZD, UK100', bg: G('#1B9BE0', '#0E4A7A'), c: [[120, 360], [360, 600], [600, 840]] },
       { name: 'US indices and EU50', ins: 'US30, SP500, NAS100, EUSTX50', bg: G('#6B3FD4', '#241450'), c: [[180, 420], [420, 660], [660, 900]] },
