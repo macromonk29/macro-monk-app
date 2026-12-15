@@ -196,24 +196,12 @@ button{font-family:inherit;cursor:pointer}
 <button onClick="{{wStrength}}" style="all:unset;cursor:pointer;text-align:center;font-size:13px;font-weight:800;color:#1B9BE0;padding:2px 0 6px">Full currency scoreboard (Phase 3) ›</button>
 </sc-if>
 <sc-if value="{{mgIsIns}}" hint-placeholder-val="{{ false }}">
-<div style="background:#fff;border:1px solid {{mgBd}};border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:none">
-<div style="display:grid;grid-template-columns:1.4fr 1fr 0.8fr;gap:8px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A"><div>INSTRUMENT</div><div>DIRECTION</div><div style="text-align:right">ALIGNED</div></div>
+<div style="background:#fff;border:1px solid {{mgBd}};border-radius:18px;padding:8px 8px 6px;display:flex;flex-direction:column;flex:none">
+<div style="display:grid;grid-template-columns:1.05fr 1.25fr 1.25fr;gap:8px;padding:8px 8px 10px;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A"><div>INSTRUMENT</div><div>FUNDAMENTALS</div><div>TECHNICALS</div></div>
 <sc-for list="{{mgSum}}" as="o" hint-placeholder-count="3">
-<div style="display:grid;grid-template-columns:1.4fr 1fr 0.8fr;gap:8px;align-items:center;border-top:1px solid #EEEAF7;padding-top:8px"><div style="font-size:15px;font-weight:800">{{o.sym}}</div><div><span style="font-size:12px;font-weight:800;padding:3px 9px;border-radius:9px;background:{{o.bg}};color:{{o.fg}}">{{o.dir}}</span></div><div style="text-align:right"><span style="display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;font-size:14px;font-weight:800;background:{{o.okBg}};color:{{o.okFg}}">{{o.ok}}</span></div></div>
+<div style="display:grid;grid-template-columns:1.05fr 1.25fr 1.25fr;gap:8px;align-items:center;padding:12px 8px;border-top:1px solid #EEEAF7;background:{{o.rowBg}};border-radius:12px"><div style="min-width:0"><div style="font-size:15px;font-weight:800">{{o.sym}}</div></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span style="display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;padding:4px 9px;border-radius:9px;background:{{o.fBg}};color:{{o.fFg}}"><span>{{o.fA}}</span><span>{{o.fT}}</span></span><span style="font-size:11px;font-weight:700;color:#8A869A">EF {{o.ef}} · {{o.conv}}</span></div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span style="display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:800;padding:4px 9px;border-radius:9px;background:{{o.tBg}};color:{{o.tFg}}"><span>{{o.tA}}</span><span>{{o.tT}}</span></span></div></div>
 </sc-for>
 </div>
-<sc-for list="{{mgIns}}" as="r" hint-placeholder-count="6">
-<sc-if value="{{r.isHead}}" hint-placeholder-val="{{ false }}"><div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-radius:16px;background:linear-gradient(160deg,#1B9BE0,#0E4A7A);margin-top:{{r.hTop}};flex:none"><div style="font-size:15px;font-weight:800;letter-spacing:0.1em;color:#fff">{{r.hText}}</div><div style="font-size:12px;font-weight:700;color:#fff;opacity:0.9">{{r.hCount}}</div></div></sc-if>
-<sc-if value="{{r.isCard}}" hint-placeholder-val="{{ true }}">
-<div style="background:#fff;border:1px solid {{mgBd}};border-left:{{mgBl}};border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;flex:none">
-<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px"><div style="font-size:20px;font-weight:800">{{r.sym}}</div><div style="font-size:12px;color:#8A869A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.name}}</div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div style="display:flex;flex-direction:column;gap:5px;min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A">MACRO READ</div><span style="align-self:flex-start;font-size:13px;font-weight:800;padding:4px 10px;border-radius:9px;background:{{r.dBg}};color:{{r.dFg}}">{{r.dir}}</span></div><div style="display:flex;flex-direction:column;gap:5px;min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A">CONVICTION</div><span style="font-size:15px;font-weight:800;color:{{r.cvFg}};line-height:1.5">{{r.conv}}</span></div><div style="display:flex;flex-direction:column;gap:5px;min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A">EDGEFINDER</div><span style="align-self:flex-start;font-size:16px;font-weight:800;padding:2px 11px;border-radius:9px;background:{{r.efBg}};color:{{r.efFg}}">{{r.ef}}</span></div></div>
-<div style="height:1px;background:#EEEAF7"></div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div style="display:flex;flex-direction:column;gap:5px;min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A">DAILY BIAS</div><span style="display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:13px;font-weight:800;padding:4px 9px;border-radius:9px;background:{{r.dbBg}};color:{{r.dbFg}}"><span>{{r.dbA}}</span><span>{{r.dbT}}</span></span></div><div style="display:flex;flex-direction:column;gap:5px;min-width:0"><div style="font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A">4H MOMENTUM</div><span style="display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:13px;font-weight:800;padding:4px 9px;border-radius:9px;background:{{r.mmBg}};color:{{r.mmFg}}"><span>{{r.mmA}}</span><span>{{r.mmT}}</span></span></div></div>
-<div style="font-size:11px;color:#8A869A">{{r.parts}}</div>
-</div>
-</sc-if>
-</sc-for>
 </sc-if>
 
 </sc-if>
@@ -982,6 +970,7 @@ class Component extends DCLogic {
     const s = this.state;
     const P = (s.tab === 'log' && s.sec === 'me') ? '#1B9BE0' : '#6B3FD4';
     const set = (o) => () => this.setState(o);
+    const setTop = (o) => () => { this.setState(o); requestAnimationFrame(() => { const el = document.querySelector('.scroll'); if (el) el.scrollTop = 0; }); };
     const money = (n) => '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
     const sgn = (n) => (n > 0 ? '+' : n < 0 ? '-' : '');
     const ORDER = OPPS_ORDER;
@@ -1005,7 +994,7 @@ class Component extends DCLogic {
       if (v === 0) return { label: x[0], bg: '#9A96AB', d: 'M6 12h12', note: 'no vote' };
       return { label: x[0], bg: RED, d: 'M7 7l10 10M17 7L7 17', note: 'against' };
     }) : [];
-    const go = (t) => set({ tab: t, mg: null, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
+    const go = (t) => setTop({ tab: t, mg: null, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
     const tabs = [
       { id: 'home', label: 'Home', d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
       { id: 'markets', label: 'Markets', d: 'M3 3v18h18M7 15l4-4 3 3 5-6' },
@@ -1131,7 +1120,12 @@ class Component extends DCLogic {
     });
     const MGTH = { 1: { heroBg: 'linear-gradient(160deg,#14625A,#0A2E2B)', heroBd: '#0A2E2B', ink: '#fff', kick: '#F2C14E', readBg: 'linear-gradient(160deg,#1B7A70,#0A2E2B)', top: '4px solid #F2C14E', bd: '#CFE5E1', bl: '4px solid #1B7A70' }, 2: { heroBg: 'linear-gradient(160deg,#FDEEEF,#F4C9CD)', heroBd: '#F1C2C7', ink: '#162251', kick: '#C8323A', readBg: 'linear-gradient(160deg,#2F4699,#162251)', top: '4px solid #C8323A', bd: '#F1D3D6', bl: '4px solid #C8323A' }, 3: { heroBg: 'linear-gradient(160deg,#E8EFFF,#C3D3F8)', heroBd: '#BCCBF0', ink: '#12296B', kick: '#2A4CA8', readBg: 'linear-gradient(160deg,#2A4CA8,#12296B)', top: '4px solid #F2C14E', bd: '#D3DEF6', bl: '4px solid #2A4CA8' }, 4: { heroBg: 'linear-gradient(160deg,#FFF3E3,#F8D6AA)', heroBd: '#F3D2A4', ink: '#3B1E10', kick: '#D32F2F', readBg: 'linear-gradient(160deg,#D6403F,#8E1F25)', top: '4px solid #FFE3B8', bd: '#F6DDBB', bl: '4px solid #D6403F' }, 5: { heroBg: 'linear-gradient(160deg,#33333D,#14141A)', heroBd: '#14141A', ink: '#fff', kick: '#F2C14E', readBg: 'linear-gradient(160deg,#3A3A46,#14141A)', top: '4px solid #F2C14E', bd: '#DCDCE3', bl: '4px solid #E0B13A' }, 6: { heroBg: 'linear-gradient(160deg,#E6F6EC,#BFE6CF)', heroBd: '#B5DEC6', ink: '#0B4A33', kick: '#1F8A5B', readBg: 'linear-gradient(160deg,#2E9E6B,#0B4A33)', top: '4px solid #BFE6CF', bd: '#CBE8D8', bl: '4px solid #2E9E6B' }, 7: { heroBg: 'linear-gradient(160deg,#E3F4F8,#B9DFEA)', heroBd: '#ADD6E3', ink: '#0B3F4D', kick: '#1B8AA6', readBg: 'linear-gradient(160deg,#2399B8,#0B3F4D)', top: '4px solid #B9DFEA', bd: '#C6E3EC', bl: '4px solid #2399B8' }, 8: { heroBg: 'linear-gradient(160deg,#EFEAFB,#D3C8F1)', heroBd: '#CBBFEC', ink: '#2A1A5E', kick: '#7A4FD0', readBg: 'linear-gradient(160deg,#7A4FD0,#2A1A5E)', top: '4px solid #D3C8F1', bd: '#DAD1F3', bl: '4px solid #7A4FD0' } };
     const mgTh = MGTH[mgSel] || null;
-    const mgSum = mgSel > 1 ? mgIns.map((r) => { const ok = OPPS.some((o) => o.ok && o.sym === r.sym); return { sym: r.sym, dir: r.dir === 'Neutral' ? '–' : r.dir, bg: r.dir === 'Long' ? '#DDF3E8' : r.dir === 'Short' ? '#FBE3E4' : '#ECEAF2', fg: r.dir === 'Long' ? '#0B5A3B' : r.dir === 'Short' ? '#A12A2F' : '#8A869A', ok: ok ? '✓' : '✕', okBg: ok ? '#DDF3E8' : '#F1EFF6', okFg: ok ? '#0B5A3B' : '#A9A5B8' }; }) : [];
+    const mgSum = mgSel > 1 ? mgIns.map((r) => { const tk = TECH[r.sym] || ['UNCLEAR', 'UNCLEAR', 0], e = EFB[r.sym], ev = e ? e[1] : 0;
+      const fd = r.dir === 'Long' && r.conv !== 'Low' && ev > 0 ? 'BULLISH' : r.dir === 'Short' && r.conv !== 'Low' && ev < 0 ? 'BEARISH' : 'NEUTRAL';
+      const td = tk[2] && tk[0] === tk[1] && (tk[0] === 'BULLISH' || tk[0] === 'BEARISH') ? tk[0] : 'NEUTRAL';
+      const st = (d) => d === 'BULLISH' ? { A: '▲', T: 'Bullish', Bg: '#DDF3E8', Fg: '#0B5A3B' } : d === 'BEARISH' ? { A: '▼', T: 'Bearish', Bg: '#FBE3E4', Fg: '#A12A2F' } : { A: '▬', T: 'Neutral', Bg: '#ECEAF2', Fg: '#8A869A' };
+      const f = st(fd), x = st(td), hit = fd !== 'NEUTRAL' && fd === td;
+      return { sym: r.sym, ef: sgx(ev), conv: r.conv, fA: f.A, fT: f.T, fBg: f.Bg, fFg: f.Fg, tA: x.A, tT: x.T, tBg: x.Bg, tFg: x.Fg, rowBg: hit ? (fd === 'BULLISH' ? '#F1FAF5' : '#FEF3F3') : 'transparent' }; }) : [];
     const mgKeys = { 1: 'ccy', 2: 'idx_us', 3: 'idx_eu', 4: 'idx_asia', 5: 'met', 6: 'fx1', 7: 'fx2', 8: 'ext' };
     const mgRows = mgSel === 1 ? null : mgIns;
     const cnt = (rows, w) => rows.filter((r) => r.dir === w).length;
@@ -1140,7 +1134,7 @@ class Component extends DCLogic {
     const mgCnt = (k) => { const rs = (MGL[k] || []).map((x) => (P4ALL.find((r) => r[0] === x) || [x, 'NEUTRAL'])[1]); const l = rs.filter((d) => d === 'LONG').length, sh = rs.filter((d) => d === 'SHORT').length; return rs.length + ' instruments · ' + (l || sh ? (l ? l + ' long' : '') + (l && sh ? ' ' : '') + (sh ? sh + ' short' : '') : 'no lean'); };
     const curS = D.CUR.slice().sort((x, y) => x[3] - y[3]);
     const MGV = { 1: [G('#14625A', '#0A2E2B'), curS[0][0] + ' strongest · ' + curS[curS.length - 1][0] + ' weakest'], 2: [G('#FDEEEF', '#F4C9CD'), mgCnt(2)], 3: [G('#E8EFFF', '#C3D3F8'), mgCnt(3)], 4: [G('#FFF3E3', '#F8D6AA'), mgCnt(4)], 5: [G('#33333D', '#14141A'), mgCnt(5)], 6: [G('#E6F6EC', '#BFE6CF'), mgCnt(6)], 7: [G('#E3F4F8', '#B9DFEA'), mgCnt(7)], 8: [G('#EFEAFB', '#D3C8F1'), mgCnt(8)] };
-    const mgTiles = MG.map((g) => ({ name: g[1], what: MGV[g[0]][1], bg: MGV[g[0]][0], i1: g[0] === 1, i2: g[0] === 2, i3: g[0] === 3, i4: g[0] === 4, i5: g[0] === 5, i6: g[0] === 6, i7: g[0] === 7, i8: g[0] === 8, open: set({ mg: g[0] }) }));
+    const mgTiles = MG.map((g) => ({ name: g[1], what: MGV[g[0]][1], bg: MGV[g[0]][0], i1: g[0] === 1, i2: g[0] === 2, i3: g[0] === 3, i4: g[0] === 4, i5: g[0] === 5, i6: g[0] === 6, i7: g[0] === 7, i8: g[0] === 8, open: setTop({ mg: g[0] }) }));
     const ENT = [
       { name: 'FX and UK100', ins: 'EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCAD, USDCHF, EURGBP, GBPNZD, UK100', bg: G('#1B9BE0', '#0E4A7A'), c: [[120, 360], [360, 600], [600, 840]] },
       { name: 'US indices and EU50', ins: 'US30, SP500, NAS100, EUSTX50', bg: G('#6B3FD4', '#241450'), c: [[180, 420], [420, 660], [660, 900]] },
@@ -1225,7 +1219,7 @@ class Component extends DCLogic {
       hs1Bg: s.hs !== 3 ? '#fff' : 'transparent', hs1Fg: s.hs !== 3 ? INK : GREY, hs3Bg: s.hs === 3 ? '#fff' : 'transparent', hs3Fg: s.hs === 3 ? INK : GREY,
       todayBig: DAY, homeOv: (s.tab === 'home' && !s.hv) ? 'hidden' : 'auto',
       entPad: entRows.length <= 4 ? '12px' : entRows.length <= 6 ? '8px' : '5px', entFs: entRows.length <= 6 ? '16px' : '14px',
-      mgTiles, mgLand: mgSel === 0, mgGrp: mgSel > 0, mgBack: set({ mg: null }), mgName: mgSel ? MG[mgSel - 1][1] : '',
+      mgTiles, mgLand: mgSel === 0, mgGrp: mgSel > 0, mgBack: setTop({ mg: null }), mgName: mgSel ? MG[mgSel - 1][1] : '',
       mgTitle: 'THE READ', mgThemed: !!mgTh, mgSum, mgKick2: mgTh ? mgTh.kick : '#1B9BE0', mgH1: mgSel === 1, mgH2: mgSel === 2, mgH3: mgSel === 3, mgH4: mgSel === 4, mgH5: mgSel === 5, mgH6: mgSel === 6, mgH7: mgSel === 7, mgH8: mgSel === 8, mgPlain: !mgTh, mgHeroBg: mgTh ? mgTh.heroBg : '', mgHeroBd: mgTh ? mgTh.heroBd : 'transparent', mgInk: mgTh ? mgTh.ink : '#14121F', mgKick: mgTh ? mgTh.kick : '#1B9BE0', mgReadBg: mgTh ? mgTh.readBg : 'linear-gradient(160deg,#1B9BE0,#0E4A7A)', mgTop: mgTh ? mgTh.top : '0 solid transparent', mgBd: mgTh ? mgTh.bd : '#E5E0F5', mgBl: mgTh ? mgTh.bl : '1px solid #E5E0F5', mgCount: mgCountTxt, mgText: mgTextV, mgIsCur: mgSel === 1, mgIsIns: mgSel > 1, mgCur, mgIns: mgInsOut,
       wNoOpps: nSet === 0, wOpps: OPPS.filter((o) => OPPS_ORDER.includes(o.id)).map((o) => ({ sym: o.sym, dir: o.dir.toUpperCase(), conv: o.conv, bg: o.dir === 'Long' ? '#DDF3E8' : '#FBE3E4', fg: o.dir === 'Long' ? '#0B5A3B' : '#A12A2F' })),
       wStory: set({ hv: 'story' }), wStoryText: STORY ? STORY.synthesis : 'The outlook appears once today\'s Phase 1 is in.',
