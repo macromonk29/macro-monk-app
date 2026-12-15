@@ -119,12 +119,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 </sc-for>
 </sc-if>
-<button onClick="{{wSetups}}" style="all:unset;box-sizing:border-box;cursor:pointer;border:1px solid #E5E0F5;border-radius:22px;background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:none">
-<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#2E7D5B">TODAY'S POTENTIAL OPPORTUNITIES</div><div style="font-size:12px;font-weight:800;color:#2E7D5B;background:#DDF3E8;border-radius:10px;padding:2px 9px">{{wSetupN}}</div></div>
-<div style="display:flex;padding:4px 0 0;font-size:10px;font-weight:800;letter-spacing:0.12em;color:#8A869A"><div style="flex:1">INSTRUMENT</div><div style="width:72px">DIRECTION</div><div style="width:84px">CONVICTION</div></div>
-<sc-for list="{{wOpps}}" as="o" hint-placeholder-count="5"><div style="display:flex;align-items:center;padding:9px 0;border-top:1px solid #F0ECFB"><div style="flex:1;font-size:15px;font-weight:800;color:#14121F">{{o.sym}}</div><div style="width:72px"><span style="font-size:11px;font-weight:800;padding:3px 9px;border-radius:9px;background:{{o.bg}};color:{{o.fg}}">{{o.dir}}</span></div><div style="width:84px;font-size:13px;font-weight:700;color:#5C5870">{{o.conv}}</div></div></sc-for>
-<sc-if value="{{wNoOpps}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;padding:6px 0">No aligned setups today.</div></sc-if>
-</button>
+
 </sc-if>
 </sc-if>
 <sc-if value="{{isEnt}}" hint-placeholder-val="{{ false }}">
