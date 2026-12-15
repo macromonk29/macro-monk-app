@@ -39,7 +39,7 @@ button{font-family:inherit;cursor:pointer}
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{homeMain}}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:700;color:#5C5870">{{todayStr}}</div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">{{greeting}}</div>
 <div style="display:flex;background:#E3F4FD;border-radius:16px;padding:4px;flex:none">
 <button onClick="{{hs1}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs1Bg}};color:{{hs1Fg}}">Daily Outlook</button>
@@ -163,7 +163,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isMkt}}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:700;color:#5C5870">{{todayStr}}</div></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
 <sc-if value="{{mgLand}}" hint-placeholder-val="{{ true }}">
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">Markets</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
@@ -211,9 +211,8 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 <sc-if value="{{isOpps}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{noDetail}}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
-<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Top opportunities</div>
-<div style="font-size:13px;font-weight:600;color:#5C5870;margin-top:-6px">{{dayLabel}}</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">Top Opportunities</div>
 <sc-for list="{{rows}}" as="o" hint-placeholder-count="9">
 <sc-if value="{{o.isHead}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:16px;background:{{o.hSolid}};margin-top:{{o.hTop}}"><div style="font-size:16px;font-weight:800;letter-spacing:0.08em;color:#fff">{{o.hText}}</div><div style="font-size:13px;font-weight:700;color:#fff;opacity:0.92">{{o.hCount}}</div></div>
@@ -270,12 +269,8 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isAgents}}" hint-placeholder-val="{{ false }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
-<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Agents</div>
-<div style="display:flex;align-items:center;gap:8px;margin-top:-6px">
-<div style="width:8px;height:8px;border-radius:4px;background:#0B7A50"></div>
-<div style="font-size:13px;font-weight:600;color:#5C5870">All 7 agents ran · {{dayLabel}}</div>
-</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">Agents</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <sc-for list="{{agents}}" as="a" hint-placeholder-count="7">
 <button onClick="{{a.open}}" aria-label="{{a.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid #E5E0F5;border-radius:20px;overflow:hidden;background:#fff">
@@ -290,16 +285,21 @@ button{font-family:inherit;cursor:pointer}
 </button>
 </sc-for>
 </div>
+<div style="display:flex;align-items:center;gap:8px;justify-content:center">
+<div style="width:8px;height:8px;border-radius:4px;background:#0B7A50"></div>
+<div style="font-size:13px;font-weight:600;color:#5C5870">All 7 agents ran · {{dayLabel}}</div>
+</div>
+
 </sc-if>
 
 <sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{logHome}}" hint-placeholder-val="{{ true }}">
-<div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
-<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-10px">Trade log</div>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">Trade log</div>
 <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
 <sc-for list="{{logTiles}}" as="h" hint-placeholder-count="3">
 <button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid #E5E0F5;border-radius:20px;overflow:hidden;background:#fff">
-<div style="height:112px;background:{{h.bg}};display:flex;align-items:center;justify-content:center"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div>
+<div style="height:124px;background:{{h.bg}};display:flex;align-items:center;justify-content:center"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div>
 <div style="padding:12px;display:flex;flex-direction:column;gap:2px"><div style="font-size:16px;font-weight:800">{{h.name}}</div><div style="font-size:12px;color:#5C5870">{{h.what}}</div></div>
 </button>
 </sc-for>
