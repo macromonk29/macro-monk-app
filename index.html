@@ -35,7 +35,7 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 
-<div class="scroll" style="flex:1;min-height:0;overflow-y:{{homeOv}};padding:46px 20px 24px;display:flex;flex-direction:column;gap:18px">
+<div class="scroll" style="flex:1;min-height:0;overflow-y:{{homeOv}};touch-action:{{homeTa}};overscroll-behavior:none;padding:46px 20px 24px;display:flex;flex-direction:column;gap:18px">
 
 <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{homeMain}}" hint-placeholder-val="{{ true }}">
@@ -1324,7 +1324,7 @@ class Component extends DCLogic {
       homeS1: s.hs !== 3, homeS3: s.hs === 3, isMkt: s.tab === 'markets', hs1: set({ hs: 1 }), hs2: set({ hs: 2 }), hs3: set({ hs: 3 }), wEnt: set({ hv: 'ent', calSel: null }),
       hs1Bg: s.hs !== 3 ? '#fff' : 'transparent', hs1Fg: s.hs !== 3 ? INK : GREY, hs3Bg: s.hs === 3 ? '#fff' : 'transparent', hs3Fg: s.hs === 3 ? INK : GREY,
       homeNews: newsRows.slice(0, (typeof window !== 'undefined' && window.innerHeight < 760) ? 1 : (typeof window !== 'undefined' && window.innerHeight < 820) ? 2 : 3), homeMore: newsRows.length > ((typeof window !== 'undefined' && window.innerHeight < 760) ? 1 : (typeof window !== 'undefined' && window.innerHeight < 820) ? 2 : 3), homeMoreTxt: '+' + (newsRows.length - ((typeof window !== 'undefined' && window.innerHeight < 760) ? 1 : (typeof window !== 'undefined' && window.innerHeight < 820) ? 2 : 3)) + ' more events', openNews: set({ hv: 'news' }), homeClamp: (typeof window !== 'undefined' && window.innerHeight < 760) ? 4 : (typeof window !== 'undefined' && window.innerHeight < 820) ? 6 : 8,
-      todayBig: DAY, homeOv: (s.tab === 'home' && !s.hv) ? 'hidden' : 'auto',
+      todayBig: DAY, homeOv: (s.tab === 'home' && !s.hv) ? 'hidden' : 'auto', homeTa: (s.tab === 'home' && !s.hv) ? 'none' : 'pan-y',
       entPad: entRows.length <= 4 ? '12px' : entRows.length <= 6 ? '8px' : '5px', entFs: entRows.length <= 6 ? '16px' : '14px',
       mgTiles, mgLand: mgSel === 0, mgGrp: mgSel > 0, mgBack: setTop({ mg: null }), mgName: mgSel ? MG[mgSel - 1][1] : '',
       mgTitle: 'THE READ', mgThemed: !!mgTh, mgSum, mgKick2: mgTh ? mgTh.kick : '#1B9BE0', mgH1: mgSel === 1, mgH2: mgSel === 2, mgH3: mgSel === 3, mgH4: mgSel === 4, mgH5: mgSel === 5, mgH6: mgSel === 6, mgH7: mgSel === 7, mgH8: mgSel === 8, mgPlain: !mgTh, mgHeroBg: mgTh ? mgTh.heroBg : '', mgHeroBd: mgTh ? mgTh.heroBd : 'transparent', mgInk: mgTh ? mgTh.ink : '#14121F', mgKick: mgTh ? mgTh.kick : '#1B9BE0', mgReadBg: mgTh ? mgTh.readBg : 'linear-gradient(160deg,#1B9BE0,#0E4A7A)', mgTop: mgTh ? mgTh.top : '0 solid transparent', mgBd: mgTh ? mgTh.bd : '#E5E0F5', mgBl: mgTh ? mgTh.bl : '1px solid #E5E0F5', mgCount: mgCountTxt, mgText: mgTextV, mgIsCur: mgSel === 1, mgIsIns: mgSel > 1, mgCur, mgIns: mgInsOut,
