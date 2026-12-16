@@ -244,10 +244,6 @@ button{font-family:inherit;cursor:pointer}
 <div style="font-size:15px;font-weight:700;padding:6px 16px;border-radius:16px;color:{{d.dirText}};background:{{d.dirBg}}">{{d.dir}}</div>
 </div>
 <div style="font-size:14px;color:#5C5870">{{d.grp}}</div>
-<div style="display:flex;gap:10px">
-<div style="flex:1;background:#EAF7FE;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">EdgeFinder</div><div style="font-size:24px;font-weight:800">{{d.scoreText}}</div></div>
-<div style="flex:1;background:#EAF7FE;border-radius:16px;padding:14px"><div style="font-size:12px;color:#5C5870">Conviction</div><div style="font-size:24px;font-weight:800">{{d.conv}}</div></div>
-</div>
 <sc-if value="{{hasCh}}" hint-placeholder-val="{{ false }}">
 <div style="font-size:18px;font-weight:800">Charts</div>
 <div style="display:flex;gap:8px;align-items:flex-start">
@@ -271,6 +267,49 @@ button{font-family:inherit;cursor:pointer}
 <div style="font-size:13px;color:#5C5870">{{c.note}}</div>
 </div>
 </sc-for>
+<div style="font-size:18px;font-weight:800;margin-top:6px">Technicals</div>
+<div style="display:flex;gap:10px">
+<div style="flex:1;border-radius:16px;padding:14px;background:{{tDbg}}"><div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#5C5870">DAILY BIAS</div><div style="font-size:20px;font-weight:800;color:{{tDfg}};margin-top:4px">{{tDa}}</div></div>
+<div style="flex:1;border-radius:16px;padding:14px;background:{{tHbg}}"><div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#5C5870">4H MOMENTUM</div><div style="font-size:20px;font-weight:800;color:{{tHfg}};margin-top:4px">{{tHa}}</div></div>
+</div>
+<sc-if value="{{hasCndl}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:15px;font-weight:800">Last 5 days</div><div style="font-size:11px;font-weight:700;color:#B26A00;background:#FFF1D6;padding:2px 8px;border-radius:8px">SAMPLE DATA</div></div>
+<div style="flex:0 0 auto;border:1px solid #E5E0F5;border-radius:16px;overflow:hidden">
+<div style="display:grid;grid-template-columns:70px repeat(5,minmax(0,1fr));font-size:10px;font-weight:800;letter-spacing:0.06em;color:#8A869A;background:#F7F6FB;padding:8px 6px"><div></div><sc-for list="{{trDays}}" as="t" hint-placeholder-count="5"><div style="text-align:center">{{t.day}}</div></sc-for></div>
+<div style="display:grid;grid-template-columns:70px repeat(5,minmax(0,1fr));align-items:center;padding:6px;border-top:1px solid #EFEDF6"><div style="font-size:11px;font-weight:700;color:#5C5870">Daily bias</div><sc-for list="{{trDays}}" as="t" hint-placeholder-count="5"><div style="margin:0 2px;text-align:center;font-size:13px;font-weight:800;padding:6px 0;border-radius:8px;background:{{t.abg}};color:{{t.afg}}">{{t.a}}</div></sc-for></div>
+<div style="display:grid;grid-template-columns:70px repeat(5,minmax(0,1fr));align-items:center;padding:6px;border-top:1px solid #EFEDF6"><div style="font-size:11px;font-weight:700;color:#5C5870">4H momentum</div><sc-for list="{{trDays}}" as="t" hint-placeholder-count="5"><div style="margin:0 2px;text-align:center;font-size:13px;font-weight:800;padding:6px 0;border-radius:8px;background:{{t.bbg}};color:{{t.bfg}}">{{t.b}}</div></sc-for></div>
+</div>
+<div style="font-size:15px;font-weight:800;margin-top:4px">Daily candle closes</div>
+<div class="mmscroll" style="flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;-webkit-overflow-scrolling:touch">
+<sc-for list="{{dlyCards}}" as="c" hint-placeholder-count="5">
+<div style="flex:0 0 138px;border:1px solid #E5E0F5;border-radius:14px;overflow:hidden;background:#fff"><div style="display:flex;justify-content:space-between;padding:9px 10px;font-size:12px;font-weight:800;background:{{c.hbg}};color:{{c.hfg}}"><div>{{c.lbl}}</div><div>{{c.arrow}}</div></div>
+<sc-for list="{{c.rows}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #EFEDF6;font-size:12px;color:#6B6880;gap:6px"><div>{{r.k}}</div><div style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:9px;background:{{r.vbg}};color:{{r.vfg}}">{{r.vtx}}</div></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="font-size:15px;font-weight:800;margin-top:4px">4H candle closes</div>
+<div class="mmscroll mmlog" style="flex:0 0 auto;display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;-webkit-overflow-scrolling:touch">
+<sc-for list="{{h4Items}}" as="c" hint-placeholder-count="6">
+<sc-if value="{{c.isDiv}}" hint-placeholder-val="{{ false }}">
+<div style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 2px"><div style="writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:800;letter-spacing:0.14em;color:#6B3FD4">{{c.dl}}</div><div style="width:2px;flex:1;background:#D9D2F2;border-radius:1px"></div></div>
+</sc-if>
+<sc-if value="{{c.isCard}}" hint-placeholder-val="{{ false }}">
+<div style="flex:0 0 126px;border:1px solid #E5E0F5;border-radius:14px;overflow:hidden;background:#fff"><div style="display:flex;justify-content:space-between;padding:9px 10px;font-size:12px;font-weight:800;background:{{c.hbg}};color:{{c.hfg}}"><div>{{c.lbl}}</div><div>{{c.arrow}}</div></div>
+<sc-for list="{{c.rows}}" as="r" hint-placeholder-count="4">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-top:1px solid #EFEDF6;font-size:12px;color:#6B6880;gap:6px"><div>{{r.k}}</div><div style="font-size:11px;font-weight:800;padding:2px 8px;border-radius:9px;background:{{r.vbg}};color:{{r.vfg}}">{{r.vtx}}</div></div>
+</sc-for>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</sc-if>
+<div style="display:flex;gap:10px;margin-top:6px">
+<div style="flex:1;background:#EAF7FE;border-radius:16px;padding:12px"><div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:#5C5870">EDGEFINDER</div><div style="font-size:20px;font-weight:800;margin-top:2px">{{d.scoreText}}</div></div>
+<div style="flex:1;background:#EAF7FE;border-radius:16px;padding:12px"><div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:#5C5870">CONVICTION</div><div style="font-size:20px;font-weight:800;margin-top:2px">{{d.conv}}</div></div>
+<div style="flex:1;border-radius:16px;padding:12px;background:{{tHbg}}"><div style="font-size:11px;font-weight:800;letter-spacing:0.1em;color:#5C5870">4H</div><div style="font-size:20px;font-weight:800;margin-top:2px;color:{{tHfg}}">{{tHa}}</div></div>
+</div>
 </sc-if>
 </sc-if>
 
@@ -792,6 +831,13 @@ const TECH = D.TECH;
 const NAMES = { NZDUSD: 'New Zealand dollar / US dollar', AUDUSD: 'Australian dollar / US dollar', EURUSD: 'Euro / US dollar', GBPUSD: 'Pound / US dollar', USDCAD: 'US dollar / Canadian dollar', USDCHF: 'US dollar / Swiss franc', USDJPY: 'US dollar / Japanese yen', GBPNZD: 'Pound / New Zealand dollar', GBPJPY: 'Pound / Japanese yen', EURGBP: 'Euro / Pound', NIKKEI: 'Nikkei 225', US30: 'Dow Jones', SP500: 'S&P 500', NAS100: 'Nasdaq 100', XAUUSD: 'Gold', XAGUSD: 'Silver', UK100: 'FTSE 100', GER30: 'DAX', EUSTX50: 'Euro Stoxx 50', HSI50: 'Hang Seng' };
 const p5ok = (r) => { const e = EFB[r[0]]; if (!e || r[1] === 'NEUTRAL') return false; return r[1] === 'LONG' ? e[1] > 0 : e[1] < 0; };
 const OPD = P4.concat(D.P4X || []).filter((r) => r[1] !== 'NEUTRAL' && r[2] !== 'LOW' && p5ok(r)).map((r) => [r[0], NAMES[r[0]] || r[0], r[1] === 'LONG' ? 'Long' : 'Short', r[2] === 'HIGH' ? 'High' : 'Moderate', r[3], r[4] || '']);
+
+const CNDL = { GBPUSD: {
+  tr: [['THU 10', 'BEARISH', 'BEARISH'], ['FRI 11', 'BEARISH', 'BEARISH'], ['MON 14', 'BEARISH', 'UNCLEAR'], ['TUE 15', 'BEARISH', 'BEARISH']],
+  dly: [['WED 9', 1, '+0.23%', 'Above', 'Swept', '-', '-'], ['THU 10', 0, '-1.22%', 'Below', 'Swept', 'Swept', '-'], ['FRI 11', 1, '+0.18%', 'Inside', '-', '-', '-'], ['MON 14', 0, '-0.39%', 'Below', '-', 'Swept', '-'], ['TUE 15', 1, '+0.17%', 'Inside', '-', 'Swept', '-']],
+  h4: [['MON 14', [['02:00', 1, 'Inside', '-', '-', 'REJECTED'], ['06:00', 0, 'Below', '-', 'Swept', 'NEW'], ['10:00', 0, 'Below', '-', 'Swept', '-'], ['14:00', 0, 'Below', '-', 'Swept', '-'], ['18:00', 0, 'Inside', '-', '-', '-'], ['22:00', 0, 'Below', '-', '-', '-']]],
+    ['TUE 15', [['02:00', 0, 'Below', '-', 'Swept', '-'], ['06:00', 1, 'Above', 'Swept', 'Swept', '-'], ['10:00', 0, 'Below', '-', '-', '-'], ['14:00', 1, 'Above', 'Swept', '-', 'REJECTED'], ['18:00', 0, 'Inside', 'Swept', '-', 'REJECTED'], ['22:00', 0, 'Below', '-', 'Swept', '-']]],
+    ['WED 16', [['02:00', -1, '-', '-', '-', '-']]]] } };
 const OPPS = OPD.map((o) => { const t = TECH[o[0]] || ['UNCLEAR', 'UNCLEAR', 0]; const want = o[2] === 'Long' ? 'BULLISH' : 'BEARISH'; return { id: o[0].toLowerCase(), sym: o[0], ch1: (CHARTS[o[0]] || ['', ''])[0], ch2: (CHARTS[o[0]] || ['', ''])[1], grp: o[1], dir: o[2], score: EFB[o[0]] ? EFB[o[0]][1] : 0, conv: o[3], votes: o[4], read: o[5], ok: !!t[2] && t[0] === want && t[1] === want }; });
 const HAVE_TECH = Object.keys(TECH).length > 0;
 const OPPS_ORDER = OPPS.filter((o) => o.ok || !HAVE_TECH).slice().sort((a, b) => (b.ok - a.ok) || (Math.abs(b.score) - Math.abs(a.score)) || ((a.conv === 'High' ? 0 : 1) - (b.conv === 'High' ? 0 : 1))).map((o) => o.id);
@@ -985,7 +1031,7 @@ class Component extends DCLogic {
     const ORDER = OPPS_ORDER;
     const opps = ORDER.map((id) => OPPS.find((x) => x.id === id)).map((o, i) => {
       const long = o.dir === 'Long';
-      return { ...o, ready: !!o.ok, statusText: o.ok ? 'Daily and 4H aligned' : 'Waiting for daily to align', statusBg: o.ok ? '#fff' : '#FFF1D6', statusFg: o.ok ? GREEN : '#B26A00', scoreText: sg(o.score), dirText: long ? GREEN : RED, dirBg: long ? '#DDF3E8' : '#FBE3E4', cardBg: long ? '#EDF8F2' : '#FDEEEF', cardLine: long ? '#BFE5CF' : '#F3C6C9', pick: set({ tab: 'opps', detail: o.id }) };
+      return { ...o, ready: !!o.ok, statusText: o.ok ? 'Daily and 4H aligned' : 'Waiting for daily to align', statusBg: o.ok ? '#fff' : '#FFF1D6', statusFg: o.ok ? GREEN : '#B26A00', scoreText: sg(o.score), dirText: long ? GREEN : RED, dirBg: long ? '#DDF3E8' : '#FBE3E4', cardBg: long ? '#EDF8F2' : '#FDEEEF', cardLine: long ? '#BFE5CF' : '#F3C6C9', pick: () => { this.setState({ tab: 'opps', detail: o.id }); setTimeout(() => { document.querySelectorAll('.mmlog').forEach((e) => { e.scrollLeft = e.scrollWidth; }); }, 60); } };
     });
     const G3 = [['LONGS', (o) => o.ok && o.dir === 'Long', '#EDF8F2', '#0B5A3B', '#7CC9A0'], ['SHORTS', (o) => o.ok && o.dir === 'Short', '#FDEEEF', '#A12A2F', '#E58E94'], ['WAITING FOR 4H', (o) => !o.ok, '#FFF6E3', '#B26A00', '#E8B24F']];
     const rows = [];
@@ -1003,6 +1049,18 @@ class Component extends DCLogic {
       if (v === 0) return { label: x[0], bg: '#9A96AB', d: 'M6 12h12', note: 'no vote' };
       return { label: x[0], bg: RED, d: 'M7 7l10 10M17 7L7 17', note: 'against' };
     }) : [];
+
+    const _cb = (v) => (v === 1 ? ['#DDF3E8', '#0B7A4B'] : v === 0 ? ['#FBE3E4', '#C8323A'] : ['#ECEAF3', '#6B6880']);
+    const _pill = (v) => (v === '-' ? { vbg: 'transparent', vfg: '#B5B2C3', vtx: '–' } : { vbg: '#E3ECFB', vfg: '#2F5FB8', vtx: v });
+    const _bias = (v) => (v === 'BULLISH' ? { t: '▲', w: 'Bullish', bg: '#DDF3E8', fg: '#0B7A4B' } : v === 'BEARISH' ? { t: '▼', w: 'Bearish', bg: '#FBE3E4', fg: '#C8323A' } : { t: '▬', w: v === 'NEUTRAL' ? 'Neutral' : 'Unclear', bg: '#ECEAF3', fg: '#6B6880' });
+    const tkD = det ? (TECH[det.sym] || ['UNCLEAR', 'UNCLEAR', 0]) : ['UNCLEAR', 'UNCLEAR', 0];
+    const dB = _bias(tkD[0]), hB = _bias(tkD[1]);
+    const cd = det ? CNDL[det.sym] : null;
+    const trDays = cd ? cd.tr.concat([['TODAY', tkD[0], tkD[1]]]).map((r) => { const a = _bias(r[1]), b = _bias(r[2]); return { day: r[0], a: a.t, abg: a.bg, afg: a.fg, b: b.t, bbg: b.bg, bfg: b.fg }; }) : [];
+    const dlyCards = cd ? cd.dly.map((r) => { const hb = _cb(r[1]); const ch = r[2]; return { lbl: r[0], arrow: r[1] ? '▲' : '▼', hbg: hb[0], hfg: hb[1], rows: [{ k: 'Change', vbg: 'transparent', vfg: r[1] ? '#0B7A4B' : '#C8323A', vtx: ch }, { k: 'Close', ..._pill(r[3]) }, { k: 'PDH', ..._pill(r[4]) }, { k: 'PDL', ..._pill(r[5]) }, { k: 'Imb.', ..._pill(r[6]) }] }; }) : [];
+    const h4Items = [];
+    if (cd) cd.h4.forEach((dd) => { h4Items.push({ isDiv: true, isCard: false, dl: dd[0] }); dd[1].forEach((r) => { const live = r[1] === -1; const hb = _cb(r[1]); h4Items.push({ isDiv: false, isCard: true, lbl: live ? r[0] + ' · LIVE' : r[0], arrow: r[1] === 1 ? '▲' : r[1] === 0 ? '▼' : '', hbg: hb[0], hfg: hb[1], rows: [{ k: 'Close', ..._pill(r[2]) }, { k: 'High', ..._pill(r[3]) }, { k: 'Low', ..._pill(r[4]) }, { k: 'Imb.', ..._pill(r[5]) }] }); }); });
+    const dBias = det && det.dir ? { t: dB.t + ' ' + dB.w, bg: dB.bg, fg: dB.fg } : {};
     const go = (t) => setTop({ tab: t, mg: null, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
     const tabs = [
       { id: 'home', label: 'Home', d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
@@ -1262,7 +1320,7 @@ class Component extends DCLogic {
       popName: cur ? cur.name : '', popWhat: cur ? cur.what : '', popBlurb: cur ? cur.blurb : '', popBg: cur ? cur.bg : '#fff',
       slideHasImg: !!(cs && cs.img), slideNoImg: !(cs && (cs.img || cs.tbl)), slideIsTbl: !!(cs && cs.tbl), cardFlex: cs && cs.img ? '0 1 auto' : '1 1 auto', ...tblVals(cs), slideImg: cs && cs.img ? cs.img : '', slideTitle: cs ? cs.t : '', slideSub: cs ? cs.sub : '', slideNum: 'SLIDE ' + (sl + 1) + ' OF ' + nSl, slideRows, dots,
       prevSlide: () => this.setState({ slide: Math.max(sl - 1, 0) }), nextSlide: () => this.setState({ slide: Math.min(sl + 1, nSl - 1) }),
-      noDetail: !det, hasDetail: !!det, d: det || {}, back: set({ detail: null, big: null }), hasCh: !!(det && det.ch1), showBig: !!(det && s.big), bigSrc: det ? (s.big === 'h' ? det.ch2 : det.ch1) : '', bigName: s.big === 'h' ? '4H' : 'DAILY', openD: set({ big: 'd' }), openH: set({ big: 'h' }), closeBig: set({ big: null }), checks,
+      noDetail: !det, hasDetail: !!det, hasCndl: !!cd, tDa: dB.t + ' ' + dB.w, tDbg: dB.bg, tDfg: dB.fg, tHa: hB.t + ' ' + hB.w, tHbg: hB.bg, tHfg: hB.fg, hB4: hB.t + ' ' + hB.w, trDays, dlyCards, h4Items, d: det || {}, back: set({ detail: null, big: null }), hasCh: !!(det && det.ch1), showBig: !!(det && s.big), bigSrc: det ? (s.big === 'h' ? det.ch2 : det.ch1) : '', bigName: s.big === 'h' ? '4H' : 'DAILY', openD: set({ big: 'd' }), openH: set({ big: 'h' }), closeBig: set({ big: null }), checks,
       todayStr: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), opps, rows, agents, tabs,
       secMM: set({ sec: 'mm', showAcctForm: false, editId: null }), secMe: set({ sec: 'me', openAcct: null }),
       togBg: me ? '#E3F4FD' : '#F0ECFB', mmBg: !me ? '#fff' : 'transparent', mmFg: !me ? INK : GREY, meBg: me ? '#fff' : 'transparent', meFg: me ? INK : GREY,
