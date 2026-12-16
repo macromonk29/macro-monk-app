@@ -276,14 +276,15 @@ button{font-family:inherit;cursor:pointer}
 <div style="padding:10px 0;border-top:1px solid {{fLn}}"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:{{fFg}}">{{p.lab}}</div><div style="font-size:11px;font-weight:700;color:{{p.nFg}}">{{p.note}}</div></div><div style="font-size:15px;line-height:1.45;color:#2E2A40">{{p.tx}}</div></div>
 </sc-for>
 </div>
-<div style="font-size:18px;font-weight:800;margin-top:4px">Phases</div>
-<sc-for list="{{checks}}" as="c" hint-placeholder-count="3">
-<div style="flex:0 0 auto;display:flex;align-items:center;gap:12px;border:1px solid {{c.rowLn}};background:{{c.rowBg}};border-radius:16px;padding:14px">
-<div style="width:28px;height:28px;border-radius:14px;background:{{c.bg}};display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg></div>
-<div style="flex:1;font-size:15px;font-weight:600">{{c.label}}</div>
-<div style="font-size:13px;font-weight:700;color:{{c.nFg}}">{{c.note}}</div>
+<div style="flex:0 0 auto;border:1px solid {{fLn}};border-radius:20px;overflow:hidden;background:#fff">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="4">
+<div style="flex:0 0 auto;display:flex;align-items:center;gap:12px;border-top:{{c.bt}};background:{{c.rowBg}};padding:13px 16px">
+<div style="width:24px;height:24px;border-radius:12px;background:{{c.bg}};display:flex;align-items:center;justify-content:center;flex:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg></div>
+<div style="flex:1;font-size:14px;font-weight:700">{{c.label}}</div>
+<div style="font-size:13px;font-weight:800;color:{{c.nFg}}">{{c.note}}</div>
 </div>
 </sc-for>
+</div>
 </sc-if>
 <sc-if value="{{isecT}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{backI}}" style="border:0;background:none;color:#1B9BE0;font-size:15px;font-weight:700;padding:8px 0;text-align:left;align-self:flex-start">‹ {{d.sym}}</button>
@@ -1083,7 +1084,7 @@ class Component extends DCLogic {
       if (v === sign) return { label: x[0], bg: fT.fg, rowBg: fT.soft, rowLn: fT.ln, d: 'M5 12l5 5 9-10', note: 'agrees', nFg: fT.fg };
       if (v === 0) return { label: x[0], bg: '#9A96AB', rowBg: '#F7F6FB', rowLn: '#E5E0F5', d: 'M6 12h12', note: 'no vote', nFg: '#6B6880' };
       return { label: x[0], bg: fOpp.fg, rowBg: '#fff', rowLn: fOpp.ln, d: 'M7 7l10 10M17 7L7 17', note: 'against', nFg: fOpp.fg };
-    }) : [];
+    }).map((c, i) => ({ ...c, bt: i ? '1px solid ' + fT.ln : 'none' })).concat([{ label: 'P4 · Verdict', bg: fT.fg, rowBg: fT.bg, bt: '1px solid ' + fT.ln, d: 'M5 12l5 5 9-10', note: det.dir + ' · ' + det.conv, nFg: fT.fg }]) : [];
 
     const _cb = (v) => (v === 1 ? ['#DDF3E8', '#0B7A4B'] : v === 0 ? ['#FBE3E4', '#C8323A'] : ['#ECEAF3', '#6B6880']);
     const _pill = (v) => (v === '-' ? { vbg: 'transparent', vfg: '#B5B2C3', vtx: '–' } : { vbg: '#E3ECFB', vfg: '#2F5FB8', vtx: v });
