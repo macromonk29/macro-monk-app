@@ -1268,7 +1268,7 @@ class Component extends DCLogic {
     const mgTextV = GRPT[mgKeys[mgSel]] || (mgSel === 1 ? (STY ? STY.synthesis : 'Appears once today\'s data is in.') : mgSel === 2 ? (STY && STY.equities) || 'Direction, conviction and EdgeFinder for each index.' : mgSel === 5 ? (STY && STY.metals) || 'Direction, conviction and EdgeFinder for gold and silver.' : 'Direction, conviction and EdgeFinder for each instrument.');
     const mgCnt = (k) => (MGL[k] || []).join(' · ');
     const curS = D.CUR.slice().sort((x, y) => x[3] - y[3]);
-    const MGV = { 1: [G('#14625A', '#0A2E2B'), curS[0][0] + ' strongest · ' + curS[curS.length - 1][0] + ' weakest'], 2: [G('#FDEEEF', '#F4C9CD'), mgCnt(2)], 3: [G('#E8EFFF', '#C3D3F8'), mgCnt(3)], 4: [G('#FFF3E3', '#F8D6AA'), mgCnt(4)], 5: [G('#33333D', '#14141A'), mgCnt(5)], 6: [G('#E6F6EC', '#BFE6CF'), mgCnt(6)], 7: [G('#E3F4F8', '#B9DFEA'), mgCnt(7)], 8: [G('#EFEAFB', '#D3C8F1'), mgCnt(8)] };
+    const MGV = { 1: [G('#14625A', '#0A2E2B'), curS.map((c) => c[0]).join(' · ')], 2: [G('#FDEEEF', '#F4C9CD'), mgCnt(2)], 3: [G('#E8EFFF', '#C3D3F8'), mgCnt(3)], 4: [G('#FFF3E3', '#F8D6AA'), mgCnt(4)], 5: [G('#33333D', '#14141A'), mgCnt(5)], 6: [G('#E6F6EC', '#BFE6CF'), mgCnt(6)], 7: [G('#E3F4F8', '#B9DFEA'), mgCnt(7)], 8: [G('#EFEAFB', '#D3C8F1'), mgCnt(8)] };
     const mgTiles = MG.map((g) => ({ name: g[1], what: MGV[g[0]][1], bg: MGV[g[0]][0], i1: g[0] === 1, i2: g[0] === 2, i3: g[0] === 3, i4: g[0] === 4, i5: g[0] === 5, i6: g[0] === 6, i7: g[0] === 7, i8: g[0] === 8, open: setTop({ mg: g[0] }) }));
     const ENT = [
       { name: 'FX and UK100', ins: 'EURUSD, GBPUSD, AUDUSD, NZDUSD, USDJPY, USDCAD, USDCHF, EURGBP, GBPNZD, UK100', bg: G('#1B9BE0', '#0E4A7A'), c: [[120, 360], [360, 600], [600, 840]] },
