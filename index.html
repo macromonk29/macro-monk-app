@@ -886,7 +886,10 @@ const CNDL = { GBPUSD: {
   h4: [['MON 14', [['02:00', 1, 'Inside', '-', '-', 'REJECTED'], ['06:00', 0, 'Below', '-', 'Swept', '-'], ['10:00', 0, 'Below', '-', 'Swept', '-'], ['14:00', 0, 'Below', '-', 'Swept', 'NEW'], ['18:00', 1, 'Inside', '-', '-', '-'], ['22:00', 0, 'Below', 'Swept', '-', '-']]],
     ['TUE 15', [['02:00', 1, 'Inside', '-', 'Swept', '-'], ['06:00', 0, 'Below', '-', '-', '-'], ['10:00', 0, 'Below', '-', 'Swept', '-'], ['14:00', 1, 'Above', 'Swept', '-', 'REJECTED'], ['18:00', 0, 'Inside', 'Swept', '-', 'REJECTED'], ['22:00', 0, 'Below', '-', 'Swept', '-']]],
     ['WED 16', [['02:00', -1, '-', '-', '-', '-']]]] } };
-const OPPS = OPD.map((o) => { const t = TECH[o[0]] || ['UNCLEAR', 'UNCLEAR', 0]; const want = o[2] === 'Long' ? 'BULLISH' : 'BEARISH'; return { id: o[0].toLowerCase(), sym: o[0], ch1: (CHARTS[o[0]] || ['', ''])[0], ch2: (CHARTS[o[0]] || ['', ''])[1], grp: o[1], dir: o[2], score: EFB[o[0]] ? EFB[o[0]][1] : 0, conv: o[3], votes: o[4], read: o[5], ok: !!t[2] && t[0] === want && t[1] === want }; });
+const mkO = (o) => { const t = TECH[o[0]] || ['UNCLEAR', 'UNCLEAR', 0]; const want = o[2] === 'Long' ? 'BULLISH' : o[2] === 'Short' ? 'BEARISH' : 'NONE'; return { id: o[0].toLowerCase(), sym: o[0], ch1: (CHARTS[o[0]] || ['', ''])[0], ch2: (CHARTS[o[0]] || ['', ''])[1], grp: o[1], dir: o[2], score: EFB[o[0]] ? EFB[o[0]][1] : 0, conv: o[3], votes: o[4], read: o[5], ok: !!t[2] && t[0] === want && t[1] === want }; };
+const OPPS = OPD.map(mkO);
+const OPD_ALL = P4.concat(D.P4X || []).map((r) => [r[0], NAMES[r[0]] || r[0], r[1] === 'LONG' ? 'Long' : r[1] === 'SHORT' ? 'Short' : 'Neutral', r[2] === 'HIGH' ? 'High' : r[2] === 'LOW' ? 'Low' : 'Moderate', r[3], r[4] || '']);
+const OPPS_ALL = OPD_ALL.map(mkO);
 const HAVE_TECH = Object.keys(TECH).length > 0;
 const OPPS_ORDER = OPPS.filter((o) => o.ok || !HAVE_TECH).slice().sort((a, b) => (b.ok - a.ok) || (Math.abs(b.score) - Math.abs(a.score)) || ((a.conv === 'High' ? 0 : 1) - (b.conv === 'High' ? 0 : 1))).map((o) => o.id);
 const topRows = (list) => list.length ? rows(list.map((o) => [o.sym, o.dir + ' · EF ' + (o.score > 0 ? '+' : '') + o.score, o.dir === 'Long' ? GR : RD])) : rows([['None yet', 'Waiting for the technical read', GREY]]);
@@ -1104,11 +1107,11 @@ class Component extends DCLogic {
     const sgn = (n) => (n > 0 ? '+' : n < 0 ? '-' : '');
     const ORDER = OPPS_ORDER;
     const mkOpp = (o, i) => {
-      const long = o.dir === 'Long';
-      return { ...o, ready: !!o.ok, statusText: o.ok ? 'Daily and 4H aligned' : 'Waiting for daily to align', statusBg: o.ok ? '#fff' : '#FFF1D6', statusFg: o.ok ? GREEN : '#B26A00', scoreText: sg(o.score), dirText: long ? GREEN : RED, dirBg: long ? '#DDF3E8' : '#FBE3E4', cardBg: long ? '#EDF8F2' : '#FDEEEF', cardLine: long ? '#BFE5CF' : '#F3C6C9', pick: () => { this.setState({ tab: 'opps', detail: o.id, isec: null }); setTimeout(() => { document.querySelectorAll('.mmlog').forEach((e) => { e.scrollLeft = e.scrollWidth; }); }, 60); } };
+      const long = o.dir === 'Long', neu = o.dir === 'Neutral';
+      return { ...o, ready: !!o.ok, statusText: neu ? 'No agreed direction' : o.ok ? 'Daily and 4H aligned' : 'Waiting for daily to align', statusBg: o.ok ? '#fff' : '#FFF1D6', statusFg: o.ok ? GREEN : '#B26A00', scoreText: sg(o.score), dirText: neu ? GREY : long ? GREEN : RED, dirBg: neu ? '#ECE8F8' : long ? '#DDF3E8' : '#FBE3E4', cardBg: neu ? '#F5F3FB' : long ? '#EDF8F2' : '#FDEEEF', cardLine: neu ? '#E5E0F5' : long ? '#BFE5CF' : '#F3C6C9', pick: () => { this.setState({ tab: 'opps', detail: o.id, isec: null }); setTimeout(() => { document.querySelectorAll('.mmlog').forEach((e) => { e.scrollLeft = e.scrollWidth; }); }, 60); } };
     };
     const opps = ORDER.map((id) => OPPS.find((x) => x.id === id)).map(mkOpp);
-    const oppsAll = OPPS.map(mkOpp);
+    const oppsAll = OPPS_ALL.map(mkOpp);
     const G3 = [['LONGS', (o) => o.ok && o.dir === 'Long', '#EDF8F2', '#0B5A3B', '#7CC9A0'], ['SHORTS', (o) => o.ok && o.dir === 'Short', '#FDEEEF', '#A12A2F', '#E58E94'], ['WAITING FOR 4H', (o) => !o.ok, '#FFF6E3', '#B26A00', '#E8B24F']];
     const rows = [];
     G3.forEach((g, gi) => {
@@ -1118,11 +1121,13 @@ class Component extends DCLogic {
       items.forEach((o) => rows.push({ ...o, isHead: false, isCard: true }));
     });
     const det = opps.find((o) => o.id === s.detail) || oppsAll.find((o) => o.id === s.detail);
-    const sign = det ? (det.dir === 'Long' ? 1 : -1) : 0;
-    const fT = det ? (det.dir === 'Long' ? { bg: '#DDF3E8', fg: '#0B7A4B', ln: '#BFE5CF', soft: '#F1FAF5' } : { bg: '#FBE3E4', fg: '#C8323A', ln: '#F3C6C9', soft: '#FEF3F3' }) : {};
-    const fOpp = det ? (det.dir === 'Long' ? { bg: '#FBE3E4', fg: '#C8323A', ln: '#F3C6C9' } : { bg: '#DDF3E8', fg: '#0B7A4B', ln: '#BFE5CF' }) : {};
+    const sign = det ? (det.dir === 'Long' ? 1 : det.dir === 'Short' ? -1 : 0) : 0;
+    const detNeu = !!det && det.dir === 'Neutral';
+    const fT = det ? (detNeu ? { bg: '#ECE8F8', fg: '#5C5870', ln: '#E5E0F5', soft: '#F7F6FB' } : det.dir === 'Long' ? { bg: '#DDF3E8', fg: '#0B7A4B', ln: '#BFE5CF', soft: '#F1FAF5' } : { bg: '#FBE3E4', fg: '#C8323A', ln: '#F3C6C9', soft: '#FEF3F3' }) : {};
+    const fOpp = det ? (detNeu ? { bg: '#ECE8F8', fg: '#5C5870', ln: '#E5E0F5' } : det.dir === 'Long' ? { bg: '#FBE3E4', fg: '#C8323A', ln: '#F3C6C9' } : { bg: '#DDF3E8', fg: '#0B7A4B', ln: '#BFE5CF' }) : {};
     const checks = det ? [['P1 · Macro narrative', 0], ['P2 · Flow', 1], ['P3 · Currency strength', 2]].map((x) => {
       const v = det.votes[x[1]];
+      if (detNeu) return { label: x[0], bg: v === 0 ? '#9A96AB' : v === 1 ? '#0B7A4B' : '#C8323A', rowBg: '#F7F6FB', rowLn: '#E5E0F5', d: v === 0 ? 'M6 12h12' : v === 1 ? 'M5 12l5 5 9-10' : 'M7 7l10 10M17 7L7 17', note: v === 0 ? 'no vote' : v === 1 ? 'Long' : 'Short', nFg: '#6B6880' };
       if (v === sign) return { label: x[0], bg: fT.fg, rowBg: fT.soft, rowLn: fT.ln, d: 'M5 12l5 5 9-10', note: 'agrees', nFg: fT.fg };
       if (v === 0) return { label: x[0], bg: '#9A96AB', rowBg: '#F7F6FB', rowLn: '#E5E0F5', d: 'M6 12h12', note: 'no vote', nFg: '#6B6880' };
       return { label: x[0], bg: fOpp.fg, rowBg: '#fff', rowLn: fOpp.ln, d: 'M7 7l10 10M17 7L7 17', note: 'against', nFg: fOpp.fg };
@@ -1246,7 +1251,7 @@ class Component extends DCLogic {
     const mgIns = (MGL[mgSel] || []).filter((k) => EFB[k] || P4ALL.some((r) => r[0] === k)).map((k) => {
       const r = P4ALL.find((x) => x[0] === k) || [k, 'NEUTRAL', 'LOW', [0, 0, 0]], e = EFB[k], tk = TECH[k], dir = r[1];
       const al = dir === 'NEUTRAL' || !e ? null : (dir === 'LONG' ? e[1] > 0 : e[1] < 0);
-      const canOpen = k === 'GBPUSD' && OPPS.some((x) => x.id === k.toLowerCase());
+      const canOpen = OPPS_ALL.some((x) => x.id === k.toLowerCase());
       return { canOpen, cur: canOpen ? 'pointer' : 'default', open: canOpen ? () => { this.setState({ tab: 'opps', detail: k.toLowerCase(), isec: null, from: 'mg', big: null }); requestAnimationFrame(() => { const el = document.querySelector('.scroll'); if (el) el.scrollTop = 0; }); } : () => {}, sym: k, name: NAMES[k] || k, ef: e ? sgx(e[1]) : '–', efBg: !e ? '#ECEAF2' : e[1] > 0 ? '#DDF3E8' : e[1] < 0 ? '#FBE3E4' : '#ECEAF2', efFg: !e ? GREY : e[1] > 0 ? '#0B5A3B' : e[1] < 0 ? '#A12A2F' : GREY,
         dir: dir === 'LONG' ? 'Long' : dir === 'SHORT' ? 'Short' : 'Neutral', dBg: dir === 'LONG' ? '#DDF3E8' : dir === 'SHORT' ? '#FBE3E4' : '#ECEAF2', dFg: dir === 'LONG' ? '#0B5A3B' : dir === 'SHORT' ? '#A12A2F' : GREY,
         conv: r[2] === 'HIGH' ? 'High' : r[2] === 'MODERATE' ? 'Moderate' : 'Low', votes: r[3].map((v) => (v > 0 ? '▲' : v < 0 ? '▼' : '–')).join(' '),
