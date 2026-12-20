@@ -84,7 +84,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-for>
 </div>
 </sc-if>
-<sc-if value="{{entNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:10px">No setups for this day yet.</div></sc-if>
+
 </sc-if>
 
 </sc-if>
@@ -111,7 +111,7 @@ button{font-family:inherit;cursor:pointer}
 </sc-for>
 </div>
 </sc-if>
-<sc-if value="{{entNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:10px">No setups for this day yet.</div></sc-if>
+
 </sc-if>
 <sc-if value="{{isStory}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{calBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Home</button>
@@ -220,6 +220,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{noDetail}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">Top Opportunities</div>
+<sc-if value="{{oppsNone}}" hint-placeholder-val="{{ false }}"><div style="flex:0 0 auto;border:1px solid #D2EBFA;background:#F5FBFE;border-radius:22px;padding:28px 18px;text-align:center;font-size:17px;font-weight:800;color:#5C5870">No aligned instruments</div></sc-if>
 <sc-for list="{{rows}}" as="o" hint-placeholder-count="9">
 <sc-if value="{{o.isHead}}" hint-placeholder-val="{{ false }}">
 <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-radius:16px;background:{{o.hSolid}};margin-top:{{o.hTop}}"><div style="font-size:16px;font-weight:800;letter-spacing:0.08em;color:#fff">{{o.hText}}</div><div style="font-size:13px;font-weight:700;color:#fff;opacity:0.92">{{o.hCount}}</div></div>
@@ -1276,7 +1277,7 @@ class Component extends DCLogic {
     const clk = (off) => { const m = Math.floor(((nowMs / 60000) + off) % 1440 + 1440) % 1440; const sec = Math.floor(nowMs / 1000) % 60; return (m < 600 ? '0' : '') + Math.floor(m / 60) + ':' + (m % 60 < 10 ? '0' : '') + (m % 60) + ':' + (sec < 10 ? '0' : '') + sec; };
     const entRows = closes.map((c) => { const isN = c === nextC, past = c.ts <= nowMs; return { it: hm(c.im), nm: c.nm, bt: hm(bkM(c)), st: isN ? 'NEXT' : past ? 'CLOSED' : '', bg: isN ? '#1B9BE0' : '#fff', fg: isN ? '#fff' : INK, op: past ? 0.45 : 1 }; });
     const entCount = nextC ? cdFmt(nextC.ts - nowMs) : '0:00:00';
-    const entWhat = nextC ? nextC.nm : closes.length ? 'All closed' : 'No setups';
+    const entWhat = nextC ? nextC.nm : closes.length ? 'All closed' : 'No aligned instruments';
     const entWhen = nextC ? hm(nextC.im) + ' Dublin · ' + hm(bkM(nextC)) + ' Bangkok' : closes.length ? 'Done for ' + fdate(D.forDay) : '';
     const entClock = 'Dublin ' + clk(dubOff) + '  ·  Bangkok ' + clk(420);
     // ---- storyline, news, sessions, setups, strength
@@ -1340,7 +1341,7 @@ class Component extends DCLogic {
       calCells, calNet: rTxt(calMonthNet), calNetColor: calMonthNet > 0 ? '#16A05A' : calMonthNet < 0 ? RED : GREY,
       calSub: greenD + ' green ' + (greenD === 1 ? 'day' : 'days') + ' · ' + redD + ' red ' + (redD === 1 ? 'day' : 'days'),
       calNoSel: !selTr, calHasSel: !!selTr, calSelLabel: selTr ? fdate(s.calSel).toUpperCase() : '', calTrades,
-      isHome: s.tab === 'home', isOpps: s.tab === 'opps', isAgents: s.tab === 'agents', isLog: onLog, isLearn: s.tab === 'learn',
+      oppsNone: !rows.length, isHome: s.tab === 'home', isOpps: s.tab === 'opps', isAgents: s.tab === 'agents', isLog: onLog, isLearn: s.tab === 'learn',
       noAccts: !hasA, hasAccts: hasA, acctCards,
       liveTrades: [], noLive: true, liveCount: 'None open',
       needSignIn: !s.signedIn, nameVal: s.uName, setName: (e) => this.setState({ uName: e.target.value }),
