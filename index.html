@@ -652,6 +652,7 @@ button{font-family:inherit;cursor:pointer}
 <div style="display:{{r.hero}};flex:0 0 auto;flex-direction:column;gap:8px;background:linear-gradient(160deg,#2E7D5B,#0E3B2A);border-radius:18px;padding:14px 16px;color:#fff"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">THE READ</div><div style="font-size:13px;font-weight:700;line-height:1.35;opacity:0.95">{{r.t}}</div><div style="font-size:13px;font-weight:600;line-height:1.45">{{r.t2}}</div></div>
 <div style="display:{{r.sec}};flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-top:6px">{{r.t}}</div>
 <div style="display:{{r.ccy}};flex:0 0 auto;flex-direction:column;gap:6px;border:1px solid #E5E0F5;border-radius:16px;padding:12px 14px;background:#fff"><div style="display:flex;align-items:center;justify-content:space-between"><div style="font-size:17px;font-weight:800">{{r.c}}</div><div style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;color:{{r.fg}};background:{{r.bg}}">{{r.pl}}</div></div><div style="font-size:13px;line-height:1.45;color:#2B2740">{{r.t}}</div></div>
+<div style="display:{{r.sumD}};flex:0 0 auto;font-size:13.5px;line-height:1.5;color:#2B2740;padding:2px 2px 4px">{{r.t}}</div>
 <div style="display:{{r.lean}};flex:0 0 auto;flex-direction:column;gap:6px;border:1px solid #E5E0F5;border-radius:16px;padding:12px 14px;background:#fff"><div style="align-self:flex-start;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;color:{{r.fg}};background:{{r.bg}}">{{r.pl}}</div><div style="font-size:14px;font-weight:700;line-height:1.5">{{r.t}}</div></div>
 <div style="display:{{r.head}};flex:0 0 auto;align-items:center;justify-content:space-between;gap:10px;border:1px solid #E5E0F5;border-radius:16px;padding:12px 14px;background:#fff"><div style="font-size:13px;font-weight:600;line-height:1.4">{{r.t}}</div><div style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;color:{{r.fg}};background:{{r.bg}};flex:none">{{r.pl}}</div></div>
 </sc-for>
@@ -908,18 +909,30 @@ const TBL = {
     { t: 'The read', sub: 'Macro narrative · ' + P1D, flow: (() => {
       const fl = [];
       const pill = (v) => v === 'BULLISH' ? ['Bullish', '#0B5A3B', '#DDF3E8'] : v === 'BEARISH' ? ['Bearish', '#A12A2F', '#FBE3E4'] : ['Neutral', '#5C5870', '#ECE8F8'];
-      const row = (o) => Object.assign({ hero: 'none', sec: 'none', ccy: 'none', lean: 'none', head: 'none', t: '', t2: '', c: '', pl: '', fg: '', bg: '', fg2: '', bg2: '' }, o);
+      const row = (o) => Object.assign({ sumD: 'none', hero: 'none', sec: 'none', ccy: 'none', lean: 'none', head: 'none', t: '', t2: '', c: '', pl: '', fg: '', bg: '', fg2: '', bg2: '' }, o);
       const ST = D.STORY && D.STORY.synthesis ? D.STORY : null;
       if (ST) fl.push(row({ hero: 'flex', t: ST.title || '', t2: ST.synthesis || '' }));
       fl.push(row({ sec: 'block', t: 'CURRENCIES' }));
       P1C.forEach((c) => { const q = pill(c[1]); fl.push(row({ ccy: 'flex', c: c[0], pl: q[0], fg: q[1], bg: q[2], t: c[2] || '' })); });
-      fl.push(row({ sec: 'block', t: 'INDICES AND METALS' }));
-      [['LONG', 'Leaning long', '#0B5A3B', '#DDF3E8'], ['SHORT', 'Leaning short', '#A12A2F', '#FBE3E4'], ['NEUTRAL', 'No clear lean', '#5C5870', '#ECE8F8']].forEach((g) => {
-        const ks = P1L.filter((l) => l[1] === g[0]).map((l) => l[0]);
-        if (ks.length) fl.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: ks.map((k) => k).join(' · ') }));
+      const sum = (t) => { if (t) fl.push(row({ sumD: 'block', t })); };
+      const leans = (keys) => [['LONG', 'Leaning long', '#0B5A3B', '#DDF3E8'], ['SHORT', 'Leaning short', '#A12A2F', '#FBE3E4'], ['NEUTRAL', 'No clear lean', '#5C5870', '#ECE8F8']].forEach((g) => {
+        const ks = P1L.filter((l) => keys.indexOf(l[0]) >= 0 && l[1] === g[0]).map((l) => l[0]);
+        if (ks.length) fl.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: ks.join(' · ') }));
       });
-      fl.push(row({ sec: 'block', t: 'HEADLINES' }));
-      P1H.forEach((h) => { const q = pill(h[1]); fl.push(row({ head: 'flex', t: h[0], pl: q[0], fg: q[1], bg: q[2] })); });
+      fl.push(row({ sec: 'block', t: 'INDICES' }));
+      sum(ST && ST.equities);
+      leans(['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50']);
+      fl.push(row({ sec: 'block', t: 'METALS' }));
+      sum(ST && ST.metals);
+      leans(['XAUUSD', 'XAGUSD']);
+      if (ST && ST.oil) { fl.push(row({ sec: 'block', t: 'OIL' })); sum(ST.oil); }
+      fl.push(row({ sec: 'block', t: 'FX' }));
+      sum(ST && ST.overnight);
+      const sv = {}; P1C.forEach((c) => { sv[c[0]] = c[1] === 'BULLISH' ? 1 : c[1] === 'BEARISH' ? -1 : 0; });
+      const pairs = ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'];
+      const pl = { L: [], S: [], N: [] };
+      pairs.forEach((k) => { const d = (sv[k.slice(0, 3)] || 0) - (sv[k.slice(3)] || 0); (d > 0 ? pl.L : d < 0 ? pl.S : pl.N).push(k); });
+      [['L', 'Narrative favours the first currency', '#0B5A3B', '#DDF3E8'], ['S', 'Narrative favours the second currency', '#A12A2F', '#FBE3E4'], ['N', 'No clear edge', '#5C5870', '#ECE8F8']].forEach((g) => { if (pl[g[0]].length) fl.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: pl[g[0]].join(' · ') })); });
       return fl;
     })() }
   ],
