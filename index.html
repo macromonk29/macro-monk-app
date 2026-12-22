@@ -46,7 +46,7 @@ button{font-family:inherit;cursor:pointer}
 <button onClick="{{hs3}}" style="flex:1;border:0;border-radius:13px;padding:10px;font-size:14px;font-weight:700;font-family:inherit;background:{{hs3Bg}};color:{{hs3Fg}}">Entry Times</button>
 </div>
 <sc-if value="{{homeS1}}" hint-placeholder-val="{{ true }}">
-<div style="display:flex;flex-direction:column;gap:2px;flex:none"><div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#8A869A">TODAY</div><div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;color:#14121F;line-height:1.1">{{todayBig}}</div></div>
+<div style="display:flex;flex-direction:column;gap:2px;flex:none"><div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#8A869A">LATEST</div><div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;color:#14121F;line-height:1.1">{{todayBig}}</div></div>
 <button onClick="{{wStory}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:linear-gradient(160deg,#1B9BE0,#0E4A7A);border-radius:22px;padding:16px 18px 18px;color:#fff;flex:none">
 <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:800;letter-spacing:0.14em;opacity:0.85">TODAY'S OUTLOOK</div><div style="font-size:12px;font-weight:700;opacity:0.85">Full read ›</div></div>
 <div style="font-size:15px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{homeClamp}};overflow:hidden">{{wStoryText}}</div>
@@ -1304,7 +1304,8 @@ class Component extends DCLogic {
     const grpOf = (t) => (t === 'UK100' || (fxRe.test(t) && t !== 'XAUUSD' && t !== 'XAGUSD')) ? 0 : (['US30', 'SP500', 'NAS100', 'EUSTX50'].includes(t) ? 1 : t === 'GER30' ? 2 : (t === 'NIKKEI' || t === 'JPN225') ? 3 : -1);
     const dubOff = tzOffMin('Europe/Dublin');
     const fy = +D.forDay.slice(0, 4), fmo = +D.forDay.slice(5, 7), fdd = +D.forDay.slice(8, 10);
-    const dayStart = Date.UTC(fy, fmo - 1, fdd);
+    const dubNow = new Date(Date.now() + dubOff * 60000);
+    const dayStart = Date.UTC(dubNow.getUTCFullYear(), dubNow.getUTCMonth(), dubNow.getUTCDate());
     const closes = [];
     ENT.forEach((g, gi) => {
       const here = dayTk.filter((t) => grpOf(t) === gi);
@@ -1321,7 +1322,7 @@ class Component extends DCLogic {
     const entRows = closes.map((c) => { const isN = c === nextC, past = c.ts <= nowMs; return { it: hm(c.im), nm: c.nm, bt: hm(bkM(c)), st: isN ? 'NEXT' : past ? 'CLOSED' : '', bg: isN ? '#1B9BE0' : '#fff', fg: isN ? '#fff' : INK, op: past ? 0.45 : 1 }; });
     const entCount = nextC ? cdFmt(nextC.ts - nowMs) : '0:00:00';
     const entWhat = nextC ? nextC.nm : closes.length ? 'All closed' : 'No aligned instruments';
-    const entWhen = nextC ? hm(nextC.im) + ' Dublin · ' + hm(bkM(nextC)) + ' Bangkok' : closes.length ? 'Done for ' + fdate(D.forDay) : '';
+    const entWhen = nextC ? hm(nextC.im) + ' Dublin · ' + hm(bkM(nextC)) + ' Bangkok' : closes.length ? 'Done for today' : '';
     const entClock = 'Dublin ' + clk(dubOff) + '  ·  Bangkok ' + clk(420);
     // ---- storyline, news, sessions, setups, strength
     const STORY = D.STORY && D.STORY.synthesis ? D.STORY : null;
@@ -1378,7 +1379,7 @@ class Component extends DCLogic {
       wStory: set({ hv: 'story' }), wStoryText: STORY ? STORY.synthesis : 'The outlook appears once today\'s Phase 1 is in.',
       wStrength: set({ tab: 'agents', agent: 'p3', slide: 0, hv: null, zoom: false }), wSetups: go('opps'), wSetupN: String(nSet),
       wCur: CUR.slice().sort((x, y) => x[3] - y[3]).map((c) => { const v = c[1]; return { ccy: c[0], sc: Math.round(v) + '%', bg: v >= 50 ? '#DDF3E8' : v >= 25 ? '#FDF0D5' : '#FBE3E4', fg: v >= 50 ? '#0B5A3B' : v >= 25 ? '#8A5A0B' : '#A12A2F' }; }),
-      logTiles, logHome: onLog && !s.sec, logSub: onLog && (s.sec === 'me' || s.sec === 'mm'), logSubTitle: s.sec === 'mm' ? 'Macro Monk' : 'My accounts', logBack: set({ sec: null, openAcct: null, showAcctForm: false, editId: null, calSel: null, mmv: null }), mmListV: s.mmv !== 'cal', mmCalV: s.mmv === 'cal', mmT1: set({ mmv: null, calSel: null }), mmT2: set({ mmv: 'cal' }), mmT1bg: s.mmv !== 'cal' ? '#fff' : 'transparent', mmT1fg: s.mmv !== 'cal' ? '#0E4A7A' : '#5C7A92', mmT2bg: s.mmv === 'cal' ? '#fff' : 'transparent', mmT2fg: s.mmv === 'cal' ? '#0E4A7A' : '#5C7A92', entRows, entCount, entWhat, entWhen, entClock, entHas: closes.length > 0, entNone: closes.length === 0, entDayTitle: 'Closes for ' + fdate(D.forDay), homeTiles, calBack: set({ hv: null, calSel: null }),
+      logTiles, logHome: onLog && !s.sec, logSub: onLog && (s.sec === 'me' || s.sec === 'mm'), logSubTitle: s.sec === 'mm' ? 'Macro Monk' : 'My accounts', logBack: set({ sec: null, openAcct: null, showAcctForm: false, editId: null, calSel: null, mmv: null }), mmListV: s.mmv !== 'cal', mmCalV: s.mmv === 'cal', mmT1: set({ mmv: null, calSel: null }), mmT2: set({ mmv: 'cal' }), mmT1bg: s.mmv !== 'cal' ? '#fff' : 'transparent', mmT1fg: s.mmv !== 'cal' ? '#0E4A7A' : '#5C7A92', mmT2bg: s.mmv === 'cal' ? '#fff' : 'transparent', mmT2fg: s.mmv === 'cal' ? '#0E4A7A' : '#5C7A92', entRows, entCount, entWhat, entWhen, entClock, entHas: closes.length > 0, entNone: closes.length === 0, entDayTitle: 'Closes today', homeTiles, calBack: set({ hv: null, calSel: null }),
       calMonths: calAll.map((m) => ({ label: calLbl(m), bg: m === calM ? '#1B9BE0' : '#E3F4FD', fg: m === calM ? '#fff' : INK, pick: set({ calM: m, calSel: null }) })),
       calCells, calNet: rTxt(calMonthNet), calNetColor: calMonthNet > 0 ? '#16A05A' : calMonthNet < 0 ? RED : GREY,
       calSub: greenD + ' green ' + (greenD === 1 ? 'day' : 'days') + ' · ' + redD + ' red ' + (redD === 1 ? 'day' : 'days'),
@@ -1409,7 +1410,7 @@ class Component extends DCLogic {
       noDetail: !det, hasDetail: !!det, hasCndl: !!cd, fBg: fT.bg, fFg: fT.fg, fLn: fT.ln, fSoft: fT.soft, fDir: det ? det.dir : '',
       efTechC: det && EFB[det.sym] ? (EFB[det.sym][2] > 0 ? '#0B7A4B' : EFB[det.sym][2] < 0 ? '#C8323A' : '#6B6880') : '', efSentC: det && EFB[det.sym] ? (EFB[det.sym][3] > 0 ? '#0B7A4B' : EFB[det.sym][3] < 0 ? '#C8323A' : '#6B6880') : '', efEcoC: det && EFB[det.sym] ? (EFB[det.sym][4] > 0 ? '#0B7A4B' : EFB[det.sym][4] < 0 ? '#C8323A' : '#6B6880') : '',
       story: det ? (RDX[det.sym] ? [[2, 0, 'P1 · MACRO NARRATIVE'], [0, 1, 'P2 · FLOW'], [1, 2, 'P3 · CURRENCY STRENGTH'], [3, -1, 'P4 · VERDICT']].map((m) => ({ lab: m[2], tx: RDX[det.sym][m[0]] || '', note: m[1] >= 0 && checks[m[1]] ? checks[m[1]].note : '', nFg: m[1] >= 0 && checks[m[1]] ? checks[m[1]].nFg : '#6B6880' })) : [{ lab: 'THE READ', tx: det.read, note: '', nFg: '#6B6880' }]) : [], cAsOf: cd ? cd.asof : '', hasTr: trDays.length > 0, isecNone: !s.isec, isecF: s.isec === 'fund', isecT: s.isec === 'tech', openF: setTop({ isec: 'fund' }), openT: () => { this.setState({ isec: 'tech' }); setTimeout(() => { const el = document.querySelector('.scroll'); if (el) el.scrollTop = 0; document.querySelectorAll('.mmlog').forEach((e) => { e.scrollLeft = e.scrollWidth; }); }, 80); }, backI: setTop({ isec: null }), efTech: det && EFB[det.sym] ? sg(EFB[det.sym][2]) : '', efSent: det && EFB[det.sym] ? sg(EFB[det.sym][3]) : '', efEco: det && EFB[det.sym] ? sg(EFB[det.sym][4]) : '', efSumm: det ? det.scoreText + ' · ' + det.conv + ' conviction' : '', tSumm: dB.t + ' Daily · ' + hB.t + ' 4H', tDa: dB.t + ' ' + dB.w, tDbg: dB.bg, tDfg: dB.fg, tHa: hB.t + ' ' + hB.w, tHbg: hB.bg, tHfg: hB.fg, hB4: hB.t + ' ' + hB.w, trDays, dlyCards, h4Items, d: det || {}, back: s.from ? set({ tab: 'markets', detail: null, big: null, isec: null, from: null }) : set({ detail: null, big: null, isec: null }), backLbl: s.from ? '‹ Markets' : '‹ Opportunities', hasCh: !!(det && det.ch1), showBig: !!(det && s.big), bigSrc: det ? (s.big === 'h' ? det.ch2 : det.ch1) : '', bigName: s.big === 'h' ? '4H' : 'DAILY', openD: set({ big: 'd' }), openH: set({ big: 'h' }), closeBig: set({ big: null }), checks,
-      todayStr: new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }), opps, rows, agents, tabs,
+      todayStr: (() => { const p = D.forDay.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }); })(), opps, rows, agents, tabs,
       secMM: set({ sec: 'mm', showAcctForm: false, editId: null }), secMe: set({ sec: 'me', openAcct: null }),
       togBg: me ? '#E3F4FD' : '#F0ECFB', mmBg: !me ? '#fff' : 'transparent', mmFg: !me ? INK : GREY, meBg: me ? '#fff' : 'transparent', meFg: me ? INK : GREY,
       isMM: onLog && s.sec === 'mm', isMe: onLog && me,
