@@ -919,7 +919,7 @@ const TBL = {
     // 1. Outlook: the headline read and the overnight story
     const o = [];
     if (ST) o.push(row({ hero: 'flex', t: ST.title || '', t2: ST.synthesis || '' }));
-    [['OVERNIGHT', ST && ST.overnight], ['EQUITIES', ST && ST.equities], ['METALS', ST && ST.metals], ['OIL', ST && ST.oil], ['POLITICS', ST && ST.politics]].forEach((x) => { if (x[1]) { o.push(row({ sec: 'block', t: x[0] })); sum(o, x[1]); } });
+    [['OVERNIGHT', ST && ST.overnight], ['INDICES', ST && (ST.indices || ST.equities)], ['METALS', ST && ST.metals], ['FX', ST && ST.fx], ['OIL', ST && ST.oil], ['POLITICS', ST && ST.politics]].forEach((x) => { if (x[1]) { o.push(row({ sec: 'block', t: x[0] })); sum(o, x[1]); } });
     if (!o.length) o.push(row({ sumD: 'block', t: 'The outlook appears once today\'s Phase 1 is in.' }));
     pages.push({ t: 'Outlook', sub: 'The day\'s read · ' + P1D, flow: o });
     // 2. Currencies
@@ -1329,7 +1329,7 @@ class Component extends DCLogic {
     // ---- storyline, news, sessions, setups, strength
     const STORY = D.STORY && D.STORY.synthesis ? D.STORY : null;
     const impC = (v) => v === 'BULLISH' ? { w: 'Bullish', fg: '#0B5A3B', bg: '#DDF3E8' } : v === 'BEARISH' ? { w: 'Bearish', fg: '#A12A2F', bg: '#FBE3E4' } : { w: 'Neutral', fg: '#5C5870', bg: '#ECE8F8' };
-    const storyItems = STORY ? [['OVERNIGHT', STORY.overnight], ['EQUITIES', STORY.equities], ['METALS', STORY.metals], ['OIL', STORY.oil], ['POLITICS', STORY.politics]].filter((x) => x[1]).map((x) => ({ l: x[0], t: x[1] })) : [];
+    const storyItems = STORY ? [['OVERNIGHT', STORY.overnight], ['INDICES', STORY.indices || STORY.equities], ['METALS', STORY.metals], ['FX', STORY.fx], ['OIL', STORY.oil], ['POLITICS', STORY.politics]].filter((x) => x[1]).map((x) => ({ l: x[0], t: x[1] })) : [];
     const storyHeads = (D.P1H || []).map((h) => ({ t: h[0], ...impC(h[1]) }));
     const NW = D.NEWS && D.NEWS.day === D.forDay ? D.NEWS : null;
     const newsRows = NW ? NW.events.map((e) => { const bm = (+e[0].slice(0, 2)) * 60 + (+e[0].slice(3, 5)); return { dt: hm(bm - 420 + dubOff), bt: hm(bm), ccy: e[1], ev: e[2], fp: 'Forecast ' + (e[3] || '-') + '  ·  Previous ' + (e[4] || '-') }; }) : [];
