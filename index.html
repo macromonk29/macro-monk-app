@@ -124,10 +124,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-for list="{{storyItems}}" as="i" hint-placeholder-count="4">
 <div style="border:1px solid #E5E0F5;border-radius:18px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:6px;flex:none"><div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#1B9BE0">{{i.l}}</div><div style="font-size:14px;line-height:1.45;color:#2B2740">{{i.t}}</div></div>
 </sc-for>
-<div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#8A869A;margin-top:4px">HEADLINES</div>
-<div style="border:1px solid #E5E0F5;border-radius:18px;overflow:hidden;background:#fff;flex:none">
-<sc-for list="{{storyHeads}}" as="h" hint-placeholder-count="6"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid #F0ECFB"><div style="font-size:14px;font-weight:600">{{h.t}}</div><div style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;color:{{h.fg}};background:{{h.bg}};flex:none">{{h.w}}</div></div></sc-for>
-</div>
+
 </sc-if>
 <sc-if value="{{storyNone}}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;color:#8A869A;text-align:center;padding:30px 0">The outlook appears once today's Phase 1 is in.</div></sc-if>
 </sc-if>
@@ -935,9 +932,10 @@ const TBL = {
     const f = [];
     const sv = {}; P1C.forEach((cc) => { sv[cc[0]] = cc[1] === 'BULLISH' ? 1 : cc[1] === 'BEARISH' ? -1 : 0; });
     const pairs = ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'];
-    const pl = { L: [], S: [], N: [] };
-    pairs.forEach((k) => { const d = (sv[k.slice(0, 3)] || 0) - (sv[k.slice(3)] || 0); (d > 0 ? pl.L : d < 0 ? pl.S : pl.N).push(k); });
-    [['L', 'Narrative favours the first currency', '#0B5A3B', '#DDF3E8'], ['S', 'Narrative favours the second currency', '#A12A2F', '#FBE3E4'], ['N', 'No clear edge', '#5C5870', '#ECE8F8']].forEach((g) => { if (pl[g[0]].length) f.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: pl[g[0]].join(' · ') })); });
+    const pl = {}; const noEdge = [];
+    pairs.forEach((k) => { const d = (sv[k.slice(0, 3)] || 0) - (sv[k.slice(3)] || 0); if (d === 0) noEdge.push(k); else { const cc = d > 0 ? k.slice(0, 3) : k.slice(3); (pl[cc] = pl[cc] || []).push(k); } });
+    Object.keys(pl).sort((x, y) => (sv[y] || 0) - (sv[x] || 0)).forEach((cc) => { const up = (sv[cc] || 0) > 0; f.push(row({ lean: 'flex', pl: 'Narrative favours ' + cc, fg: up ? '#0B5A3B' : '#A12A2F', bg: up ? '#DDF3E8' : '#FBE3E4', t: pl[cc].join(' · ') })); });
+    if (noEdge.length) f.push(row({ lean: 'flex', pl: 'No clear edge', fg: '#5C5870', bg: '#ECE8F8', t: noEdge.join(' · ') }));
     pages.push({ t: 'FX', sub: 'Pair leans from the currency read · ' + P1D, flow: f });
     return pages;
   })(),
