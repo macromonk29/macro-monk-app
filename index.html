@@ -906,37 +906,41 @@ const TBL = {
     { t: 'Indices and metals', sub: 'Daily bias and 4H momentum · for ' + P1D, tbl: { cols: TKCOLS, rows: ['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50', 'XAUUSD', 'XAGUSD'].map(tkRow), note: 'Aligned means the daily bias and the 4H momentum point the same way.' } },
     { t: 'FX', sub: 'Daily bias and 4H momentum · for ' + P1D, tbl: { cols: TKCOLS, rows: ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP', 'GBPNZD', 'GBPJPY'].map(tkRow), note: 'GBPNZD and GBPJPY are the extended pairs. Reads are entered by hand each morning.' } }
   ],
-  p1: [
-    { t: 'The read', sub: 'Macro narrative · ' + P1D, flow: (() => {
-      const fl = [];
-      const pill = (v) => v === 'BULLISH' ? ['Bullish', '#0B5A3B', '#DDF3E8'] : v === 'BEARISH' ? ['Bearish', '#A12A2F', '#FBE3E4'] : ['Neutral', '#5C5870', '#ECE8F8'];
-      const row = (o) => Object.assign({ sumD: 'none', hero: 'none', sec: 'none', ccy: 'none', lean: 'none', head: 'none', t: '', t2: '', c: '', pl: '', fg: '', bg: '', fg2: '', bg2: '' }, o);
-      const ST = D.STORY && D.STORY.synthesis ? D.STORY : null;
-      if (ST) fl.push(row({ hero: 'flex', t: ST.title || '', t2: ST.synthesis || '' }));
-      fl.push(row({ sec: 'block', t: 'CURRENCIES' }));
-      P1C.forEach((c) => { const q = pill(c[1]); fl.push(row({ ccy: 'flex', c: c[0], pl: q[0], fg: q[1], bg: q[2], t: c[2] || '' })); });
-      const sum = (t) => { if (t) fl.push(row({ sumD: 'block', t })); };
-      const leans = (keys) => [['LONG', 'Leaning long', '#0B5A3B', '#DDF3E8'], ['SHORT', 'Leaning short', '#A12A2F', '#FBE3E4'], ['NEUTRAL', 'No clear lean', '#5C5870', '#ECE8F8']].forEach((g) => {
-        const ks = P1L.filter((l) => keys.indexOf(l[0]) >= 0 && l[1] === g[0]).map((l) => l[0]);
-        if (ks.length) fl.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: ks.join(' · ') }));
-      });
-      fl.push(row({ sec: 'block', t: 'INDICES' }));
-      sum(ST && ST.equities);
-      leans(['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50']);
-      fl.push(row({ sec: 'block', t: 'METALS' }));
-      sum(ST && ST.metals);
-      leans(['XAUUSD', 'XAGUSD']);
-      if (ST && ST.oil) { fl.push(row({ sec: 'block', t: 'OIL' })); sum(ST.oil); }
-      fl.push(row({ sec: 'block', t: 'FX' }));
-      sum(ST && ST.overnight);
-      const sv = {}; P1C.forEach((c) => { sv[c[0]] = c[1] === 'BULLISH' ? 1 : c[1] === 'BEARISH' ? -1 : 0; });
-      const pairs = ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'];
-      const pl = { L: [], S: [], N: [] };
-      pairs.forEach((k) => { const d = (sv[k.slice(0, 3)] || 0) - (sv[k.slice(3)] || 0); (d > 0 ? pl.L : d < 0 ? pl.S : pl.N).push(k); });
-      [['L', 'Narrative favours the first currency', '#0B5A3B', '#DDF3E8'], ['S', 'Narrative favours the second currency', '#A12A2F', '#FBE3E4'], ['N', 'No clear edge', '#5C5870', '#ECE8F8']].forEach((g) => { if (pl[g[0]].length) fl.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: pl[g[0]].join(' · ') })); });
-      return fl;
-    })() }
-  ],
+  p1: (() => {
+    const pill = (v) => v === 'BULLISH' ? ['Bullish', '#0B5A3B', '#DDF3E8'] : v === 'BEARISH' ? ['Bearish', '#A12A2F', '#FBE3E4'] : ['Neutral', '#5C5870', '#ECE8F8'];
+    const row = (o) => Object.assign({ sumD: 'none', hero: 'none', sec: 'none', ccy: 'none', lean: 'none', head: 'none', t: '', t2: '', c: '', pl: '', fg: '', bg: '', fg2: '', bg2: '' }, o);
+    const ST = D.STORY && D.STORY.synthesis ? D.STORY : null;
+    const sum = (fl, t) => { if (t) fl.push(row({ sumD: 'block', t })); };
+    const leans = (fl, keys) => [['LONG', 'Leaning long', '#0B5A3B', '#DDF3E8'], ['SHORT', 'Leaning short', '#A12A2F', '#FBE3E4'], ['NEUTRAL', 'No clear lean', '#5C5870', '#ECE8F8']].forEach((g) => {
+      const ks = P1L.filter((l) => keys.indexOf(l[0]) >= 0 && l[1] === g[0]).map((l) => l[0]);
+      if (ks.length) fl.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: ks.join(' · ') }));
+    });
+    const pages = [];
+    // 1. Outlook: the headline read and the overnight story
+    const o = [];
+    if (ST) o.push(row({ hero: 'flex', t: ST.title || '', t2: ST.synthesis || '' }));
+    [['OVERNIGHT', ST && ST.overnight], ['EQUITIES', ST && ST.equities], ['METALS', ST && ST.metals], ['OIL', ST && ST.oil], ['POLITICS', ST && ST.politics]].forEach((x) => { if (x[1]) { o.push(row({ sec: 'block', t: x[0] })); sum(o, x[1]); } });
+    if (!o.length) o.push(row({ sumD: 'block', t: 'The outlook appears once today\'s Phase 1 is in.' }));
+    pages.push({ t: 'Outlook', sub: 'The day\'s read · ' + P1D, flow: o });
+    // 2. Currencies
+    const c = [];
+    P1C.forEach((cc) => { const q = pill(cc[1]); c.push(row({ ccy: 'flex', c: cc[0], pl: q[0], fg: q[1], bg: q[2], t: cc[2] || '' })); });
+    pages.push({ t: 'Currencies', sub: 'Narrative per currency · ' + P1D, flow: c });
+    // 3. Indices and metals
+    const m = [];
+    m.push(row({ sec: 'block', t: 'INDICES' })); leans(m, ['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50']);
+    m.push(row({ sec: 'block', t: 'METALS' })); leans(m, ['XAUUSD', 'XAGUSD']);
+    pages.push({ t: 'Indices and metals', sub: 'Where the narrative leans · ' + P1D, flow: m });
+    // 4. FX
+    const f = [];
+    const sv = {}; P1C.forEach((cc) => { sv[cc[0]] = cc[1] === 'BULLISH' ? 1 : cc[1] === 'BEARISH' ? -1 : 0; });
+    const pairs = ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'];
+    const pl = { L: [], S: [], N: [] };
+    pairs.forEach((k) => { const d = (sv[k.slice(0, 3)] || 0) - (sv[k.slice(3)] || 0); (d > 0 ? pl.L : d < 0 ? pl.S : pl.N).push(k); });
+    [['L', 'Narrative favours the first currency', '#0B5A3B', '#DDF3E8'], ['S', 'Narrative favours the second currency', '#A12A2F', '#FBE3E4'], ['N', 'No clear edge', '#5C5870', '#ECE8F8']].forEach((g) => { if (pl[g[0]].length) f.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: pl[g[0]].join(' · ') })); });
+    pages.push({ t: 'FX', sub: 'Pair leans from the currency read · ' + P1D, flow: f });
+    return pages;
+  })(),
   p4: (() => {
     const gh = (t) => [{ v: t, w: 800, c: '#1B9BE0', bg: '#EAF7FE' }];
     const grp = (t, ks) => [gh(t)].concat(ks.map((k) => P4.find((r) => r[0] === k)).filter(Boolean).map(p4Row));
