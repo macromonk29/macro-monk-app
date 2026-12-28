@@ -1310,7 +1310,7 @@ class Component extends DCLogic {
     ENT.forEach((g, gi) => {
       const here = dayTk.filter((t) => grpOf(t) === gi);
       if (!here.length) return;
-      const nm = gi === 0 ? (here.every((t) => t === 'XAUUSD' || t === 'XAGUSD') ? 'Gold + silver' : here.some((t) => t === 'XAUUSD' || t === 'XAGUSD') ? 'FX + metals' : 'FX') : gi === 1 ? here.join(' + ') : g.name;
+      const nm = gi === 0 ? (here.every((t) => t === 'XAUUSD' || t === 'XAGUSD') ? 'Gold + silver' : here.some((t) => t === 'XAUUSD' || t === 'XAGUSD') ? 'FX + metals' : 'FX') : gi === 1 ? 'US indices' : g.name;
       g.c.forEach((c) => closes.push({ nm, ts: dayStart + (c[1] - dubOff) * 60000, im: c[1] }));
     });
     closes.sort((x, y) => x.ts - y.ts);
