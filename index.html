@@ -369,22 +369,70 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
 <sc-if value="{{logHome}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
-<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">Trade log</div>
-<div style="display:flex;flex-direction:column;gap:14px">
-<sc-for list="{{logTiles}}" as="h" hint-placeholder-count="2">
-<button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:calc((100vh - 330px) / 2);border-radius:26px;padding:20px 22px;background:{{h.bg}};color:#fff;position:relative;overflow:hidden">
-<div style="display:flex;align-items:center;justify-content:space-between"><div style="width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div><div style="font-size:24px;font-weight:300;opacity:0.85">›</div></div>
-<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:26px;font-weight:800;letter-spacing:-0.02em;line-height:1.1">{{h.name}}</div><div style="font-size:13px;opacity:0.85">{{h.what}}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end"><div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1">{{h.stat}}</div><div style="font-size:11px;font-weight:700;opacity:0.85;margin-top:4px">{{h.stat2}}</div></div></div>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">HQ</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{logTiles}}" as="h" hint-placeholder-count="5">
+<button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;border-radius:22px;padding:16px 18px;background:{{h.bg}};color:#fff;position:relative;overflow:hidden;flex:none">
+<div style="width:48px;height:48px;border-radius:15px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1"><div style="font-size:21px;font-weight:800;letter-spacing:-0.02em;line-height:1.1">{{h.name}}</div><div style="font-size:12.5px;opacity:0.85">{{h.what}}</div></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;flex:none"><div style="font-size:22px;font-weight:800;letter-spacing:-0.02em;line-height:1">{{h.stat}}</div><div style="font-size:10.5px;font-weight:700;opacity:0.85;margin-top:4px">{{h.stat2}}</div></div>
 </button>
 </sc-for>
 </div>
 </sc-if>
 <sc-if value="{{logSub}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Trade log</button>
+<button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ HQ</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">{{logSubTitle}}</div>
 </sc-if>
+<sc-if value="{{isDL}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ HQ</button>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Daily log</div>
+<div style="font-size:12.5px;color:#5C5870;margin-top:-6px;line-height:1.4">Live trade updates and Jack's notes through the day. Only Jack posts here.</div>
+<div style="display:flex;gap:8px;overflow-x:auto;flex:none;padding-bottom:2px">
+<sc-for list="{{dlChips}}" as="c" hint-placeholder-count="4"><button onClick="{{c.pick}}" style="all:unset;cursor:pointer;flex:none;padding:8px 14px;border-radius:14px;font-size:13px;font-weight:700;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for>
+</div>
+<sc-if value="{{dlCanPost}}" hint-placeholder-val="{{ true }}">
+<div style="background:#F5FBFE;border:1px solid #D2EBFA;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;flex:none">
+<textarea rows="3" placeholder="What is happening? Entry, update, note..." value="{{dlText}}" onInput="{{setDlText}}" style="font-family:inherit;font-size:16px;color:#14121F;border:1px solid #BFE3F8;border-radius:14px;padding:12px;background:#fff;box-sizing:border-box;width:100%;resize:none;outline:none"></textarea>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<div style="display:flex;gap:6px"><sc-for list="{{dlTypes}}" as="c" hint-placeholder-count="3"><button onClick="{{c.pick}}" style="all:unset;cursor:pointer;padding:7px 12px;border-radius:12px;font-size:12px;font-weight:800;background:{{c.bg}};color:{{c.fg}}">{{c.label}}</button></sc-for></div>
+<button onClick="{{dlPost}}" style="all:unset;cursor:pointer;padding:9px 18px;border-radius:14px;font-size:14px;font-weight:800;background:{{dlPostBg}};color:#fff">Post</button>
+</div>
+</div>
+</sc-if>
+<sc-for list="{{dlItems}}" as="p" hint-placeholder-count="5">
+<sc-if value="{{p.isDay}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#1B9BE0;margin-top:6px;flex:none">{{p.lbl}}</div></sc-if>
+<sc-if value="{{p.isPost}}" hint-placeholder-val="{{ true }}">
+<div style="background:#fff;border:1px solid #E3EAF3;border-left:4px solid {{p.tagFg}};border-radius:18px;padding:13px 16px;display:flex;flex-direction:column;gap:7px;flex:none">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;align-items:center;gap:8px"><div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;padding:3px 9px;border-radius:9px;background:{{p.tagBg}};color:{{p.tagFg}}">{{p.tag}}</div><div style="font-size:12px;color:#8A869A">{{p.time}}</div></div>
+<sc-if value="{{p.canDel}}" hint-placeholder-val="{{ false }}"><button onClick="{{p.del}}" aria-label="Delete post" style="all:unset;cursor:pointer;font-size:18px;color:#B8B4C6;padding:0 4px">×</button></sc-if></div>
+<sc-if value="{{p.hasTitle}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px"><div style="font-size:18px;font-weight:800">{{p.title}}</div><div style="font-size:22px;font-weight:800;letter-spacing:-0.02em;color:{{p.resColor}}">{{p.res}}</div></div></sc-if>
+<div style="font-size:14px;line-height:1.45;color:#2A2740;white-space:pre-wrap">{{p.text}}</div>
+</div>
+</sc-if>
+</sc-for>
+<sc-if value="{{dlEmpty}}" hint-placeholder-val="{{ false }}"><div style="border:1px dashed #C9E5F7;border-radius:20px;padding:26px 18px;text-align:center;font-size:14px;color:#5C5870">Nothing here yet</div></sc-if>
+</sc-if>
+<sc-if value="{{isCom}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{comList}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ HQ</button>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Community</div>
+<div style="font-size:12.5px;color:#5C5870;margin-top:-6px;line-height:1.4">Chats for Macro Monk members. Pick a channel.</div>
+<sc-for list="{{comChannels}}" as="c" hint-placeholder-count="3">
+<button onClick="{{c.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F5FBFE;border:1px solid #D2EBFA;border-radius:20px;padding:16px 18px;flex:none">
+<div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:18px;font-weight:800"># {{c.name}}</div><div style="font-size:12.5px;color:#5C5870">{{c.what}}</div></div><div style="font-size:24px;font-weight:300;color:#8A869A">›</div>
+</button>
+</sc-for>
+</sc-if>
+<sc-if value="{{comChan}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{comBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Community</button>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px"># {{comName}}</div>
+<div style="border:1px dashed #C9E5F7;border-radius:20px;padding:26px 18px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center"><div style="font-size:17px;font-weight:800">No messages yet</div><div style="font-size:14px;line-height:1.4;color:#5C5870">Chat opens once the live community service is connected.</div></div>
+<div style="display:flex;gap:8px;align-items:center;border:1px solid #E3EAF3;border-radius:16px;padding:12px 14px;background:#F5F7FA;color:#8A869A;font-size:15px;flex:none"><div style="flex:1">Message #{{comName}}</div><div style="font-size:13px;font-weight:800">Soon</div></div>
+</sc-if>
+</sc-if>
 <sc-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ Trade log</button>
+<button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">‹ HQ</button>
 <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:-6px"><div style="font-size:30px;font-weight:800;letter-spacing:-0.02em">Calendar</div><div style="font-size:24px;font-weight:800;color:{{calNetColor}}">{{calNet}}</div></div>
 <div style="display:flex;gap:8px;overflow-x:auto;flex:none;padding-bottom:2px">
 <sc-for list="{{calMonths}}" as="m" hint-placeholder-count="4"><button onClick="{{m.pick}}" style="all:unset;cursor:pointer;flex:none;padding:8px 14px;border-radius:14px;font-size:13px;font-weight:700;background:{{m.bg}};color:{{m.fg}}">{{m.label}}</button></sc-for>
@@ -1081,7 +1129,7 @@ class Component extends DCLogic {
     }
     let saved = null;
     try { saved = JSON.parse(window.localStorage.getItem('mm_app_v1') || 'null'); } catch (e) { saved = null; }
-    this.state = { signedIn: true, uName: 'Jack', tab: 'home', agent: null, slide: 0, detail: null, big: null, hv: null, calM: null, calSel: null, sec: null, accounts: [], sel: null, openAcct: null, editId: null, delArm: false, trades: [], showAcctForm: false, aMode: 'new', aCur: '', aName: '', aType: 'Challenge', aPhase: 1, aSize: 50000, aRisk: 1, showForm: false, fSym: 'NZDUSD', fDir: 'Short', fOut: 'Win', fR: '1' };
+    this.state = { logPosts: (saved && Array.isArray(saved.logPosts)) ? saved.logPosts : [], dlf: 'all', dlType: 'note', dlText: '', comCh: null, signedIn: true, uName: 'Jack', tab: 'home', agent: null, slide: 0, detail: null, big: null, hv: null, calM: null, calSel: null, sec: null, accounts: [], sel: null, openAcct: null, editId: null, delArm: false, trades: [], showAcctForm: false, aMode: 'new', aCur: '', aName: '', aType: 'Challenge', aPhase: 1, aSize: 50000, aRisk: 1, showForm: false, fSym: 'NZDUSD', fDir: 'Short', fOut: 'Win', fR: '1' };
     setInterval(() => { if (this.state.hv === 'ent' || this.state.hv === 'ses' || (this.state.tab === 'home' && !this.state.hv)) this.setState({ tick: Date.now() }); }, 1000);
     if (saved && Array.isArray(saved.accounts)) { this.state.accounts = saved.accounts; this.state.trades = Array.isArray(saved.trades) ? saved.trades : []; this.state.sel = saved.sel || null; }
     if (!(saved && Array.isArray(saved.accounts))) {
@@ -1095,7 +1143,7 @@ class Component extends DCLogic {
     const baseSet = this.setState.bind(this);
     this.setState = (o) => {
       baseSet(o);
-      setTimeout(() => { try { const st = this.state; window.localStorage.setItem('mm_app_v1', JSON.stringify({ accounts: st.accounts, trades: st.trades, sel: st.sel })); } catch (e) {} }, 0);
+      setTimeout(() => { try { const st = this.state; window.localStorage.setItem('mm_app_v1', JSON.stringify({ accounts: st.accounts, trades: st.trades, sel: st.sel, logPosts: st.logPosts })); } catch (e) {} }, 0);
     };
   }
   renderVals() {
@@ -1152,7 +1200,7 @@ class Component extends DCLogic {
       { id: 'markets', label: 'Markets', d: 'M3 3v18h18M7 15l4-4 3 3 5-6' },
       { id: 'opps', label: 'Opps', d: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
       { id: 'agents', label: 'Agents', d: 'M3 12h4l3-8 4 16 3-8h4' },
-      { id: 'log', label: 'Trade log', d: 'M7 4v16M17 4v16M5 8h4v8H5zM15 6h4v10h-4z' },
+      { id: 'log', label: 'HQ', d: 'M7 4v16M17 4v16M5 8h4v8H5zM15 6h4v10h-4z' },
     ].map((t) => ({ ...t, color: (s.from ? 'markets' : s.tab) === t.id ? (t.id === 'agents' || t.id === 'log' ? P : '#1B9BE0') : GREY, pick: go(t.id) }));
     const agents = AG.map((a) => ({ ...a, open: set({ agent: a.id, slide: 0 }) }));
     const cur = AG.find((a) => a.id === s.agent);
@@ -1352,9 +1400,30 @@ class Component extends DCLogic {
       { name: 'Session clock', what: sesOpen.length ? sesNow + ' open' : sesNow, icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18', bg: G('#5B6BD6', '#1F2A6B'), open: set({ hv: 'ses' }) },
       { name: 'Entry times', what: 'Candle closes', icon: 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z', bg: G('#C9892B', '#5A3A0E'), open: set({ hv: 'ent', calSel: null }) }
     ];
+    const _p2 = (n) => String(n).padStart(2, '0');
+    const dkey = (d) => d.getFullYear() + '-' + _p2(d.getMonth() + 1) + '-' + _p2(d.getDate());
+    const todayK = dkey(new Date());
+    const DLT = { trade: ['TRADE UPDATE', '#E3F4FD', '#0E6FB0'], note: ['NOTE', '#ECE8F8', '#5B3FB0'], review: ['REVIEW', '#FFF1D6', '#B26A00'] };
+    const dlAll = [];
+    TR.slice(-12).forEach((t, i) => { const rt = t.r > 0 ? '+' + t.r + 'R' : t.r < 0 ? '-' + Math.abs(t.r) + 'R' : 'BE'; dlAll.push({ k: t.d, ts: Date.parse(t.d + 'T12:00:00') + i, type: 'trade', title: t.i + ' ' + DIRN[t.dir], res: rt, resColor: t.r > 0 ? '#2E9E6B' : t.r < 0 ? '#D4575D' : '#8A869A', text: 'EdgeFinder ' + sg(t.ef) + ' · ' + CVN[t.cv] + ' conviction', time: '', mine: false }); });
+    (s.logPosts || []).forEach((q) => { const d = new Date(q.ts); dlAll.push({ k: dkey(d), ts: q.ts, type: q.type, title: '', res: '', resColor: '', text: q.text, time: _p2(d.getHours()) + ':' + _p2(d.getMinutes()), mine: true, id: q.id }); });
+    const dlShown = dlAll.filter((x) => (s.dlf || 'all') === 'all' || x.type === s.dlf).sort((a, b) => b.ts - a.ts);
+    const dlItems = [];
+    let dlLast = '';
+    dlShown.forEach((x) => { if (x.k !== dlLast) { dlLast = x.k; dlItems.push({ isDay: true, isPost: false, lbl: x.k === todayK ? 'TODAY' : fdate(x.k).toUpperCase() }); } const tg = DLT[x.type] || DLT.note; dlItems.push({ isDay: false, isPost: true, tag: tg[0], tagBg: tg[1], tagFg: tg[2], time: x.time, title: x.title, hasTitle: !!x.title, res: x.res, resColor: x.resColor, text: x.text, canDel: x.mine, del: () => this.setState({ logPosts: (this.state.logPosts || []).filter((q) => q.id !== x.id) }) }); });
+    const dlChips = [['all', 'All'], ['trade', 'Trades'], ['note', 'Notes'], ['review', 'Reviews']].map((v) => ({ label: v[1], bg: (s.dlf || 'all') === v[0] ? '#1B9BE0' : '#E8F4FC', fg: (s.dlf || 'all') === v[0] ? '#fff' : '#0E4A7A', pick: set({ dlf: v[0] }) }));
+    const dlTypes = [['note', 'Note'], ['trade', 'Trade update'], ['review', 'Review']].map((v) => ({ label: v[1], bg: (s.dlType || 'note') === v[0] ? '#0E4A7A' : '#E8F4FC', fg: (s.dlType || 'note') === v[0] ? '#fff' : '#0E4A7A', pick: set({ dlType: v[0] }) }));
+    const dlTxt = (s.dlText || '').trim();
+    const dlPost = () => { const st = this.state; const tx = (st.dlText || '').trim(); if (!tx) return; const now = Date.now(); this.setState({ logPosts: [...(st.logPosts || []), { id: now, ts: now, type: st.dlType || 'note', text: tx }], dlText: '' }); };
+    const comChannels = [['General', 'Open chat for the community'], ['Questions', 'Ask about the process, setups and the app'], ['Wins', 'Share your results']].map((c) => ({ name: c[0], what: c[1], pick: set({ comCh: c[0] }) }));
+    const lastMon = calAll[calAll.length - 1] || '';
+    const lastMonNet = Math.round(TR.filter((t) => t.d.slice(0, 7) === lastMon).reduce((a, t) => a + t.r, 0) * 10) / 10;
     const logTiles = [
-      { name: 'Macro Monk', what: 'The desk\'s trades', stat: sgn(Math.round(mmNetV * 10) / 10) + (Math.round(mmNetV * 10) / 10) + 'R', stat2: TR.length + ' trades · ' + Math.round(100 * mmW / (mmW + mmL)) + '% win rate', icon: 'M4 18l5-6 4 3 7-9M15 6h5v5', bg: G('#6B3FD4', '#241450'), open: set({ sec: 'mm', showAcctForm: false, editId: null }) },
-      { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: G('#1B9BE0', '#0E4A7A'), open: set({ sec: 'me', openAcct: null }) }
+      { name: 'Daily log', what: 'Live trade updates and notes', stat: String(dlAll.length), stat2: 'entries', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: G('#2BB8F0', '#1565B8'), open: set({ sec: 'dl', dlf: 'all' }) },
+      { name: 'Macro Monk', what: 'The desk\'s trades', stat: sgn(Math.round(mmNetV * 10) / 10) + (Math.round(mmNetV * 10) / 10) + 'R', stat2: TR.length + ' trades', icon: 'M4 18l5-6 4 3 7-9M15 6h5v5', bg: G('#6B3FD4', '#241450'), open: set({ sec: 'mm', showAcctForm: false, editId: null }) },
+      { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: G('#1B9BE0', '#0E4A7A'), open: set({ sec: 'me', openAcct: null }) },
+      { name: 'Community', what: 'Chats with members', stat: String(comChannels.length), stat2: 'channels', icon: 'M4 5h16v11H9l-5 4zM8 9h8M8 12h5', bg: G('#F08A24', '#A24A0C'), open: set({ sec: 'com', comCh: null }) },
+      { name: 'Calendar', what: 'Results by day', stat: (lastMonNet > 0 ? '+' : lastMonNet < 0 ? '-' : '') + Math.abs(lastMonNet) + 'R', stat2: lastMon ? MON[+lastMon.slice(5, 7) - 1] : '', icon: 'M4 6h16v14H4zM4 10h16M9 3v5M15 3v5', bg: G('#5C6B8A', '#2A3350'), open: set({ sec: 'cal' }) }
     ];
     const onLog = s.tab === 'log';
     const me = s.sec === 'me';
@@ -1379,6 +1448,7 @@ class Component extends DCLogic {
       wStory: set({ hv: 'story' }), wStoryText: STORY ? STORY.synthesis : 'The outlook appears once today\'s Phase 1 is in.',
       wStrength: set({ tab: 'agents', agent: 'p3', slide: 0, hv: null, zoom: false }), wSetups: go('opps'), wSetupN: String(nSet),
       wCur: CUR.slice().sort((x, y) => x[3] - y[3]).map((c) => { const v = c[1]; return { ccy: c[0], sc: Math.round(v) + '%', bg: v >= 50 ? '#DDF3E8' : v >= 25 ? '#FDF0D5' : '#FBE3E4', fg: v >= 50 ? '#0B5A3B' : v >= 25 ? '#8A5A0B' : '#A12A2F' }; }),
+      dlItems, dlChips, dlTypes, dlPost, dlText: s.dlText || '', setDlText: (e) => this.setState({ dlText: e.target.value }), dlCanPost: s.uName === 'Jack', dlPostBg: dlTxt ? '#1B9BE0' : '#B8CFE0', dlEmpty: dlItems.length === 0, isDL: onLog && s.sec === 'dl', isCom: onLog && s.sec === 'com', comChannels, comList: !s.comCh, comChan: !!s.comCh, comName: s.comCh || '', comBack: set({ comCh: null }),
       logTiles, logHome: onLog && !s.sec, logSub: onLog && (s.sec === 'me' || s.sec === 'mm'), logSubTitle: s.sec === 'mm' ? 'Macro Monk' : 'My accounts', logBack: set({ sec: null, openAcct: null, showAcctForm: false, editId: null, calSel: null, mmv: null }), mmListV: s.mmv !== 'cal', mmCalV: s.mmv === 'cal', mmT1: set({ mmv: null, calSel: null }), mmT2: set({ mmv: 'cal' }), mmT1bg: s.mmv !== 'cal' ? '#fff' : 'transparent', mmT1fg: s.mmv !== 'cal' ? '#0E4A7A' : '#5C7A92', mmT2bg: s.mmv === 'cal' ? '#fff' : 'transparent', mmT2fg: s.mmv === 'cal' ? '#0E4A7A' : '#5C7A92', entRows, entCount, entWhat, entWhen, entClock, entHas: closes.length > 0, entNone: closes.length === 0, entDayTitle: 'Closes today', homeTiles, calBack: set({ hv: null, calSel: null }),
       calMonths: calAll.map((m) => ({ label: calLbl(m), bg: m === calM ? '#1B9BE0' : '#E3F4FD', fg: m === calM ? '#fff' : INK, pick: set({ calM: m, calSel: null }) })),
       calCells, calNet: rTxt(calMonthNet), calNetColor: calMonthNet > 0 ? '#16A05A' : calMonthNet < 0 ? RED : GREY,
@@ -1395,12 +1465,12 @@ class Component extends DCLogic {
       steps: [
         { n: '1', t: 'Add your account', d: 'Enter your account size and risk per trade. The app turns that into a dollar amount for every trade.' },
         { n: '2', t: 'Check the Opportunities each day', d: 'The agents run overnight. Each morning the day\'s pairs are ready, with conviction and the EdgeFinder score.' },
-        { n: '3', t: 'Log your trades', d: 'Add each trade to your account in the Trade log. Your results save automatically.' }
+        { n: '3', t: 'Log your trades', d: 'Add each trade to your account in HQ. Your results save automatically.' }
       ],
       inside: [
         { t: 'Opportunities', d: 'Today\'s pairs, each with direction, conviction, EdgeFinder score and the macro read.', pick: go('opps') },
         { t: 'Agents', d: 'The phases that build the day, and the slides each one produces.', pick: go('agents') },
-        { t: 'Trade log', d: 'The Macro Monk desk\'s trades, plus your own accounts and results.', pick: go('log') }
+        { t: 'HQ', d: 'The daily log, the desk\'s trades, your own accounts and the community.', pick: go('log') }
       ],
       hasAgent: s.tab === 'agents' && !!cur, closeAgent: set({ agent: null, zoom: false }), zoomOn: !!s.zoom && !!(cs && cs.img), zoomImg: cs && cs.img ? cs.img : '',  openZoom: () => { if (Date.now() - (window.__mmSwiped || 0) > 400) { window.__mmZ = { s: 1, tx: 0, ty: 0 }; this.setState({ zoom: true }); } }, closeZoom: () => { window.__mmZ = { s: 1, tx: 0, ty: 0 }; this.setState({ zoom: false }); },
       noSlides: !!cur && nSl === 0, hasSlides: nSl > 0,
