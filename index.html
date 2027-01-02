@@ -845,7 +845,7 @@ const G = (a, b) => 'linear-gradient(160deg,' + a + ',' + b + ')';
 const rows = (arr) => arr.map((a) => ({ l: a[0], r: a[1], c: a[2] || INK, s: a[3] || '' }));
 const GR = GREEN, RD = RED;
 const AG = [
-  { id: 'p1', name: 'Phase 1', what: 'Macro narrative', bg: G('#2E7D5B', '#0E3B2A'), blurb: 'Reads the economic story: what the world is pricing and which way the narrative leans.', slides: [] },
+  { id: 'p1', name: 'Phase 1', what: 'News headlines', bg: G('#2E7D5B', '#0E3B2A'), blurb: 'Reads the overnight news headlines and the political backdrop, and marks each one bullish, bearish or neutral.', slides: [] },
   { id: 'p2', name: 'Phase 2', what: 'Flow', bg: G('#3B6FD4', '#14245A'), blurb: 'Tracks energy across 24 assets and shows where money is moving in and out.', slides: [
     { t: 'Bullish flow', sub: 'Friday 4 Dec close · 5 instruments', rows: rows([['UK100', '+0.11%', GR, '7 day net +3.87%'], ['EUSTX50', '-0.72%', RD, '7 day net +2.91%'], ['XAUUSD', '+1.64%', GR, 'Very Bullish · 7 day net +5.60%'], ['XAGUSD', '+0.94%', GR, 'Very Bullish · 7 day net +11.66%'], ['USDCHF', '+0.04%', GR, 'Very Bullish · 7 day net +2.61%']]) },
     { t: 'Bearish flow', sub: 'Friday 4 Dec close · 7 instruments', rows: rows([['NIKKEI', '-2.84%', RD, '1%+ single session drop'], ['NAS100', '-2.65%', RD, '1%+ single session drop'], ['SP500', '-1.51%', RD, '1%+ single session drop'], ['US30', '-0.80%', RD], ['AUDUSD', '-0.63%', RD], ['NZDUSD', '-0.27%', RD], ['HSI50', '-0.24%', RD]]) },
@@ -981,30 +981,13 @@ const TBL = {
       if (ks.length) fl.push(row({ lean: 'flex', pl: g[1], fg: g[2], bg: g[3], t: ks.join(' · ') }));
     });
     const pages = [];
-    // 1. Outlook: the headline read and the overnight story
+    // Phase 1 page: news headlines only (no macro read, no leans)
     const o = [];
-    if (ST) o.push(row({ hero: 'flex', t: ST.title || '', t2: ST.synthesis || '' }));
-    [['GLOBAL BACKDROP', ST && [ST.overnight, ST.politics].filter(Boolean).join(' ')], ['INDICES', ST && (ST.indices || ST.equities)], ['METALS', ST && ST.metals], ['FX', ST && ST.fx]].forEach((x) => { if (x[1]) { o.push(row({ sec: 'block', t: x[0] })); sum(o, x[1]); } });
-    if (!o.length) o.push(row({ sumD: 'block', t: 'The outlook appears once today\'s Phase 1 is in.' }));
-    pages.push({ t: 'Outlook', sub: 'The day\'s read · ' + P1D, flow: o });
-    // 2. Currencies
-    const c = [];
-    P1C.forEach((cc) => { const q = pill(cc[1]); c.push(row({ ccy: 'flex', c: cc[0], pl: q[0], fg: q[1], bg: q[2], t: cc[2] || '' })); });
-    pages.push({ t: 'Currencies', sub: 'Narrative per currency · ' + P1D, flow: c });
-    // 3. Indices and metals
-    const m = [];
-    m.push(row({ sec: 'block', t: 'INDICES' })); leans(m, ['US30', 'SP500', 'NAS100', 'UK100', 'GER30', 'EUSTX50', 'NIKKEI', 'HSI50']);
-    m.push(row({ sec: 'block', t: 'METALS' })); leans(m, ['XAUUSD', 'XAGUSD']);
-    pages.push({ t: 'Indices and metals', sub: 'Where the narrative leans · ' + P1D, flow: m });
-    // 4. FX
-    const f = [];
-    const sv = {}; P1C.forEach((cc) => { sv[cc[0]] = cc[1] === 'BULLISH' ? 1 : cc[1] === 'BEARISH' ? -1 : 0; });
-    const pairs = ['EURUSD', 'GBPUSD', 'AUDUSD', 'NZDUSD', 'USDJPY', 'USDCAD', 'USDCHF', 'EURGBP'];
-    const pl = {}; const noEdge = [];
-    pairs.forEach((k) => { const d = (sv[k.slice(0, 3)] || 0) - (sv[k.slice(3)] || 0); if (d === 0) noEdge.push(k); else { const cc = d > 0 ? k.slice(0, 3) : k.slice(3); (pl[cc] = pl[cc] || []).push(k); } });
-    Object.keys(pl).sort((x, y) => (sv[y] || 0) - (sv[x] || 0)).forEach((cc) => { const up = (sv[cc] || 0) > 0; f.push(row({ lean: 'flex', pl: 'Narrative favours ' + cc, fg: up ? '#0B5A3B' : '#A12A2F', bg: up ? '#DDF3E8' : '#FBE3E4', t: pl[cc].join(' · ') })); });
-    if (noEdge.length) f.push(row({ lean: 'flex', pl: 'No clear edge', fg: '#5C5870', bg: '#ECE8F8', t: noEdge.join(' · ') }));
-    pages.push({ t: 'FX', sub: 'Pair leans from the currency read · ' + P1D, flow: f });
+    (D.P1H || []).forEach((h) => { const q = pill(h[1]); o.push(row({ head: 'flex', t: h[0], pl: q[0], fg: q[1], bg: q[2] })); });
+    if (ST && ST.overnight) { o.push(row({ sec: 'block', t: 'OVERNIGHT' })); sum(o, ST.overnight); }
+    if (ST && ST.politics) { o.push(row({ sec: 'block', t: 'POLITICS' })); sum(o, ST.politics); }
+    if (!o.length) o.push(row({ sumD: 'block', t: 'The headlines appear once today\'s Phase 1 is in.' }));
+    pages.push({ t: 'Headlines', sub: 'What the news agent found · ' + P1D, flow: o });
     return pages;
   })(),
   p4: (() => {
@@ -1391,7 +1374,7 @@ class Component extends DCLogic {
     // ---- storyline, news, sessions, setups, strength
     const STORY = D.STORY && D.STORY.synthesis ? D.STORY : null;
     const impC = (v) => v === 'BULLISH' ? { w: 'Bullish', fg: '#0B5A3B', bg: '#DDF3E8' } : v === 'BEARISH' ? { w: 'Bearish', fg: '#A12A2F', bg: '#FBE3E4' } : { w: 'Neutral', fg: '#5C5870', bg: '#ECE8F8' };
-    const storyItems = STORY ? [['GLOBAL BACKDROP', [STORY.overnight, STORY.politics].filter(Boolean).join(' ')], ['INDICES', STORY.indices || STORY.equities], ['METALS', STORY.metals], ['FX', STORY.fx]].filter((x) => x[1]).map((x) => ({ l: x[0], t: x[1] })) : [];
+    const storyItems = STORY ? [['HEADLINES', [STORY.overnight, STORY.politics].filter(Boolean).join(' ')], ['INDICES', STORY.indices || STORY.equities], ['METALS', STORY.metals], ['FX', STORY.fx]].filter((x) => x[1]).map((x) => ({ l: x[0], t: x[1] })) : [];
     const storyHeads = (D.P1H || []).map((h) => ({ t: h[0], ...impC(h[1]) }));
     const NW = D.NEWS && D.NEWS.day === D.forDay ? D.NEWS : null;
     const newsRows = NW ? NW.events.map((e) => { const bm = (+e[0].slice(0, 2)) * 60 + (+e[0].slice(3, 5)); return { dt: hm(bm - 420 + dubOff), bt: hm(bm), ccy: e[1], ev: e[2], fp: 'Forecast ' + (e[3] || '-') + '  ·  Previous ' + (e[4] || '-') }; }) : [];
