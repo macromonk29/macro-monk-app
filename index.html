@@ -394,17 +394,15 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{dlList}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">&lsaquo; HQ</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Macro Monk</div>
-<div style="font-size:12.5px;color:#5C5870;margin-top:-6px;line-height:1.4">Trade opportunities and the notes behind them, from Macro Monk.</div>
 <sc-for list="{{dlChans}}" as="c" hint-placeholder-count="2">
 <button onClick="{{c.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F5FBFE;border:1px solid #D2EBFA;border-radius:20px;padding:16px 18px;flex:none">
-<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="font-size:18px;font-weight:800"># {{c.name}}</div><div style="font-size:12.5px;color:#5C5870">{{c.what}}</div></div><div style="display:flex;align-items:center;gap:10px;flex:none"><div style="font-size:10.5px;font-weight:800;letter-spacing:0.06em;padding:3px 9px;border-radius:9px;background:{{c.tagBg}};color:{{c.tagFg}}">{{c.tag}}</div><div style="font-size:24px;font-weight:300;color:#8A869A">&rsaquo;</div></div>
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="font-size:18px;font-weight:800"># {{c.name}}</div></div><div style="display:flex;align-items:center;gap:10px;flex:none"><div style="font-size:24px;font-weight:300;color:#8A869A">&rsaquo;</div></div>
 </button>
 </sc-for>
 </sc-if>
 <sc-if value="{{dlFeed}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{dlBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">&lsaquo; Macro Monk</button>
+<button onClick="{{dlBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">&lsaquo; Back</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px"># {{dlName}}</div>
-<div style="font-size:12.5px;color:#5C5870;margin-top:-6px;line-height:1.4">{{dlWhat}} Only Macro Monk posts here.</div>
 <sc-if value="{{dlCanPost}}" hint-placeholder-val="{{ true }}">
 <div style="background:#F5FBFE;border:1px solid #D2EBFA;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;flex:none">
 <textarea rows="3" placeholder="Message to members..." value="{{dlText}}" onInput="{{setDlText}}" style="font-family:inherit;font-size:16px;color:#14121F;border:1px solid #BFE3F8;border-radius:14px;padding:12px;background:#fff;box-sizing:border-box;width:100%;resize:none;outline:none"></textarea>
@@ -415,9 +413,8 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{p.isDay}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:#1B9BE0;margin-top:6px;flex:none">{{p.lbl}}</div></sc-if>
 <sc-if value="{{p.isPost}}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;gap:12px;align-items:flex-start;flex:none;padding:6px 2px">
-<img src="icon-192.png?v=moon" alt="Macro Monk" style="width:42px;height:42px;border-radius:50%;flex:none;object-fit:cover;background:#fff;border:1px solid #D2EBFA">
 <div style="display:flex;flex-direction:column;gap:5px;min-width:0;flex:1">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:15px;font-weight:800;color:#0E4A7A">Macro Monk</div><div style="font-size:11.5px;color:#8A869A">{{p.time}}</div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="display:flex;align-items:baseline;gap:8px"><div style="font-size:12px;font-weight:700;color:#8A869A">{{p.time}}</div></div>
 <sc-if value="{{p.canDel}}" hint-placeholder-val="{{ false }}"><button onClick="{{p.del}}" aria-label="Delete post" style="all:unset;cursor:pointer;font-size:18px;color:#B8B4C6;padding:0 4px">&times;</button></sc-if></div>
 <div style="font-size:15px;line-height:1.45;color:#2A2740;white-space:pre-wrap;background:#F5FBFE;border:1px solid #D2EBFA;border-radius:4px 18px 18px 18px;padding:10px 14px">{{p.text}}</div>
 </div>
@@ -1418,7 +1415,7 @@ class Component extends DCLogic {
     const _p2 = (n) => String(n).padStart(2, '0');
     const dkey = (d) => d.getFullYear() + '-' + _p2(d.getMonth() + 1) + '-' + _p2(d.getDate());
     const todayK = dkey(new Date());
-    const DLT = { trade: ['TRADE OPPORTUNITY', '#E3F4FD', '#0E6FB0'], note: ['NOTE', '#ECE8F8', '#5B3FB0'], review: ['REVIEW', '#FFF1D6', '#B26A00'] };
+    const DLT = { trade: ['TRADE OPPORTUNITY', '#E3F4FD', '#0E6FB0'], note: ['NOTE', '#ECE8F8', '#5B3FB0'], breakdown: ['TRADE BREAKDOWN', '#FFF1D6', '#B26A00'], review: ['REVIEW', '#FFF1D6', '#B26A00'] };
     const dlAll = [];
     (s.logPosts || []).forEach((q) => { const d = new Date(q.ts); dlAll.push({ k: dkey(d), ts: q.ts, type: q.type, title: '', res: '', resColor: '', text: q.text, time: _p2(d.getHours()) + ':' + _p2(d.getMinutes()), mine: true, id: q.id }); });
     const dlShown = dlAll.filter((x) => x.type === s.dlCh).sort((a, b) => b.ts - a.ts);
@@ -1429,10 +1426,10 @@ class Component extends DCLogic {
     const dlPost = () => { const st = this.state; const tx = (st.dlText || '').trim(); if (!tx || !st.dlCh || st.dlCh === 'chat') return; const now = Date.now(); this.setState({ logPosts: [...(st.logPosts || []), { id: now, ts: now, type: st.dlCh || 'note', text: tx }], dlText: '' }); };
     const lastMon = calAll[calAll.length - 1] || '';
     const lastMonNet = Math.round(TR.filter((t) => t.d.slice(0, 7) === lastMon).reduce((a, t) => a + t.r, 0) * 10) / 10;
-    const dlCN = { trade: ['Trade opportunities', 'Setups and trade opportunities from Macro Monk.'], note: ['Notes', 'The analysis behind taking or not taking a trade.'] };
-    const dlChans = [['trade', 'Trade opportunities', 'Setups and trade opportunities from Macro Monk', 'MACRO MONK', '#E3F4FD', '#0E6FB0'], ['note', 'Notes', 'The analysis behind taking or not taking a trade', 'MACRO MONK', '#E3F4FD', '#0E6FB0']].map((c) => ({ name: c[1], what: c[2], tag: c[3], tagBg: c[4], tagFg: c[5], pick: set({ dlCh: c[0], dlText: '' }) }));
+    const dlCN = { trade: ['Trade opportunities', ''], note: ['Notes', ''], breakdown: ['Trade breakdowns', ''] };
+    const dlChans = [['trade', 'Trade opportunities'], ['note', 'Notes'], ['breakdown', 'Trade breakdowns']].map((c) => ({ name: c[1], pick: set({ dlCh: c[0], dlText: '' }) }));
     const logTiles = [
-      { name: "Macro Monk", what: 'Trade opportunities and notes', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(monk-desk.jpg) center 62%/cover', minH: '120px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'dl', dlCh: null }) },
+      { name: "Macro Monk", what: '', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(monk-desk.jpg) center 62%/cover', minH: '120px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'dl', dlCh: null }) },
       { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(accounts-bg.jpg) center/cover', minH: '120px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'me', openAcct: null }) }
     ];
     const onLog = s.tab === 'log';
