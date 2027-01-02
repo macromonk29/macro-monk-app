@@ -396,9 +396,11 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{dlList}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">&lsaquo; HQ</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Macro Monk</div>
-<sc-for list="{{dlChans}}" as="c" hint-placeholder-count="2">
-<button onClick="{{c.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F5FBFE;border:1px solid #D2EBFA;border-radius:20px;padding:16px 18px;flex:none">
-<div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="font-size:18px;font-weight:800"># {{c.name}}</div></div><div style="display:flex;align-items:center;gap:10px;flex:none"><div style="font-size:24px;font-weight:300;color:#8A869A">&rsaquo;</div></div>
+<sc-for list="{{dlChans}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #DCEBF7;border-radius:22px;padding:14px 16px;flex:none;box-shadow:0 6px 18px rgba(20,98,160,0.07)">
+<div style="width:54px;height:54px;border-radius:17px;background:{{c.icoBg}};display:flex;align-items:center;justify-content:center;font-size:28px;flex:none">{{c.ico}}</div>
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0;flex:1"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><div style="font-size:17px;font-weight:800;letter-spacing:-0.02em;color:#14121F">{{c.name}}</div><div style="font-size:11.5px;font-weight:700;color:#8A869A;flex:none">{{c.when}}</div></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div style="font-size:13.5px;color:#6B6880;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1">{{c.prev}}</div><div style="display:{{c.cntDisp}};min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:#1B9BE0;color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;flex:none">{{c.cnt}}</div></div></div>
 </button>
 </sc-for>
 </sc-if>
@@ -1429,7 +1431,8 @@ class Component extends DCLogic {
     const lastMon = calAll[calAll.length - 1] || '';
     const lastMonNet = Math.round(TR.filter((t) => t.d.slice(0, 7) === lastMon).reduce((a, t) => a + t.r, 0) * 10) / 10;
     const dlCN = { trade: ['Trade Opportunities', ''], note: ['Notes', ''], breakdown: ['Trade Breakdowns', ''], agentlog: ['Agent Log', ''] };
-    const dlChans = [['trade', 'Trade Opportunities'], ['note', 'Notes'], ['breakdown', 'Trade Breakdowns'], ['agentlog', 'Agent Log']].map((c) => ({ name: c[1], pick: set({ dlCh: c[0], dlText: '' }) }));
+    const DLI = { trade: ['🎯', 'linear-gradient(135deg,#34B6FF,#0E6FB0)'], note: ['📝', 'linear-gradient(135deg,#8E7CFF,#4B35B8)'], breakdown: ['🔬', 'linear-gradient(135deg,#FFB24D,#D9731A)'], agentlog: ['👽', 'linear-gradient(135deg,#3FD6A5,#0E8A6A)'] };
+    const dlChans = [['trade', 'Trade Opportunities'], ['note', 'Notes'], ['breakdown', 'Trade Breakdowns'], ['agentlog', 'Agent Log']].map((c) => { const ps = dlAll.filter((x) => x.type === c[0]).sort((a, b) => b.ts - a.ts); const last = ps[0]; return { name: c[1], ico: DLI[c[0]][0], icoBg: DLI[c[0]][1], prev: last ? last.text.replace(/\s+/g, ' ') : 'No messages yet', cnt: ps.length ? String(ps.length) : '', cntDisp: ps.length ? 'flex' : 'none', when: last ? (last.k === todayK ? last.time : fdate(last.k)) : '', pick: set({ dlCh: c[0], dlText: '' }) }; });
     const logTiles = [
       { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(accounts-bg.jpg) center 55%/cover', minH: '270px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'me', openAcct: null }) },
       { name: "Macro Monk", what: '', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(monk-desk.jpg) center 62%/cover', minH: '270px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'dl', dlCh: null }) }
