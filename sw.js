@@ -1,4 +1,4 @@
-const C='mm-v144';
+const C='mm-v145';
 const API='https://macro-monk-api.macromonk.workers.dev';
 const NAMES={trade:'Trade Opportunities',note:'Notes',breakdown:'Trade Breakdowns',agentlog:'Agent Log'};
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','monk-desk.jpg','accounts-bg.jpg','entry-bg.svg','news-bg.svg'])).then(()=>self.skipWaiting()));});
