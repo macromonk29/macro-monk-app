@@ -26,7 +26,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div style="width:100%;max-width:520px;margin:0 auto;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;position:relative;background:#FFFFFF;font-family:Inter,system-ui,sans-serif;color:#14121F">
+<div style="width:100%;max-width:520px;margin:0 auto;height:100vh;height:100dvh;padding-top:env(safe-area-inset-top);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;position:relative;background:{{wrapBg}};font-family:Inter,system-ui,sans-serif;color:#14121F">
 <sc-if value="{{needSignIn}}" hint-placeholder-val="{{ false }}">
 <div style="position:absolute;left:0;right:0;top:0;bottom:0;background:#fff;z-index:50;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:32px 28px;box-sizing:border-box">
 <div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div>
@@ -1487,6 +1487,7 @@ class Component extends DCLogic {
       ],
       hasAgent: s.tab === 'agents' && !!cur, closeAgent: set({ agent: null, zoom: false }), zoomOn: !!s.zoom && !!(cs && cs.img), zoomImg: cs && cs.img ? cs.img : '',  openZoom: () => { if (Date.now() - (window.__mmSwiped || 0) > 400) { window.__mmZ = { s: 1, tx: 0, ty: 0 }; this.setState({ zoom: true }); } }, closeZoom: () => { window.__mmZ = { s: 1, tx: 0, ty: 0 }; this.setState({ zoom: false }); },
       noSlides: !!cur && nSl === 0, hasSlides: nSl > 0,
+      wrapBg: (() => { const b = s.tab === 'agents' && (!cur || cur.dark); try { document.documentElement.style.background = b ? '#0B1C47' : '#fff'; const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', b ? '#0B1C47' : '#FFFFFF'); } catch (e) {} return b ? '#0B1C47' : '#FFFFFF'; })(),
       barBg: s.tab === 'agents' ? 'linear-gradient(180deg,#0A1B45,#071232)' : '#fff', barLine: s.tab === 'agents' ? 'rgba(120,190,255,0.3)' : '#ECE8F8',
       popWrapBg: cur && cur.dark ? 'radial-gradient(120% 40% at 50% 0%,#17386F 0%,rgba(23,56,111,0) 70%),linear-gradient(180deg,#071232 0%,#0A1B45 55%,#071232 100%)' : '#fff', popStars: cur && cur.dark ? 'block' : 'none', popNameFg: cur && cur.dark ? '#fff' : 'inherit', popWhatFg: cur && cur.dark ? '#9DB8DE' : '#5C5870', popBlurbFg: cur && cur.dark ? '#C9DBF5' : '#3A3550', popCloseBg: cur && cur.dark ? 'rgba(255,255,255,0.12)' : '#F0ECFB', popCloseFg: cur && cur.dark ? '#fff' : '#14121F', popCardBorder: cur && cur.dark ? 'rgba(120,190,255,0.3)' : '#E5E0F5', popCardBg: cur && cur.dark ? 'rgba(14,34,80,0.72)' : 'transparent', popCardFg: cur && cur.dark ? '#EAF3FF' : 'inherit', popLine: cur && cur.dark ? 'rgba(120,190,255,0.22)' : '#E5E0F5', popLine2: cur && cur.dark ? 'rgba(120,190,255,0.14)' : '#F0ECFB',
       popName: cur ? cur.name : '', popWhat: cur ? cur.what : '', popBlurb: cur ? cur.blurb : '', popBg: cur ? cur.bg : '#fff',
