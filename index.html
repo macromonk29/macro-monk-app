@@ -1202,13 +1202,13 @@ class Component extends DCLogic {
     const _bias = (v) => (v === 'BULLISH' ? { t: '▲', w: 'Bullish', bg: '#DDF3E8', fg: '#0B7A4B' } : v === 'BEARISH' ? { t: '▼', w: 'Bearish', bg: '#FBE3E4', fg: '#C8323A' } : { t: '▬', w: v === 'NEUTRAL' ? 'Neutral' : 'Unclear', bg: '#ECEAF3', fg: '#6B6880' });
     const tkD = det ? (TECH[det.sym] || ['UNCLEAR', 'UNCLEAR', 0]) : ['UNCLEAR', 'UNCLEAR', 0];
     const dB = _bias(tkD[0]), hB = _bias(tkD[1]);
-    const cd = det ? CNDL[det.sym] : null;
+    const cd = det ? ((D.CNDL || {})[det.sym] || CNDL[det.sym]) : null;
     const _dn = (iso) => { const dt = new Date(iso + 'T12:00:00Z'); return ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][dt.getUTCDay()] + ' ' + dt.getUTCDate(); };
     const thR = det && TH && TH.r[det.sym] ? TH.r[det.sym] : null;
     const trDays = thR ? thR.map((r, i) => { const a = _bias(r[0]), b = _bias(r[1]); return { day: _dn(TH.days[i]), a: a.t, abg: a.bg, afg: a.fg, b: b.t, bbg: b.bg, bfg: b.fg }; }) : [];
-    const dlyCards = cd ? cd.dly.map((r) => { const hb = _cb(r[1]); const ch = r[2]; return { lbl: r[0], arrow: r[1] ? '▲' : '▼', hbg: hb[0], hfg: hb[1], rows: [{ k: 'Change', vbg: 'transparent', vfg: r[1] ? '#0B7A4B' : '#C8323A', vtx: ch }, { k: 'Close', ..._pill(r[3]) }, { k: 'PDH', ..._pill(r[4]) }, { k: 'PDL', ..._pill(r[5]) }, { k: 'Imb.', ..._pill(r[6]) }] }; }) : [];
+    const dlyCards = cd ? cd.dly.map((r) => { const hb = _cb(r[1]); const ch = r[2]; return { lbl: r[0], arrow: r[1] ? '▲' : '▼', hbg: hb[0], hfg: hb[1], rows: [{ k: 'Change', vbg: 'transparent', vfg: r[1] ? '#0B7A4B' : '#C8323A', vtx: ch }, { k: 'Close', ..._pill(r[3]) }, { k: 'PDH', ..._pill(r[4]) }, { k: 'PDL', ..._pill(r[5]) }] }; }) : [];
     const h4Items = [];
-    if (cd) cd.h4.forEach((dd) => { h4Items.push({ isDiv: true, isCard: false, dl: dd[0] }); dd[1].forEach((r) => { const live = r[1] === -1; const hb = _cb(r[1]); h4Items.push({ isDiv: false, isCard: true, lbl: live ? r[0] + ' · LIVE' : r[0], arrow: r[1] === 1 ? '▲' : r[1] === 0 ? '▼' : '', hbg: hb[0], hfg: hb[1], rows: [{ k: 'Close', ..._pill(r[2]) }, { k: 'High', ..._pill(r[3]) }, { k: 'Low', ..._pill(r[4]) }, { k: 'Imb.', ..._pill(r[5]) }] }); }); });
+    if (cd) cd.h4.forEach((dd) => { h4Items.push({ isDiv: true, isCard: false, dl: dd[0] }); dd[1].forEach((r) => { const live = r[1] === -1; const hb = _cb(r[1]); h4Items.push({ isDiv: false, isCard: true, lbl: live ? r[0] + ' · LIVE' : r[0], arrow: r[1] === 1 ? '▲' : r[1] === 0 ? '▼' : '', hbg: hb[0], hfg: hb[1], rows: [{ k: 'Close', ..._pill(r[2]) }, { k: 'High', ..._pill(r[3]) }, { k: 'Low', ..._pill(r[4]) }] }); }); });
     const dBias = det && det.dir ? { t: dB.t + ' ' + dB.w, bg: dB.bg, fg: dB.fg } : {};
     const go = (t) => setTop({ tab: t, from: null, isec: null, mg: null, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
     const tabs = [
