@@ -388,8 +388,8 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{dlList}}" hint-placeholder-val="{{ true }}">
 <button onClick="{{logBack}}" style="all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#1B9BE0;padding:4px 0">&lsaquo; HQ</button>
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;margin-top:-6px">Monk's Desk</div>
-<div style="font-size:12.5px;color:#5C5870;margin-top:-6px;line-height:1.4">Signals and notes from Macro Monk, plus an open chat for members. Pick a channel.</div>
-<sc-for list="{{dlChans}}" as="c" hint-placeholder-count="4">
+<div style="font-size:12.5px;color:#5C5870;margin-top:-6px;line-height:1.4">Trade opportunities and the notes behind them, from Macro Monk.</div>
+<sc-for list="{{dlChans}}" as="c" hint-placeholder-count="2">
 <button onClick="{{c.pick}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F5FBFE;border:1px solid #D2EBFA;border-radius:20px;padding:16px 18px;flex:none">
 <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="font-size:18px;font-weight:800"># {{c.name}}</div><div style="font-size:12.5px;color:#5C5870">{{c.what}}</div></div><div style="display:flex;align-items:center;gap:10px;flex:none"><div style="font-size:10.5px;font-weight:800;letter-spacing:0.06em;padding:3px 9px;border-radius:9px;background:{{c.tagBg}};color:{{c.tagFg}}">{{c.tag}}</div><div style="font-size:24px;font-weight:300;color:#8A869A">&rsaquo;</div></div>
 </button>
@@ -1409,7 +1409,7 @@ class Component extends DCLogic {
     const _p2 = (n) => String(n).padStart(2, '0');
     const dkey = (d) => d.getFullYear() + '-' + _p2(d.getMonth() + 1) + '-' + _p2(d.getDate());
     const todayK = dkey(new Date());
-    const DLT = { trade: ['TRADE UPDATE', '#E3F4FD', '#0E6FB0'], note: ['NOTE', '#ECE8F8', '#5B3FB0'], review: ['REVIEW', '#FFF1D6', '#B26A00'] };
+    const DLT = { trade: ['TRADE OPPORTUNITY', '#E3F4FD', '#0E6FB0'], note: ['NOTE', '#ECE8F8', '#5B3FB0'], review: ['REVIEW', '#FFF1D6', '#B26A00'] };
     const dlAll = [];
     (s.logPosts || []).forEach((q) => { const d = new Date(q.ts); dlAll.push({ k: dkey(d), ts: q.ts, type: q.type, title: '', res: '', resColor: '', text: q.text, time: _p2(d.getHours()) + ':' + _p2(d.getMinutes()), mine: true, id: q.id }); });
     const dlShown = dlAll.filter((x) => x.type === s.dlCh).sort((a, b) => b.ts - a.ts);
@@ -1420,10 +1420,10 @@ class Component extends DCLogic {
     const dlPost = () => { const st = this.state; const tx = (st.dlText || '').trim(); if (!tx || !st.dlCh || st.dlCh === 'chat') return; const now = Date.now(); this.setState({ logPosts: [...(st.logPosts || []), { id: now, ts: now, type: st.dlCh || 'note', text: tx }], dlText: '' }); };
     const lastMon = calAll[calAll.length - 1] || '';
     const lastMonNet = Math.round(TR.filter((t) => t.d.slice(0, 7) === lastMon).reduce((a, t) => a + t.r, 0) * 10) / 10;
-    const dlCN = { trade: ['Signals', 'Trade updates and signals from Macro Monk.'], note: ['Notes', 'Day-to-day notes from Macro Monk.'], review: ['Reviews', 'Reviews and look-backs from Macro Monk.'] };
-    const dlChans = [['trade', 'Signals', 'Trade updates and signals', 'MACRO MONK', '#E3F4FD', '#0E6FB0'], ['note', 'Notes', 'Day-to-day notes', 'MACRO MONK', '#E3F4FD', '#0E6FB0'], ['review', 'Reviews', 'Reviews and look-backs', 'MACRO MONK', '#E3F4FD', '#0E6FB0'], ['chat', 'Chat', 'Open chat for members', 'EVERYONE', '#E6F6EE', '#0B5A3B']].map((c) => ({ name: c[1], what: c[2], tag: c[3], tagBg: c[4], tagFg: c[5], pick: set({ dlCh: c[0], dlText: '' }) }));
+    const dlCN = { trade: ['Trade opportunities', 'Setups and trade opportunities from Macro Monk.'], note: ['Notes', 'The analysis behind taking or not taking a trade.'] };
+    const dlChans = [['trade', 'Trade opportunities', 'Setups and trade opportunities from Macro Monk', 'MACRO MONK', '#E3F4FD', '#0E6FB0'], ['note', 'Notes', 'The analysis behind taking or not taking a trade', 'MACRO MONK', '#E3F4FD', '#0E6FB0']].map((c) => ({ name: c[1], what: c[2], tag: c[3], tagBg: c[4], tagFg: c[5], pick: set({ dlCh: c[0], dlText: '' }) }));
     const logTiles = [
-      { name: "Monk's Desk", what: 'Signals, notes and reviews from Macro Monk, plus an open chat', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: G('#2BB8F0', '#1565B8'), open: set({ sec: 'dl', dlCh: null }) },
+      { name: "Monk's Desk", what: 'Trade opportunities and notes from Macro Monk', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: G('#2BB8F0', '#1565B8'), open: set({ sec: 'dl', dlCh: null }) },
       { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: G('#1B9BE0', '#0E4A7A'), open: set({ sec: 'me', openAcct: null }) }
     ];
     const onLog = s.tab === 'log';
@@ -1471,7 +1471,7 @@ class Component extends DCLogic {
       inside: [
         { t: 'Opportunities', d: 'Today\'s pairs, each with direction, conviction, EdgeFinder score and the macro read.', pick: go('opps') },
         { t: 'Agents', d: 'The phases that build the day, and the slides each one produces.', pick: go('agents') },
-        { t: 'HQ', d: 'The Monk\'s Desk (signals, notes, reviews and an open chat) and your own accounts.', pick: go('log') }
+        { t: 'HQ', d: 'The Monk\'s Desk (trade opportunities and notes) and your own accounts.', pick: go('log') }
       ],
       hasAgent: s.tab === 'agents' && !!cur, closeAgent: set({ agent: null, zoom: false }), zoomOn: !!s.zoom && !!(cs && cs.img), zoomImg: cs && cs.img ? cs.img : '',  openZoom: () => { if (Date.now() - (window.__mmSwiped || 0) > 400) { window.__mmZ = { s: 1, tx: 0, ty: 0 }; this.setState({ zoom: true }); } }, closeZoom: () => { window.__mmZ = { s: 1, tx: 0, ty: 0 }; this.setState({ zoom: false }); },
       noSlides: !!cur && nSl === 0, hasSlides: nSl > 0,
