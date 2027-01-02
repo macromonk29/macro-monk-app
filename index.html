@@ -722,7 +722,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-if value="{{slideHasImg}}" hint-placeholder-val="{{ true }}">
 <div style="flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding-top:12px;font-size:12px;font-weight:700;letter-spacing:0.06em;color:#8A859B;text-align:center">TAP THE SLIDE TO ENLARGE · SWIPE FOR THE NEXT</div>
 </sc-if>
-<div style="display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+<div style="display:{{navDisp}};align-items:center;justify-content:space-between;flex-shrink:0">
 <button onClick="{{prevSlide}}" style="border:0;border-radius:16px;padding:12px 20px;min-height:48px;font-size:15px;font-weight:700;background:#F0ECFB;color:#14121F">Back</button>
 <div style="display:flex;gap:6px;align-items:center">
 <sc-for list="{{dots}}" as="x" hint-placeholder-count="4"><div style="height:8px;width:{{x.w}};border-radius:4px;background:{{x.bg}}"></div></sc-for>
@@ -1471,6 +1471,7 @@ class Component extends DCLogic {
       noSlides: !!cur && nSl === 0, hasSlides: nSl > 0,
       popName: cur ? cur.name : '', popWhat: cur ? cur.what : '', popBlurb: cur ? cur.blurb : '', popBg: cur ? cur.bg : '#fff',
       slideHasImg: !!(cs && cs.img), slideNoImg: !(cs && (cs.img || cs.tbl || cs.flow)), slideIsTbl: !!(cs && cs.tbl), slideIsFlow: !!(cs && cs.flow), flowRows: cs && cs.flow ? cs.flow : [], cardFlex: cs && cs.img ? '0 1 auto' : '1 1 auto', ...tblVals(cs), slideImg: cs && cs.img ? cs.img : '', slideTitle: cs ? cs.t : '', slideSub: cs ? cs.sub : '', slideNum: cs && cs.flow && nSl === 1 ? '' : 'SLIDE ' + (sl + 1) + ' OF ' + nSl, slideRows, dots,
+      navDisp: nSl > 1 ? 'flex' : 'none',
       prevSlide: () => this.setState({ slide: Math.max(sl - 1, 0) }), nextSlide: () => this.setState({ slide: Math.min(sl + 1, nSl - 1) }),
       noDetail: !det, hasDetail: !!det, hasCndl: !!cd, fBg: fT.bg, fFg: fT.fg, fLn: fT.ln, fSoft: fT.soft, fDir: det ? det.dir : '',
       efTechC: det && EFB[det.sym] ? (EFB[det.sym][2] > 0 ? '#0B7A4B' : EFB[det.sym][2] < 0 ? '#C8323A' : '#6B6880') : '', efSentC: det && EFB[det.sym] ? (EFB[det.sym][3] > 0 ? '#0B7A4B' : EFB[det.sym][3] < 0 ? '#C8323A' : '#6B6880') : '', efEcoC: det && EFB[det.sym] ? (EFB[det.sym][4] > 0 ? '#0B7A4B' : EFB[det.sym][4] < 0 ? '#C8323A' : '#6B6880') : '',
