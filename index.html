@@ -380,10 +380,10 @@ button{font-family:inherit;cursor:pointer}
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">HQ</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <sc-for list="{{logTiles}}" as="h" hint-placeholder-count="5">
-<button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:0;border-radius:22px;padding:18px 20px;min-height:{{h.minH}};background:{{h.bg}};color:{{h.fg}};border:{{h.bd}};position:relative;overflow:hidden;flex:none">
+<button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:0;border-radius:22px;padding:24px;min-height:{{h.minH}};background:{{h.bg}};color:{{h.fg}};border:{{h.bd}};position:relative;overflow:hidden;flex:none">
 <div style="width:0;height:0;border-radius:22px;background:{{h.iconBg}};display:{{h.iconDisp}};align-items:center;justify-content:center;flex:none;color:{{h.iconFg}}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div>
-<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto"><div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1"><div style="font-size:26px;font-weight:800;letter-spacing:-0.025em;line-height:1.05">{{h.name}}</div><div style="font-size:13px;opacity:0.9;line-height:1.35">{{h.what}}</div></div>
-<div style="display:flex;flex-direction:column;align-items:flex-end;flex:none"><div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{h.stat}}</div><div style="font-size:11px;font-weight:700;opacity:0.9;margin-top:4px">{{h.stat2}}</div></div></div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto"><div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1"><div style="font-size:38px;font-weight:800;letter-spacing:-0.03em;line-height:1.05">{{h.name}}</div><div style="font-size:15px;opacity:0.92;line-height:1.35">{{h.what}}</div></div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;flex:none"><div style="font-size:44px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{h.stat}}</div><div style="font-size:13px;font-weight:700;opacity:0.92;margin-top:6px">{{h.stat2}}</div></div></div>
 </button>
 </sc-for>
 </div>
@@ -813,7 +813,7 @@ const D = window.__DATA || BAKED;
 const CHARTS = (D.chDay && D.chDay === D.forDay) ? (D.CH || {}) : {};
 const LDOW = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
 const dparts = (iso) => { const p = iso.split('-'); const x = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2])); const w = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getUTCDay()]; return [w, x.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x.getUTCMonth()]]; };
-const DAY = LDOW[dparts(D.forDay)[0]] + ' ' + dparts(D.forDay)[1];
+const DAY = LDOW[dparts(D.forDayTo || D.forDay)[0]] + ' ' + dparts(D.forDayTo || D.forDay)[1];
 const S1 = dparts(D.session).join(' ');
 const FH = D.sessLabels.slice(4).map((l) => l.split(' ')[0]);
 const IMGDAY = 'Monday 7 Dec';
@@ -933,7 +933,7 @@ const P1C = D.P1C;
 const P1L = D.P1L;
 const P1H = D.P1H;
 const P1ST = (s2) => s2 === 'BULLISH' ? CH('Bullish', '#DDF3E8', GREEN) : s2 === 'BEARISH' ? CH('Bearish', '#FDEEEF', RED) : CH('Neutral', '#EFEDF5', GREY);
-const P1D = dparts(D.forDay).join(' ');
+const P1D = dparts((D.forDayTo || D.forDay)).join(' ');
 const TECH = D.TECH;
 const TH = D.TH || null;
 const RDX = D.RD || {};
@@ -982,7 +982,7 @@ const TBL = {
     // 1. Outlook: the headline read and the overnight story
     const o = [];
     if (ST) o.push(row({ hero: 'flex', t: ST.title || '', t2: ST.synthesis || '' }));
-    [['WORLD WATCH', ST && [ST.overnight, ST.politics].filter(Boolean).join(' ')], ['INDICES', ST && (ST.indices || ST.equities)], ['METALS', ST && ST.metals], ['FX', ST && ST.fx]].forEach((x) => { if (x[1]) { o.push(row({ sec: 'block', t: x[0] })); sum(o, x[1]); } });
+    [['GLOBAL BACKDROP', ST && [ST.overnight, ST.politics].filter(Boolean).join(' ')], ['INDICES', ST && (ST.indices || ST.equities)], ['METALS', ST && ST.metals], ['FX', ST && ST.fx]].forEach((x) => { if (x[1]) { o.push(row({ sec: 'block', t: x[0] })); sum(o, x[1]); } });
     if (!o.length) o.push(row({ sumD: 'block', t: 'The outlook appears once today\'s Phase 1 is in.' }));
     pages.push({ t: 'Outlook', sub: 'The day\'s read · ' + P1D, flow: o });
     // 2. Currencies
@@ -1389,7 +1389,7 @@ class Component extends DCLogic {
     // ---- storyline, news, sessions, setups, strength
     const STORY = D.STORY && D.STORY.synthesis ? D.STORY : null;
     const impC = (v) => v === 'BULLISH' ? { w: 'Bullish', fg: '#0B5A3B', bg: '#DDF3E8' } : v === 'BEARISH' ? { w: 'Bearish', fg: '#A12A2F', bg: '#FBE3E4' } : { w: 'Neutral', fg: '#5C5870', bg: '#ECE8F8' };
-    const storyItems = STORY ? [['WORLD WATCH', [STORY.overnight, STORY.politics].filter(Boolean).join(' ')], ['INDICES', STORY.indices || STORY.equities], ['METALS', STORY.metals], ['FX', STORY.fx]].filter((x) => x[1]).map((x) => ({ l: x[0], t: x[1] })) : [];
+    const storyItems = STORY ? [['GLOBAL BACKDROP', [STORY.overnight, STORY.politics].filter(Boolean).join(' ')], ['INDICES', STORY.indices || STORY.equities], ['METALS', STORY.metals], ['FX', STORY.fx]].filter((x) => x[1]).map((x) => ({ l: x[0], t: x[1] })) : [];
     const storyHeads = (D.P1H || []).map((h) => ({ t: h[0], ...impC(h[1]) }));
     const NW = D.NEWS && D.NEWS.day === D.forDay ? D.NEWS : null;
     const newsRows = NW ? NW.events.map((e) => { const bm = (+e[0].slice(0, 2)) * 60 + (+e[0].slice(3, 5)); return { dt: hm(bm - 420 + dubOff), bt: hm(bm), ccy: e[1], ev: e[2], fp: 'Forecast ' + (e[3] || '-') + '  ·  Previous ' + (e[4] || '-') }; }) : [];
@@ -1417,7 +1417,7 @@ class Component extends DCLogic {
     const _p2 = (n) => String(n).padStart(2, '0');
     const dkey = (d) => d.getFullYear() + '-' + _p2(d.getMonth() + 1) + '-' + _p2(d.getDate());
     const todayK = dkey(new Date());
-    const DLT = { trade: ['TRADE OPPORTUNITY', '#E3F4FD', '#0E6FB0'], note: ['NOTE', '#ECE8F8', '#5B3FB0'], breakdown: ['TRADE BREAKDOWN', '#FFF1D6', '#B26A00'], review: ['REVIEW', '#FFF1D6', '#B26A00'] };
+    const DLT = { trade: ['TRADE OPPORTUNITY', '#E3F4FD', '#0E6FB0'], note: ['NOTE', '#ECE8F8', '#5B3FB0'], breakdown: ['TRADE BREAKDOWN', '#FFF1D6', '#B26A00'], agentlog: ['AGENT LOG', '#E3F4FD', '#0E6FB0'], review: ['REVIEW', '#FFF1D6', '#B26A00'] };
     const dlAll = [];
     (s.logPosts || []).forEach((q) => { const d = new Date(q.ts); dlAll.push({ k: dkey(d), ts: q.ts, type: q.type, title: '', res: '', resColor: '', text: q.text, time: _p2(d.getHours()) + ':' + _p2(d.getMinutes()), mine: true, id: q.id }); });
     const dlShown = dlAll.filter((x) => x.type === s.dlCh).sort((a, b) => b.ts - a.ts);
@@ -1428,11 +1428,11 @@ class Component extends DCLogic {
     const dlPost = () => { const st = this.state; const tx = (st.dlText || '').trim(); if (!tx || !st.dlCh || st.dlCh === 'chat') return; const now = Date.now(); this.setState({ logPosts: [...(st.logPosts || []), { id: now, ts: now, type: st.dlCh || 'note', text: tx }], dlText: '' }); };
     const lastMon = calAll[calAll.length - 1] || '';
     const lastMonNet = Math.round(TR.filter((t) => t.d.slice(0, 7) === lastMon).reduce((a, t) => a + t.r, 0) * 10) / 10;
-    const dlCN = { trade: ['Trade opportunities', ''], note: ['Notes', ''], breakdown: ['Trade breakdowns', ''] };
-    const dlChans = [['trade', 'Trade opportunities'], ['note', 'Notes'], ['breakdown', 'Trade breakdowns']].map((c) => ({ name: c[1], pick: set({ dlCh: c[0], dlText: '' }) }));
+    const dlCN = { trade: ['Trade Opportunities', ''], note: ['Notes', ''], breakdown: ['Trade Breakdowns', ''], agentlog: ['Agent Log', ''] };
+    const dlChans = [['trade', 'Trade Opportunities'], ['note', 'Notes'], ['breakdown', 'Trade Breakdowns'], ['agentlog', 'Agent Log']].map((c) => ({ name: c[1], pick: set({ dlCh: c[0], dlText: '' }) }));
     const logTiles = [
-      { name: "Macro Monk", what: '', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(monk-desk.jpg) center 62%/cover', minH: '120px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'dl', dlCh: null }) },
-      { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(accounts-bg.jpg) center 55%/cover', minH: '120px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'me', openAcct: null }) }
+      { name: "Macro Monk", what: '', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(monk-desk.jpg) center 62%/cover', minH: '270px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'dl', dlCh: null }) },
+      { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: 'linear-gradient(180deg,rgba(11,10,46,0.05) 20%,rgba(11,10,46,0.85) 100%), url(accounts-bg.jpg) center 55%/cover', minH: '270px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'me', openAcct: null }) }
     ];
     const onLog = s.tab === 'log';
     const me = s.sec === 'me';
@@ -1440,8 +1440,8 @@ class Component extends DCLogic {
     return {
       dayLabel: DAY,
       homeMain: !s.hv, isCal: onLog && s.sec === 'cal', isEnt: s.hv === 'ent', isStory: s.hv === 'story', isNews: s.hv === 'news', isSes: s.hv === 'ses',
-      storyDay: fdate(D.forDay), storyHas: !!STORY, storyNone: !STORY, storyTitle: STORY ? STORY.title : '', storySyn: STORY ? STORY.synthesis : '', storyItems, storyHeads,
-      newsSub: fdate(D.forDay) + ' · Dublin and Bangkok time', newsHas: newsRows.length > 0, newsRows, newsNone: newsRows.length === 0, newsNoneTxt: NW ? (NW.failed ? 'The news feed was unavailable today.' : 'No major events today.') : 'Today\'s events appear once Phase 1 is in.', newsHol: nHol > 0, newsHolRows: NW ? (NW.holidays || []).map((h) => { const t = typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || ''); const m = t.match(/^([A-Z]{3}):\s*(.*)$/); return { ccy: m ? m[1] : '', nm: 'Bank holiday' }; }) : [], newsHolTxt: NW ? (NW.holidays || []).map((h) => typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || '')).join(' · ') : '',
+      storyDay: fdate(D.forDayTo || D.forDay), storyHas: !!STORY, storyNone: !STORY, storyTitle: STORY ? STORY.title : '', storySyn: STORY ? STORY.synthesis : '', storyItems, storyHeads,
+      newsSub: fdate(D.forDayTo || D.forDay) + ' · Dublin and Bangkok time', newsHas: newsRows.length > 0, newsRows, newsNone: newsRows.length === 0, newsNoneTxt: NW ? (NW.failed ? 'The news feed was unavailable today.' : 'No major events today.') : 'Today\'s events appear once Phase 1 is in.', newsHol: nHol > 0, newsHolRows: NW ? (NW.holidays || []).map((h) => { const t = typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || ''); const m = t.match(/^([A-Z]{3}):\s*(.*)$/); return { ccy: m ? m[1] : '', nm: 'Bank holiday' }; }) : [], newsHolTxt: NW ? (NW.holidays || []).map((h) => typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || '')).join(' · ') : '',
       sesName: sesOpen.some((x) => x.nm === 'New York') ? 'New York' : sesOpen.some((x) => x.nm === 'London') ? 'London' : sesOpen.length ? 'Asia' : 'Asia',
       sesBg: sesOpen.some((x) => x.nm === 'New York') ? 'linear-gradient(160deg,#F2A03D,#B35A0E)' : sesOpen.some((x) => x.nm === 'London') ? 'linear-gradient(160deg,#1B9BE0,#0E4A7A)' : 'linear-gradient(160deg,#8B5CD6,#3F1F7A)',
       sesOpenLbl: nxO.nm.toUpperCase() + ' OPENS IN', sesOpenCount: cdFmt(sesOpenRem),
