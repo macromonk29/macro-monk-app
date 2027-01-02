@@ -351,27 +351,25 @@ button{font-family:inherit;cursor:pointer}
 </sc-if>
 
 <sc-if value="{{isAgents}}" hint-placeholder-val="{{ false }}">
-<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#1B9BE0">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#14121F">{{todayStr}}</div></div>
-<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">Agents</div>
-<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
-<sc-for list="{{agents}}" as="a" hint-placeholder-count="7">
-<button onClick="{{a.open}}" aria-label="{{a.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;border:1px solid #E5E0F5;border-radius:20px;overflow:hidden;background:#fff">
-<div style="height:124px;background:{{a.bg}};display:flex;align-items:flex-end;justify-content:center;position:relative">
-<svg width="92" height="104" viewBox="0 0 92 104" aria-hidden="true"><circle cx="46" cy="36" r="17" fill="#E9C9A8"/><path d="M10 104C10 68 28 56 46 56C64 56 82 68 82 104Z" fill="#14121F"/></svg>
-<div style="position:absolute;top:10px;right:10px;width:12px;height:12px;border-radius:6px;background:#7CF0B5;border:2px solid #fff"></div>
+<div style="margin:-46px -20px -24px;padding:46px 20px 44px;flex:1 0 auto;display:flex;flex-direction:column;gap:18px;background:radial-gradient(120% 40% at 50% 0%,#17386F 0%,rgba(23,56,111,0) 70%),radial-gradient(90% 30% at 50% 100%,#0F5F8F 0%,rgba(15,95,143,0) 70%),linear-gradient(180deg,#071232 0%,#0A1B45 55%,#071232 100%);position:relative;overflow:hidden">
+<div style="position:absolute;inset:0;background-image:radial-gradient(circle at 20% 12%,rgba(190,225,255,0.9) 0,transparent 1.3px),radial-gradient(circle at 78% 6%,rgba(190,225,255,0.8) 0,transparent 1.2px),radial-gradient(circle at 60% 20%,rgba(190,225,255,0.6) 0,transparent 1px),radial-gradient(circle at 10% 34%,rgba(190,225,255,0.6) 0,transparent 1px),radial-gradient(circle at 90% 44%,rgba(190,225,255,0.7) 0,transparent 1.2px),radial-gradient(circle at 35% 58%,rgba(190,225,255,0.5) 0,transparent 1px),radial-gradient(circle at 85% 72%,rgba(190,225,255,0.6) 0,transparent 1px),radial-gradient(circle at 15% 86%,rgba(190,225,255,0.5) 0,transparent 1px);pointer-events:none"></div>
+<div style="display:flex;align-items:baseline;justify-content:space-between;position:relative"><div style="font-size:13px;font-weight:800;letter-spacing:0.18em;color:#5CCBFF">MACRO MONK</div><div style="font-size:13px;font-weight:800;color:#DCEBFF">{{todayStr}}</div></div>
+<div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px;color:#fff;position:relative">Agents</div>
+<div style="font-size:13px;color:#9DB8DE;margin-top:-10px;position:relative">The nightly run, in order</div>
+<div style="display:flex;flex-direction:column;position:relative">
+<sc-for list="{{agents}}" as="a" hint-placeholder-count="9">
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;padding:7px 0">
+<div style="visibility:{{a.lDisp}};justify-content:flex-end;display:flex"><button onClick="{{a.open}}" aria-label="{{a.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;border:1px solid rgba(120,190,255,0.28);border-radius:18px;overflow:hidden;background:rgba(14,34,80,0.72);box-shadow:0 0 22px rgba(60,150,255,0.14)"><div style="height:74px;background:{{a.bg}};position:relative;display:flex;align-items:flex-end;justify-content:center"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,50,0.05),rgba(7,18,50,0.55))"></div><svg width="54" height="62" viewBox="0 0 92 104" aria-hidden="true" style="position:relative"><circle cx="46" cy="36" r="17" fill="#E9C9A8"/><path d="M10 104C10 68 28 56 46 56C64 56 82 68 82 104Z" fill="#14121F"/></svg><div style="position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:5px;background:#7CF0B5;box-shadow:0 0 8px #7CF0B5"></div></div><div style="padding:9px 11px 11px;display:flex;flex-direction:column;gap:1px"><div style="font-size:14.5px;font-weight:800;color:#fff">{{a.name}}</div><div style="font-size:11.5px;color:#9DB8DE">{{a.what}}</div></div></button></div>
+<div style="position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center"><div style="position:absolute;left:50%;margin-left:-1px;width:2px;top:{{a.lineTop}};bottom:{{a.lineBot}};background:linear-gradient(180deg,#5CCBFF,#2F7FE0);box-shadow:0 0 10px rgba(92,203,255,0.8)"></div><div style="position:relative;width:26px;height:26px;border-radius:13px;background:#0A1B45;border:2px solid #5CCBFF;box-shadow:0 0 14px rgba(92,203,255,0.9);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">{{a.num}}</div></div>
+<div style="visibility:{{a.rDisp}};justify-content:flex-start;display:flex"><button onClick="{{a.open}}" aria-label="{{a.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;flex-direction:column;border:1px solid rgba(120,190,255,0.28);border-radius:18px;overflow:hidden;background:rgba(14,34,80,0.72);box-shadow:0 0 22px rgba(60,150,255,0.14)"><div style="height:74px;background:{{a.bg}};position:relative;display:flex;align-items:flex-end;justify-content:center"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,18,50,0.05),rgba(7,18,50,0.55))"></div><svg width="54" height="62" viewBox="0 0 92 104" aria-hidden="true" style="position:relative"><circle cx="46" cy="36" r="17" fill="#E9C9A8"/><path d="M10 104C10 68 28 56 46 56C64 56 82 68 82 104Z" fill="#14121F"/></svg><div style="position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:5px;background:#7CF0B5;box-shadow:0 0 8px #7CF0B5"></div></div><div style="padding:9px 11px 11px;display:flex;flex-direction:column;gap:1px"><div style="font-size:14.5px;font-weight:800;color:#fff">{{a.name}}</div><div style="font-size:11.5px;color:#9DB8DE">{{a.what}}</div></div></button></div>
 </div>
-<div style="padding:12px;display:flex;flex-direction:column;gap:2px">
-<div style="font-size:16px;font-weight:800">{{a.name}}</div>
-<div style="font-size:12px;color:#5C5870">{{a.what}}</div>
-</div>
-</button>
 </sc-for>
 </div>
-<div style="display:flex;align-items:center;gap:8px;justify-content:center">
-<div style="width:8px;height:8px;border-radius:4px;background:#0B7A50"></div>
-<div style="font-size:13px;font-weight:600;color:#5C5870">All 7 agents ran · {{dayLabel}}</div>
+<div style="display:flex;align-items:center;gap:8px;justify-content:center;position:relative">
+<div style="width:8px;height:8px;border-radius:4px;background:#7CF0B5;box-shadow:0 0 8px #7CF0B5"></div>
+<div style="font-size:13px;font-weight:600;color:#9DB8DE">All {{agCount}} agents ran · {{dayLabel}}</div>
 </div>
-
+</div>
 </sc-if>
 
 <sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
@@ -846,7 +844,7 @@ const rows = (arr) => arr.map((a) => ({ l: a[0], r: a[1], c: a[2] || INK, s: a[3
 const GR = GREEN, RD = RED;
 const AG = [
   { id: 'p1', name: 'Phase 1', what: 'News headlines', bg: G('#2E7D5B', '#0E3B2A'), blurb: 'Reads the overnight news headlines and the political backdrop, and marks each one bullish, bearish or neutral.', slides: [] },
-  { id: 'p2', name: 'Phase 2', what: 'Flow', bg: G('#3B6FD4', '#14245A'), blurb: 'Tracks energy across 24 assets and shows where money is moving in and out.', slides: [
+  { id: 'p2', name: 'Phase 2', what: 'Flow', bg: G('#3B6FD4', '#14245A'), blurb: 'Tracks closing percentages across our watchlist and establishes a flow bias for each instrument.', slides: [
     { t: 'Bullish flow', sub: 'Friday 4 Dec close · 5 instruments', rows: rows([['UK100', '+0.11%', GR, '7 day net +3.87%'], ['EUSTX50', '-0.72%', RD, '7 day net +2.91%'], ['XAUUSD', '+1.64%', GR, 'Very Bullish · 7 day net +5.60%'], ['XAGUSD', '+0.94%', GR, 'Very Bullish · 7 day net +11.66%'], ['USDCHF', '+0.04%', GR, 'Very Bullish · 7 day net +2.61%']]) },
     { t: 'Bearish flow', sub: 'Friday 4 Dec close · 7 instruments', rows: rows([['NIKKEI', '-2.84%', RD, '1%+ single session drop'], ['NAS100', '-2.65%', RD, '1%+ single session drop'], ['SP500', '-1.51%', RD, '1%+ single session drop'], ['US30', '-0.80%', RD], ['AUDUSD', '-0.63%', RD], ['NZDUSD', '-0.27%', RD], ['HSI50', '-0.24%', RD]]) },
     { t: 'No flow vote', sub: 'Friday 4 Dec close · 6 instruments', rows: rows([['GER30', '-0.11%', RD], ['EURUSD', '+0.08%', GR], ['GBPUSD', '+0.12%', GR], ['EURGBP', '-0.05%', RD], ['USDJPY', '-0.09%', RD], ['USDCAD', '-0.23%', RD]]) }
@@ -856,17 +854,17 @@ const AG = [
     { t: 'Biggest movers', sub: 'Change in composite since the last read', rows: rows([['NZD', '-14.3', RD, '21.7 to 7.4'], ['JPY', '-12.5', RD, '3rd to 5th'], ['CHF', '-12.0', RD, '2nd to 4th'], ['CAD', '-11.1', RD, '5th to 6th'], ['EUR', '+10.7', GR, '7th to 3rd'], ['GBP', '+8.0', GR, '4th to 2nd']]) },
     { t: 'Widest gaps', sub: 'First currency minus second', rows: rows([['NZDUSD', '-80.7', RD, 'Short'], ['AUDUSD', '-67.9', RD, 'Short'], ['USDCAD', '+66.2', GR, 'Long'], ['USDJPY', '+57.4', GR, 'Long'], ['USDCHF', '+56.0', GR, 'Long'], ['EURUSD', '-55.6', RD, 'Short'], ['GBPNZD', '+36.1', GR, 'Long']]) }
   ] },
-  { id: 'ef', name: 'EdgeFinder', what: 'Fundamental scores', bg: G('#8B3FD4', '#3A145A'), blurb: 'The EdgeFinder composite score for every instrument, with the day-on-day changes.', slides: [
+  { id: 'ef', name: 'EdgeFinder', what: 'Fundamental scores', bg: G('#8B3FD4', '#3A145A'), blurb: 'The EdgeFinder composite score for every instrument.', slides: [
     { t: 'Biggest scores', sub: 'EdgeFinder overall, ranked by strength', rows: rows([['USDJPY', '+12', GR, 'Very Bullish'], ['NZDUSD', '-12', RD, 'Very Bearish'], ['AUDUSD', '-10', RD, 'Very Bearish'], ['EURUSD', '-8', RD, 'Very Bearish'], ['USDCAD', '+8', GR, 'Very Bullish'], ['USDCHF', '+8', GR, 'Very Bullish'], ['UK100', '+8', GR, 'Very Bullish'], ['GBPNZD', '+8', GR, 'Very Bullish · extended pair']]) },
     { t: 'The rest of the board', sub: 'EdgeFinder overall', rows: rows([['XAGUSD', '-7', RD, 'Very Bearish'], ['XAUUSD', '-6', RD, 'Bearish'], ['NAS100', '+6', GR, 'Bullish'], ['SP500', '+6', GR, 'Bullish'], ['US30', '+5', GR, 'Bullish'], ['GBPUSD', '-5', RD, 'Bearish'], ['EURGBP', '-4', RD, 'Bearish'], ['HSI50', '-2', RD, 'Neutral'], ['GER30', '0', INK, 'Neutral'], ['EUSTX50', '0', INK, 'Neutral'], ['NIKKEI', '0', INK, 'Neutral']]) },
     { t: 'Bias changes', sub: 'Since the last read', rows: rows([['US30', 'Bullish', GR, 'was Very Bullish'], ['SP500', 'Bullish', GR, 'was Very Bullish'], ['NAS100', 'Bullish', GR, 'was Very Bullish'], ['XAUUSD', 'Bearish', RD, 'was Very Bearish'], ['GBPUSD', 'Bearish', RD, 'was Very Bearish'], ['EURGBP', 'Bearish', RD, 'was Neutral']]) }
   ] },
-  { id: 'p4', name: 'Phase 4', what: 'Direction and conviction', bg: G('#D43F6B', '#5A142A'), blurb: 'Combines the phases into a direction and a conviction level for each instrument.', slides: [
+  { id: 'p4', name: 'Phase 4', what: 'Macro read', bg: G('#D43F6B', '#5A142A'), blurb: 'Combines the phases into the macro read: a direction and a conviction level for each instrument.', slides: [
     { t: 'High conviction', sub: 'All three phases voted together', rows: rows([['NZDUSD', 'Short', RD, 'EF -12'], ['AUDUSD', 'Short', RD, 'EF -10'], ['USDCHF', 'Long', GR, 'EF +8']]) },
     { t: 'Moderate conviction', sub: 'Two of three phases voted together', rows: rows([['USDJPY', 'Long', GR, 'P1 + P3 · EF +12'], ['EURUSD', 'Short', RD, 'P1 + P3 · EF -8'], ['GBPNZD', 'Long', GR, 'P2 + P3 · EF +8'], ['XAUUSD', 'Long', GR, 'P1 + P2 · EF -6'], ['NAS100', 'Short', RD, 'P1 + P2 · EF +6'], ['GBPUSD', 'Short', RD, 'P1 + P3 · EF -5'], ['NIKKEI', 'Short', RD, 'P2 + P3 · EF 0']]) },
     { t: 'Neutral', sub: 'No agreed direction', rows: rows([['US30', 'Neutral', INK, 'P2 Short against P3 Long'], ['SP500', 'Neutral', INK, 'P2 Short against P3 Long'], ['UK100', 'Neutral', INK, 'Only P2 directional'], ['GER30', 'Neutral', INK, 'No directional phase'], ['EUSTX50', 'Neutral', INK, 'Only P2 directional'], ['HSI50', 'Neutral', INK, 'Only P2 directional'], ['XAGUSD', 'Neutral', INK, 'Only P2 directional'], ['EURGBP', 'Neutral', INK, 'P1 Long against P3 Short'], ['USDCAD', 'Neutral', INK, 'Only P3 directional']]) }
   ] },
-  { id: 'p5', name: 'Phase 5', what: 'Aligned instruments', bg: G('#2BA0C9', '#0E4A5A'), blurb: 'Overall direction, conviction and the EdgeFinder score for each instrument.', slides: [
+  { id: 'p5', name: 'Phase 5', what: 'Aligned instruments', bg: G('#2BA0C9', '#0E4A5A'), blurb: 'We are finding the instruments which are aligned across the macro read and EdgeFinder.', slides: [
     { t: 'Aligned pairs', sub: 'High conviction storylines', rows: rows([['NZDUSD', 'Short', RD, 'Fresh 17 year low for NZD; a hike looks likely but the 2027 path may disappoint. Weak payrolls only steadied the dollar.'], ['AUDUSD', 'Short', RD, 'Relief from weak US payrolls, but RBA pause hopes cap the gains.'], ['USDCHF', 'Long', GR, 'The franc was crushed about 2% on the week by policy divergence; the SNB is on hold.']]) },
     { t: 'Moderate pairs', sub: 'Storylines with a clear lean', rows: rows([['EURUSD', 'Short', RD, 'The six day losing run snapped on the jobs miss, but the trend stays heavy near 1.08.'], ['GBPUSD', 'Short', RD, 'The pound hit fresh 20 month lows on the dollar rally; the bounce looks limited.'], ['USDJPY', 'Long', GR, 'The yen gained on the jobs shock but dollar bulls still eye 162.']]) }
   ] },
@@ -1201,7 +1199,7 @@ class Component extends DCLogic {
       { id: 'opps', label: '🎯', emo: true, d: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
       { id: 'log', label: '📥', emo: true, d: 'M7 4v16M17 4v16M5 8h4v8H5zM15 6h4v10h-4z' },
     ].map((t) => ({ ...t, icoDisp: t.emo ? 'none' : 'block', op: (s.from ? 'markets' : s.tab) === t.id ? 1 : 0.45, lblSize: t.emo ? '28px' : '11px', color: (s.from ? 'markets' : s.tab) === t.id ? (t.id === 'agents' || t.id === 'log' ? P : '#1B9BE0') : GREY, pick: go(t.id) }));
-    const agents = AG.map((a) => ({ ...a, open: set({ agent: a.id, slide: 0 }) }));
+    const agents = AG.map((a, i) => ({ ...a, open: set({ agent: a.id, slide: 0 }), num: String(i + 1), lDisp: i % 2 === 0 ? 'visible' : 'hidden', rDisp: i % 2 === 1 ? 'visible' : 'hidden', lineTop: i === 0 ? '50%' : '-8px', lineBot: i === AG.length - 1 ? '50%' : '-8px' }));
     const cur = AG.find((a) => a.id === s.agent);
     const nSl = cur ? cur.slides.length : 0;
     const sl = Math.min(s.slide || 0, Math.max(nSl - 1, 0));
@@ -1424,7 +1422,7 @@ class Component extends DCLogic {
     const me = s.sec === 'me';
     const hasA = s.accounts.length > 0;
     return {
-      dayLabel: DAY,
+      dayLabel: DAY, agCount: AG.length,
       homeMain: !s.hv, isCal: onLog && s.sec === 'cal', isEnt: s.hv === 'ent', isStory: s.hv === 'story', isNews: s.hv === 'news', isSes: s.hv === 'ses',
       storyDay: fdate(D.forDayTo || D.forDay), storyHas: !!STORY, storyNone: !STORY, storyTitle: STORY ? STORY.title : '', storySyn: STORY ? STORY.synthesis : '', storyItems, storyHeads,
       newsSub: fdate(D.forDayTo || D.forDay) + ' · Dublin and Bangkok time', newsHas: newsRows.length > 0, newsRows, newsNone: newsRows.length === 0, newsNoneTxt: NW ? (NW.failed ? 'The news feed was unavailable today.' : 'No major events today.') : 'Today\'s events appear once Phase 1 is in.', newsHol: nHol > 0, newsHolRows: NW ? (NW.holidays || []).map((h) => { const t = typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || ''); const m = t.match(/^([A-Z]{3}):\s*(.*)$/); return { ccy: m ? m[1] : '', nm: 'Bank holiday' }; }) : [], newsHolTxt: NW ? (NW.holidays || []).map((h) => typeof h === 'string' ? h : (h.ccy ? h.ccy + ': ' : '') + (h.name || h.holiday || h.event || '')).join(' · ') : '',
