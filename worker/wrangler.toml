@@ -1,0 +1,8 @@
+name = "macro-monk-api"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+# KV store for posts, members' push subscriptions and the push keys.
+# Wrangler creates it on first deploy if it does not exist yet.
+[[kv_namespaces]]
+binding = "MM"
