@@ -645,7 +645,7 @@ button{font-family:inherit;cursor:pointer}
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
 <button onClick="{{t.pick}}" aria-label="{{t.label}}" style="flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;min-height:48px;color:{{t.color}}">
 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:{{t.icoDisp}}"><path d="{{t.d}}"></path></svg>
-<div style="font-size:{{t.lblSize}};font-weight:700;line-height:1.1">{{t.label}}</div>
+<div style="font-size:{{t.lblSize}};font-weight:700;line-height:1.1;opacity:{{t.op}}">{{t.label}}</div>
 </button>
 </sc-for>
 </div>
@@ -1210,12 +1210,12 @@ class Component extends DCLogic {
     const dBias = det && det.dir ? { t: dB.t + ' ' + dB.w, bg: dB.bg, fg: dB.fg } : {};
     const go = (t) => setTop({ tab: t, from: null, isec: null, mg: null, sec: null, hv: null, calSel: null, detail: null, agent: null, showAcctForm: false, openAcct: null, editId: null });
     const tabs = [
-      { id: 'home', label: 'Home', d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
-      { id: 'markets', label: 'Markets', d: 'M3 3v18h18M7 15l4-4 3 3 5-6' },
+      { id: 'home', label: '🏠', emo: true, d: 'M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z' },
+      { id: 'markets', label: '📊', emo: true, d: 'M3 3v18h18M7 15l4-4 3 3 5-6' },
       { id: 'opps', label: '📥', emo: true, d: 'M3 17l6-6 4 4 8-8M15 7h6v6' },
       { id: 'log', label: '📈', emo: true, d: 'M7 4v16M17 4v16M5 8h4v8H5zM15 6h4v10h-4z' },
       { id: 'agents', label: '👽', emo: true, d: 'M3 12h4l3-8 4 16 3-8h4' },
-    ].map((t) => ({ ...t, icoDisp: t.emo ? 'none' : 'block', lblSize: t.emo ? '28px' : '11px', color: (s.from ? 'markets' : s.tab) === t.id ? (t.id === 'agents' || t.id === 'log' ? P : '#1B9BE0') : GREY, pick: go(t.id) }));
+    ].map((t) => ({ ...t, icoDisp: t.emo ? 'none' : 'block', op: (s.from ? 'markets' : s.tab) === t.id ? 1 : 0.45, lblSize: t.emo ? '28px' : '11px', color: (s.from ? 'markets' : s.tab) === t.id ? (t.id === 'agents' || t.id === 'log' ? P : '#1B9BE0') : GREY, pick: go(t.id) }));
     const agents = AG.map((a) => ({ ...a, open: set({ agent: a.id, slide: 0 }) }));
     const cur = AG.find((a) => a.id === s.agent);
     const nSl = cur ? cur.slides.length : 0;
