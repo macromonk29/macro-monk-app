@@ -372,9 +372,9 @@ button{font-family:inherit;cursor:pointer}
 <div style="font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1.1;margin-top:-6px">HQ</div>
 <div style="display:flex;flex-direction:column;gap:12px">
 <sc-for list="{{logTiles}}" as="h" hint-placeholder-count="5">
-<button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:18px;border-radius:28px;padding:26px 24px;min-height:250px;background:{{h.bg}};color:#fff;position:relative;overflow:hidden;flex:none">
-<div style="width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex:none"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div>
-<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1"><div style="font-size:32px;font-weight:800;letter-spacing:-0.025em;line-height:1.05">{{h.name}}</div><div style="font-size:15px;opacity:0.9;line-height:1.35">{{h.what}}</div></div>
+<button onClick="{{h.open}}" aria-label="{{h.name}}" style="all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:18px;border-radius:28px;padding:26px 24px;min-height:{{h.minH}};background:{{h.bg}};color:{{h.fg}};border:{{h.bd}};position:relative;overflow:hidden;flex:none">
+<div style="width:72px;height:72px;border-radius:22px;background:{{h.iconBg}};display:{{h.iconDisp}};align-items:center;justify-content:center;flex:none;color:{{h.iconFg}}"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{h.icon}}"/></svg></div>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto"><div style="display:flex;flex-direction:column;gap:6px;min-width:0;flex:1"><div style="font-size:32px;font-weight:800;letter-spacing:-0.025em;line-height:1.05">{{h.name}}</div><div style="font-size:15px;opacity:0.9;line-height:1.35">{{h.what}}</div></div>
 <div style="display:flex;flex-direction:column;align-items:flex-end;flex:none"><div style="font-size:40px;font-weight:800;letter-spacing:-0.03em;line-height:1">{{h.stat}}</div><div style="font-size:12px;font-weight:700;opacity:0.9;margin-top:6px">{{h.stat2}}</div></div></div>
 </button>
 </sc-for>
@@ -1423,8 +1423,8 @@ class Component extends DCLogic {
     const dlCN = { trade: ['Trade opportunities', 'Setups and trade opportunities from Macro Monk.'], note: ['Notes', 'The analysis behind taking or not taking a trade.'] };
     const dlChans = [['trade', 'Trade opportunities', 'Setups and trade opportunities from Macro Monk', 'MACRO MONK', '#E3F4FD', '#0E6FB0'], ['note', 'Notes', 'The analysis behind taking or not taking a trade', 'MACRO MONK', '#E3F4FD', '#0E6FB0']].map((c) => ({ name: c[1], what: c[2], tag: c[3], tagBg: c[4], tagFg: c[5], pick: set({ dlCh: c[0], dlText: '' }) }));
     const logTiles = [
-      { name: "Monk's Desk", what: 'Trade opportunities and notes from Macro Monk', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: G('#2BB8F0', '#1565B8'), open: set({ sec: 'dl', dlCh: null }) },
-      { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: G('#1B9BE0', '#0E4A7A'), open: set({ sec: 'me', openAcct: null }) }
+      { name: "Monk's Desk", what: 'Trade opportunities and notes from Macro Monk', stat: String(dlAll.length), stat2: dlAll.length === 1 ? 'update' : 'updates', icon: 'M5 4h14v16H5zM8 9h8M8 13h8M8 17h5', bg: 'linear-gradient(180deg,rgba(11,10,46,0) 55%,rgba(11,10,46,0.93) 100%), url(monk-desk.jpg) center top/cover', minH: '380px', fg: '#fff', bd: 'none', iconDisp: 'none', iconBg: 'transparent', iconFg: '#fff', open: set({ sec: 'dl', dlCh: null }) },
+      { name: 'My accounts', what: 'Your accounts and results', stat: String(s.accounts.length), stat2: s.accounts.length === 1 ? 'account' : 'accounts', icon: 'M3 7h18v12H3zM3 11h18M16 15h2', bg: 'linear-gradient(160deg,#F2FAFF,#DDF1FD)', minH: '230px', fg: '#0E2B45', bd: '1px solid #BFE3F7', iconDisp: 'flex', iconBg: '#1B9BE0', iconFg: '#fff', open: set({ sec: 'me', openAcct: null }) }
     ];
     const onLog = s.tab === 'log';
     const me = s.sec === 'me';
